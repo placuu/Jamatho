@@ -1,5 +1,5 @@
 import { useState, useEffect, type FC } from 'react';
-import { User, ShieldCheck, Link, Lock, Check, ArrowRight, ArrowLeft, RefreshCw, Eye } from 'lucide-react';
+import { User, ShieldCheck, Link, Lock, Check, ArrowBigRight, ArrowBigLeft, RefreshCw, Eye } from 'lucide-react';
 import { usersService, type UserProfile, type UpdateUserProfileDto } from '../services/usersService';
 
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
@@ -200,7 +200,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] text-content-muted">
+      <div className="flex flex-col items-center justify-center min-h-100 text-content-muted">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
         <p className="mt-4 text-sm font-extrabold">Ładowanie profilu…</p>
       </div>
@@ -218,7 +218,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
           onClick={onClose}
           className="mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-brand px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-hover transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Powrót
+          <ArrowBigLeft className="w-4 h-4 fill-current" /> Powrót
         </button>
       </div>
     );
@@ -240,7 +240,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
           onClick={onClose}
           className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold text-ink shadow-pop-sm hover:bg-paper transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Powrót do pulpitu
+          <ArrowBigLeft className="w-4 h-4 fill-current" /> Powrót do pulpitu
         </button>
       </header>
 
@@ -461,7 +461,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                     className="w-full h-12 rounded-xl border-2 border-ink bg-white font-display font-extrabold text-sm text-ink hover:bg-paper transition-colors disabled:opacity-60 active:translate-y-0.5 flex items-center justify-center gap-2"
                   >
                     Połącz konto
-                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                    <ArrowBigRight className="w-4 h-4 stroke-[2.5] fill-current" />
                   </button>
                 </form>
                 {linkError && (

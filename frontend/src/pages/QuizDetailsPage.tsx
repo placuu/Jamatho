@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from 'react';
-import { ArrowLeft, CheckCheck, Clock3, FileText, Play, RotateCcw } from 'lucide-react';
+import { ArrowBigLeft, CheckCheck, Clock3, FileText, Play, RotateCcw } from 'lucide-react';
 import {
   QuestionCard,
   selfPointsKey,
@@ -228,7 +228,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
         onClick={onBack}
         className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-2.5 text-sm font-extrabold text-ink shadow-pop-sm transition-colors hover:bg-paper"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowBigLeft className="h-4 w-4 fill-current" />
         {isQuestionBank ? 'Wróć do bazy zadań' : 'Wróć do arkuszy'}
       </button>
 

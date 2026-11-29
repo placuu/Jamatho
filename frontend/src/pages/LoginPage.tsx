@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight,
+  ArrowBigRight,
   BookOpen,
   Check,
   Eye,
@@ -483,7 +483,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 className="w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer mt-3 disabled:opacity-60 disabled:cursor-wait"
               >
                 <span>{isLoggingIn ? 'Logowanie…' : 'Zaczynamy!'}</span>
-                <ArrowRight className="w-5 h-5 stroke-3" />
+                <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
               </button>
             </form>
 
@@ -651,7 +651,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 className="mt-2 w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
                 <span>{isRegistering ? 'Tworzenie konta…' : 'Utwórz konto'}</span>
-                <ArrowRight className="w-5 h-5 stroke-3" />
+                <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
               </button>
             </form>
 

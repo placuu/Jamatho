@@ -1,19 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   FileText,
-  ArrowRight,
-  ArrowUpRight,
+  ArrowBigRight,
   Check,
+  CheckCircle2,
   Info,
+  Lightbulb,
   Shuffle,
 } from 'lucide-react';
 import { MathView } from '../components/MathView';
+import { LessonText } from '../components/LessonText';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { QuizDetailsPage } from './QuizDetailsPage';
 import { ProfilePage } from './ProfilePage';
 import type { DashboardNavItem } from '../components/Sidebar';
 import { categoriesService } from '../services/categoriesService';
-import type { Category } from '../services/categoriesService';
+import type {
+  Category,
+  CompleteLessonResult,
+  LessonCard,
+  LessonDetails,
+} from '../services/categoriesService';
 import { quizzesService } from '../services/quizzesService';
 import type { QuizCard } from '../services/quizzesService';
 
@@ -30,6 +37,9 @@ const WEEK_DAYS = [
   { label: 'S', done: false },
   { label: 'N', done: false },
 ];
+
+const normalizePracticeAnswer = (value: string) =>
+  value.trim().replace(/\s+/g, '').toLocaleLowerCase();
 
 const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
   'pulpit',
@@ -115,6 +125,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState(true);
   const [categoriesError, setCategoriesError] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
+  const [categoryLessons, setCategoryLessons] = useState<LessonCard[]>([]);
+  const [isLoadingCategoryLessons, setIsLoadingCategoryLessons] = useState(false);
+  const [categoryLessonsError, setCategoryLessonsError] = useState<string | null>(null);
+  const categoryLessonsRequest = useRef(0);
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [selectedLesson, setSelectedLesson] = useState<LessonDetails | null>(null);
+  const [isLoadingLesson, setIsLoadingLesson] = useState(false);
+  const [lessonDetailsError, setLessonDetailsError] = useState<string | null>(null);
+  const lessonRequest = useRef(0);
+  const [practiceAnswers, setPracticeAnswers] = useState<Record<string, string>>({});
+  const [checkedPractice, setCheckedPractice] = useState<Record<string, boolean>>({});
+  const [revealedHintCounts, setRevealedHintCounts] = useState<Record<string, number>>({});
+  const [isCompletingLesson, setIsCompletingLesson] = useState(false);
+  const [lessonCompletion, setLessonCompletion] = useState<CompleteLessonResult | null>(null);
+  const [lessonCompletionError, setLessonCompletionError] = useState<string | null>(null);
   const [quizzes, setQuizzes] = useState<QuizCard[]>([]);
   const [isLoadingQuizzes, setIsLoadingQuizzes] = useState(true);
   const [quizzesError, setQuizzesError] = useState<string | null>(null);
@@ -238,6 +264,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     circumference - (overallPercent / 100) * circumference;
 
   const handleNavigate = (item: DashboardNavItem) => {
+    ++categoryLessonsRequest.current;
+    ++lessonRequest.current;
+    setSelectedCategory(null);
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
     setDashboardUrl(item, null);
     setSelectedQuizId(null);
     setActiveNav(item);
@@ -252,10 +283,145 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   };
 
   const openQuiz = (quiz: QuizCard) => {
+    setSelectedCategory(null);
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
     const section = quiz.quizType === 'QUESTION_BANK' ? 'baza' : 'arkusze';
     setDashboardUrl(section, quiz.id);
     setActiveNav(section);
     setSelectedQuizId(quiz.id);
+  };
+
+  const handleOpenCategory = async (category: Category) => {
+    const requestId = ++categoryLessonsRequest.current;
+    ++lessonRequest.current;
+    setSelectedCategory(category);
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
+    setLessonDetailsError(null);
+    setLessonCompletion(null);
+    setLessonCompletionError(null);
+    setPracticeAnswers({});
+    setCheckedPractice({});
+    setRevealedHintCounts({});
+    setCategoryLessons([]);
+    setCategoryLessonsError(null);
+    setIsLoadingCategoryLessons(true);
+
+    try {
+      const lessons = await categoriesService.getLessonsByCategory(category.id);
+      if (requestId === categoryLessonsRequest.current) {
+        setCategoryLessons(lessons);
+      }
+    } catch (err) {
+      if (requestId === categoryLessonsRequest.current) {
+        setCategoryLessonsError(
+          err instanceof Error
+            ? err.message
+            : 'Nie udało się pobrać lekcji dla wybranego tematu.'
+        );
+      }
+    } finally {
+      if (requestId === categoryLessonsRequest.current) {
+        setIsLoadingCategoryLessons(false);
+      }
+    }
+  };
+
+  const handleOpenLesson = async (lesson: LessonCard) => {
+    const requestId = ++lessonRequest.current;
+    setSelectedLessonId(lesson.id);
+    setSelectedLesson(null);
+    setLessonDetailsError(null);
+    setLessonCompletion(null);
+    setLessonCompletionError(null);
+    setPracticeAnswers({});
+    setCheckedPractice({});
+    setRevealedHintCounts({});
+    setIsLoadingLesson(true);
+
+    try {
+      const details = await categoriesService.getLessonById(lesson.id);
+      if (requestId === lessonRequest.current) {
+        setSelectedLesson(details);
+      }
+    } catch (err) {
+      if (requestId === lessonRequest.current) {
+        setLessonDetailsError(
+          err instanceof Error ? err.message : 'Nie udało się pobrać szczegółów lekcji.'
+        );
+      }
+    } finally {
+      if (requestId === lessonRequest.current) {
+        setIsLoadingLesson(false);
+      }
+    }
+  };
+
+  const handleBackToLessons = () => {
+    ++lessonRequest.current;
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
+    setLessonDetailsError(null);
+    setLessonCompletion(null);
+    setLessonCompletionError(null);
+    setIsLoadingLesson(false);
+  };
+
+  const handleCompleteLesson = async () => {
+    if (!selectedLesson || selectedLesson.isCompleted || isCompletingLesson) return;
+
+    try {
+      setIsCompletingLesson(true);
+      setLessonCompletionError(null);
+      const completion = await categoriesService.completeLesson(selectedLesson.id);
+      setLessonCompletion(completion);
+      const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
+      const userStorage = localStorage.getItem('user') ? localStorage : sessionStorage;
+      if (savedUser) {
+        const user = JSON.parse(savedUser) as Record<string, unknown>;
+        userStorage.setItem(
+          'user',
+          JSON.stringify({
+            ...user,
+            experience: completion.experience,
+            level: completion.level,
+            streak: completion.streak,
+          })
+        );
+      }
+      setSelectedLesson((current) =>
+        current ? { ...current, isCompleted: completion.isCompleted } : current
+      );
+      setCategoryLessons((current) =>
+        current.map((lesson) =>
+          lesson.id === selectedLesson.id
+            ? { ...lesson, isCompleted: completion.isCompleted }
+            : lesson
+        )
+      );
+      if (!completion.alreadyCompleted) {
+        setCategories((current) =>
+          current.map((category) =>
+            category.id === selectedLesson.categoryId
+              ? {
+                  ...category,
+                  completedLessons: Math.min(
+                    category.completedLessons + 1,
+                    category.lessonsCount
+                  ),
+                }
+              : category
+          )
+        );
+      }
+    } catch (err) {
+      setLessonCompletionError(
+        err instanceof Error ? err.message : 'Nie udało się zapisać ukończenia lekcji.'
+      );
+    } finally {
+      setIsCompletingLesson(false);
+    }
   };
 
   const closeQuiz = () => {
@@ -265,7 +431,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
 
   return (
     <DashboardLayout
-      title={selectedQuiz?.title ?? pageTitle}
+      title={selectedLesson?.title ?? selectedCategory?.name ?? selectedQuiz?.title ?? pageTitle}
       activeNav={activeNav}
       displayName={displayName}
       roleLabel={roleLabel}
@@ -284,7 +450,41 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
         />
       ) : (
       <div>
-          {isDashboard ? (
+          {selectedCategory ? (
+            <div className="mb-6 flex flex-col justify-between gap-4 rounded-3xl border-[3px] border-ink bg-brand p-6 text-white shadow-pop-lg sm:flex-row sm:items-center">
+              <div>
+                <h1 className="font-display text-2xl font-extrabold text-white">
+                  {selectedLesson?.title ??
+                    (selectedLessonId
+                      ? 'Ładowanie lekcji…'
+                      : `Lekcje: ${selectedCategory.name}`)}
+                </h1>
+                {selectedCategory.description && (
+                  <p className="mt-2 text-sm font-bold text-blue-100">
+                    {selectedCategory.description}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedLessonId) {
+                    handleBackToLessons();
+                  } else {
+                    ++categoryLessonsRequest.current;
+                    setSelectedCategory(null);
+                    setCategoryLessons([]);
+                    setCategoryLessonsError(null);
+                    setIsLoadingCategoryLessons(false);
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold text-ink shadow-pop-sm hover:bg-paper cursor-pointer"
+              >
+                {selectedLessonId ? 'Wróć do lekcji' : 'Wróć do tematów'}
+                <ArrowBigRight className="w-4 h-4 fill-current" />
+              </button>
+            </div>
+          ) : isDashboard ? (
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
               <div>
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
@@ -315,13 +515,245 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
             </section>
           )}
 
+          {selectedCategory && (
+            <section
+              aria-live="polite"
+              className={
+                selectedLessonId
+                  ? 'mb-6 rounded-2xl border-[2.5px] border-ink bg-white p-5 shadow-pop-sm'
+                  : 'mb-6'
+              }
+            >
+              {isLoadingCategoryLessons ? (
+                <p className="text-sm font-bold text-content-secondary">
+                  Ładowanie lekcji…
+                </p>
+              ) : categoryLessonsError ? (
+                <p
+                  role="alert"
+                  className="rounded-xl border-2 border-red-400 bg-red-50 p-3 text-sm font-extrabold text-red-700"
+                >
+                  {categoryLessonsError}
+                </p>
+              ) : categoryLessons.length === 0 ? (
+                <p className="text-sm font-bold text-content-secondary">
+                  Brak lekcji w tym temacie.
+                </p>
+              ) : selectedLessonId ? (
+                isLoadingLesson ? (
+                  <p className="text-sm font-bold text-content-secondary">
+                    Ładowanie szczegółów lekcji…
+                  </p>
+                ) : lessonDetailsError ? (
+                  <p
+                    role="alert"
+                    className="rounded-xl border-2 border-red-400 bg-red-50 p-3 text-sm font-extrabold text-red-700"
+                  >
+                    {lessonDetailsError}
+                  </p>
+                ) : selectedLesson ? (
+                  <div className="space-y-5">
+                    <p className="text-xs font-extrabold uppercase tracking-wide text-content-secondary">
+                      {selectedLesson.categoryName} · Lekcja {selectedLesson.orderIndex}
+                    </p>
+                    <div className="rounded-xl bg-paper p-4">
+                      <LessonText text={selectedLesson.content} />
+                    </div>
+                    {selectedLesson.workedExample && (
+                      <section className="rounded-xl border-2 border-brand bg-brand-light p-4">
+                        <h2 className="mb-3 font-display text-lg font-extrabold text-ink">
+                          Przykład krok po kroku
+                        </h2>
+                        <LessonText text={selectedLesson.workedExample} />
+                      </section>
+                    )}
+                    {selectedLesson.practiceProblems.length > 0 && (
+                      <section className="space-y-4">
+                        <h2 className="font-display text-lg font-extrabold text-ink">
+                          Ćwiczenia
+                        </h2>
+                        {selectedLesson.practiceProblems.map((problem) => {
+                          const answer = practiceAnswers[problem.id] ?? '';
+                          const isAnswerChecked = checkedPractice[problem.id] ?? false;
+                          const isAnswerCorrect =
+                            normalizePracticeAnswer(answer) ===
+                            normalizePracticeAnswer(problem.correctAnswere);
+                          const revealedHints = revealedHintCounts[problem.id] ?? 0;
+
+                          return (
+                            <article
+                              key={problem.id}
+                              className="space-y-3 rounded-xl border-2 border-ink bg-white p-4"
+                            >
+                              <p className="text-xs font-extrabold uppercase tracking-wide text-content-secondary">
+                                Ćwiczenie {problem.orderIndex}
+                              </p>
+                              <LessonText text={problem.questionText} />
+                              <div className="flex flex-wrap gap-2">
+                                <input
+                                  type="text"
+                                  value={answer}
+                                  onChange={(event) => {
+                                    setPracticeAnswers((current) => ({
+                                      ...current,
+                                      [problem.id]: event.target.value,
+                                    }));
+                                    setCheckedPractice((current) => ({
+                                      ...current,
+                                      [problem.id]: false,
+                                    }));
+                                  }}
+                                  aria-label={`Odpowiedź do ćwiczenia ${problem.orderIndex}`}
+                                  placeholder="Twoja odpowiedź"
+                                  className="min-w-0 flex-1 rounded-xl border-2 border-border-light bg-paper px-3 py-2 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setCheckedPractice((current) => ({
+                                      ...current,
+                                      [problem.id]: true,
+                                    }))
+                                  }
+                                  disabled={!answer.trim()}
+                                  className="rounded-xl border-2 border-ink bg-sun px-4 py-2 text-sm font-extrabold text-ink disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                  Sprawdź
+                                </button>
+                              </div>
+                              {isAnswerChecked && (
+                                <p
+                                  role="status"
+                                  className={`text-sm font-extrabold ${
+                                    isAnswerCorrect
+                                      ? 'text-emerald-700'
+                                      : 'text-red-700'
+                                  }`}
+                                >
+                                  {isAnswerCorrect
+                                    ? 'Dobra odpowiedź!'
+                                    : 'To jeszcze nie ta odpowiedź. Spróbuj ponownie lub skorzystaj z podpowiedzi.'}
+                                </p>
+                              )}
+                              {revealedHints > 0 && (
+                                <ol className="space-y-2">
+                                  {problem.practiceHints
+                                    .slice(0, revealedHints)
+                                    .map((hint) => (
+                                      <li
+                                        key={hint.id}
+                                        className="flex gap-2 rounded-lg bg-brand-light p-3 text-sm font-semibold text-ink"
+                                      >
+                                        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+                                        <LessonText text={hint.hintText} />
+                                      </li>
+                                    ))}
+                                </ol>
+                              )}
+                              {revealedHints < problem.practiceHints.length && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setRevealedHintCounts((current) => ({
+                                      ...current,
+                                      [problem.id]: revealedHints + 1,
+                                    }))
+                                  }
+                                  className="inline-flex items-center gap-2 text-sm font-extrabold text-brand hover:underline"
+                                >
+                                  <Lightbulb className="h-4 w-4" />
+                                  Pokaż podpowiedź
+                                </button>
+                              )}
+                            </article>
+                          );
+                        })}
+                      </section>
+                    )}
+                    {lessonCompletionError && (
+                      <p
+                        role="alert"
+                        className="rounded-xl border-2 border-red-400 bg-red-50 p-3 text-sm font-extrabold text-red-700"
+                      >
+                        {lessonCompletionError}
+                      </p>
+                    )}
+                    {lessonCompletion && (
+                      <p
+                        role="status"
+                        className="rounded-xl border-2 border-emerald-600 bg-mint p-3 text-sm font-extrabold text-ink"
+                      >
+                        {lessonCompletion.alreadyCompleted
+                          ? 'Ta lekcja była już ukończona.'
+                          : `Lekcja ukończona! +${lessonCompletion.xpEarned} XP.`}
+                        {lessonCompletion.isLevelUp
+                          ? ` Nowy poziom: ${lessonCompletion.level}!`
+                          : ''}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleCompleteLesson}
+                      disabled={selectedLesson.isCompleted || isCompletingLesson}
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-sun px-5 py-3 text-sm font-extrabold text-ink shadow-pop-sm disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <CheckCircle2 className="h-5 w-5" />
+                      {selectedLesson.isCompleted
+                        ? 'Lekcja ukończona'
+                        : isCompletingLesson
+                          ? 'Zapisywanie…'
+                          : 'Oznacz lekcję jako ukończoną'}
+                    </button>
+                  </div>
+                ) : null
+              ) : (
+                <ol className="space-y-2">
+                  {categoryLessons.map((lesson) => (
+                    <li
+                      key={lesson.id}
+                      className={`rounded-2xl border-[2.5px] border-ink shadow-pop-sm ${
+                        lesson.isCompleted ? 'bg-mint' : 'bg-paper'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleOpenLesson(lesson)}
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left ${
+                          lesson.isCompleted
+                            ? 'hover:bg-accent-mint'
+                            : 'hover:bg-brand-light'
+                        } focus-visible:outline focus-visible:outline-brand`}
+                      >
+                        <span className="text-sm font-bold text-ink">
+                          {lesson.orderIndex}. {lesson.title}
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                          <span
+                            className={`text-xs font-extrabold ${
+                              lesson.isCompleted
+                                ? 'text-emerald-700'
+                                : 'text-content-secondary'
+                            }`}
+                          >
+                            {lesson.isCompleted ? 'Ukończono' : 'Do zrobienia'}
+                          </span>
+                          {lesson.isCompleted ? null : <ArrowBigRight className="h-4 w-4 'text-emerald-700' fill-current" />}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          )}
+
           {/* SIATKA DWUKOLUMNOWA (Lewa główna + Prawa boczna) */}
           <div
-            className={
+            className={`${selectedCategory ? 'hidden' : ''} ${
               isDashboard
                 ? 'grid grid-cols-1 xl:grid-cols-12 gap-6 items-start'
                 : 'space-y-6'
-            }
+            }`}
           >
             
             {/* LEWA KOLUMNA (8/12) */}
@@ -352,7 +784,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                         className="bg-white hover:bg-sun text-ink font-display font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl border-[3px] border-ink shadow-pop-sm hover:-translate-y-0.5 active:translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
                       >
                         <span>Kontynuuj naukę</span>
-                        <ArrowRight className="w-4 h-4 stroke-3" />
+                        <ArrowBigRight className="w-4 h-4 stroke-3 fill-current" />
                       </button>
                       <span className="text-xs font-extrabold text-blue-100">
                         Zadanie 3 z 6
@@ -407,18 +839,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                       Wszystko, czego potrzebujesz na egzaminie. Krok po kroku.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleNavigate(activeNav === 'tematy' ? 'pulpit' : 'tematy')
-                    }
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-brand hover:underline cursor-pointer"
-                  >
-                    <span>
-                      {activeNav === 'tematy' ? 'Wróć do pulpitu' : 'Pełny plan nauki'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  
                 </div>
 
                 {isLoadingCategories ? (
@@ -479,6 +900,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                               ? 'border-brand shadow-[4px_4px_0_0_#3157D5]'
                               : 'border-ink shadow-pop-sm'
                           }`}
+                          onClick={() => handleOpenCategory(category)}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-2">
@@ -504,7 +926,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                                   W trakcie
                                 </span>
                               ) : (
-                                <ArrowUpRight className="w-4 h-4 text-content-muted" />
+                                <span className="text-[11px] font-extrabold bg-paper text-content-secondary border border-border-light px-2.5 py-0.5 rounded-full">
+                                 Rozpocznij
+                                </span>
                               )}
                             </div>
 
@@ -558,14 +982,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                         Wybierz zestaw zadań i ćwicz przed egzaminem.
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('baza')}
-                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-brand hover:underline cursor-pointer"
-                    >
-                      <span>Cała baza zadań</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
                   </div>
 
                   {isLoadingQuizzes ? (
@@ -607,7 +1023,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                           </div>
                           <span className="mt-5 pt-3.5 border-t-2 border-dashed border-border-light inline-flex items-center gap-1 text-xs font-extrabold text-brand">
                             Rozwiąż zadania
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <ArrowBigRight className="w-3.5 h-3.5 fill-current" />
                           </span>
                         </button>
                       ))}
@@ -631,10 +1047,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                     }
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-brand hover:underline cursor-pointer"
                   >
-                    <span>
-                      {activeNav === 'arkusze' ? 'Wróć do pulpitu' : 'Wszystkie arkusze'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
 
@@ -698,14 +1110,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                           <span className="text-xs font-bold text-content-muted">
                             Próg zaliczenia: {quiz.passingScore}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => openQuiz(quiz)}
-                            className="inline-flex items-center gap-1 text-xs font-extrabold text-brand hover:underline cursor-pointer"
-                          >
-                            <span>Zobacz arkusz</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                          
                         </div>
                       </div>
                     ))}
@@ -827,7 +1232,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                   <span>
                     Jeszcze {Math.max(0, totalLessons - totalCompleted)} lekcji do końca planu
                   </span>
-                  <ArrowRight className="w-4 h-4 text-brand" />
+                  <ArrowBigRight className="w-4 h-4 text-brand fill-current" />
                 </div>
               </div>
 
