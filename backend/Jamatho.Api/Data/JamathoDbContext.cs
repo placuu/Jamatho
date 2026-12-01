@@ -146,7 +146,7 @@ namespace Jamatho.Api.Data
                     .HasDefaultValue(1);
 
                 entity.HasOne(qq => qq.Category)
-                    .WithMany()
+                    .WithMany(c => c.Questions)
                     .HasForeignKey(qq => qq.CategoryId)
                     .OnDelete(DeleteBehavior.Restrict);
 
