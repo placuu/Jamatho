@@ -1,20 +1,16 @@
 import { useState, useEffect, type FC } from 'react';
-import { User, ShieldCheck, Link, Lock, Check, ArrowRight, ArrowLeft, RefreshCw, Eye } from 'lucide-react';
+import { User, ShieldCheck, Link, Lock, Check, ArrowBigRight, ArrowBigLeft, RefreshCw, Eye } from 'lucide-react';
 import { usersService, type UserProfile, type UpdateUserProfileDto } from '../services/usersService';
-
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-
-const authHeaders = (): Record<string, string> => {
-  const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
+import { parentStudentService } from '../services/parentStudentService';
+import { getInitials } from '../utils/initials';
 
 interface ProfilePageProps {
   onClose: () => void;
   onLogout?: () => void;
+  onUsernameChange?: (username: string) => void;
 }
 
-export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
+export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -45,9 +41,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
   const [isLinking, setIsLinking] = useState(false);
   const [linkError, setLinkError] = useState<string | null>(null);
 
-  const initials = user?.username.slice(0, 2).toUpperCase() ?? '??';
-  const isStudent = user?.role === 'Student';
-  const roleLabel = isStudent ? 'Konto ucznia' : 'Konto rodzica';
+  const initials = getInitials(user?.username);
 
   useEffect(() => {
     const loadProfile = async () => {
@@ -87,6 +81,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
       const updated = await usersService.updateMe(dto);
       setUser(updated);
       setEditValues({ username: updated.username, email: updated.email });
+      onUsernameChange?.(updated.username);
 
       // Synchronizacja z localStorage
       const saved = localStorage.getItem('user') || sessionStorage.getItem('user');
@@ -137,20 +132,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
     setIsGeneratingCode(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/parentstudent/invite-code`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeaders(),
-        },
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || 'Nie udało się wygenerować kodu zaproszenia.');
-      }
-
-      const data = await response.json();
+      const data = await parentStudentService.generateInviteCode();
       setGeneratedCode(data.code);
     } catch (err) {
       setCodeError(err instanceof Error ? err.message : 'Nie udało się wygenerować kodu.');
@@ -165,20 +147,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
     setIsLinking(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/parentstudent/link`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeaders(),
-        },
-        body: JSON.stringify({ code: linkCode.trim() }),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || 'Nie udało się połączyć kont.');
-      }
-
+      await parentStudentService.linkAccount(linkCode);
       setLinkCode('');
     } catch (err) {
       setLinkError(err instanceof Error ? err.message : 'Nie udało się połączyć kont.');
@@ -200,7 +169,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] text-content-muted">
+      <div className="flex flex-col items-center justify-center min-h-100 text-content-muted">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
         <p className="mt-4 text-sm font-extrabold">Ładowanie profilu…</p>
       </div>
@@ -218,7 +187,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
           onClick={onClose}
           className="mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-brand px-4 py-2 text-sm font-extrabold text-white hover:bg-brand-hover transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Powrót
+          <ArrowBigLeft className="w-4 h-4 fill-current" /> Powrót
         </button>
       </div>
     );
@@ -235,13 +204,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
             Zarządzaj swoimi danymi, bezpieczeństwem konta oraz połączeniem z kontem rodzica.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold text-ink shadow-pop-sm hover:bg-paper transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Powrót do pulpitu
-        </button>
+        
       </header>
 
       {/* ===================== LEWA KOLUMNA ===================== */}
@@ -255,13 +218,15 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                 <div className="w-14 h-14 rounded-full bg-brand border-3 border-ink flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-pop-sm">
                   {initials}
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-display text-2xl font-extrabold text-ink">
                     {user?.username ?? 'Użytkownik'}
                   </h2>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-ink">
-                    {roleLabel} • Klasa 8
-                  </span>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-ink">
+                      {user?.role === 'Student' ? 'Konto ucznia' : 'Konto rodzica'}
+                    </span>
+                  </div>
                 </div>
               </div>
               <button
@@ -273,7 +238,11 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <form
+              id="profile-edit-form"
+              onSubmit={handleSaveProfile}
+              className="grid gap-6"
+            >
               <div className="space-y-2">
                 {isEditing ? (
                   <label htmlFor="profile-username" className="text-xs font-extrabold uppercase tracking-wider text-content-muted">
@@ -341,16 +310,8 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                 </div>
               </div>
 
-              <div className="space-y-2 flex items-end">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-content-muted">
-                  Status konta
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-mint bg-mint/10 px-3 py-1 text-[11px] font-extrabold text-emerald-700">
-                  <Check className="w-3 h-3 stroke-[2.5]" />
-                  Konto aktywne
-                </span>
-              </div>
-            </div>
+              
+            </form>
 
             {isEditing && (
               <div className="mt-6 pt-4 border-t-2 border-dashed border-border-light flex items-center justify-between gap-4">
@@ -364,7 +325,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                 </button>
                 <button
                   type="submit"
-                  onClick={handleSaveProfile}
+                  form="profile-edit-form"
                   disabled={isSaving}
                   className="flex-1 rounded-xl border-2 border-ink bg-brand px-4 py-2 font-display font-extrabold text-sm text-white hover:bg-brand-hover transition-colors disabled:opacity-60 active:translate-y-0.5"
                 >
@@ -386,10 +347,10 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
             <div className="flex items-center justify-between mb-2">
               <div>
                 <h2 className="font-display text-xl font-extrabold text-ink">
-                  Połączenie z kontem rodzica
+                  Połączenie konta rodzica
                 </h2>
                 <p className="text-xs font-bold text-content-secondary">
-                  Udostępnij swój postęp rodzicowi lub opiekunowi.
+                  Udostępnianie postępu rodzicowi lub opiekunowi.
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-ink">
@@ -397,13 +358,11 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
               {/* Karta 1: wygeneruj token */}
+              {user?.role === 'Student' ? (
               <div className="rounded-3xl border-[2.5px] border-ink bg-white shadow-pop-sm p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-8 h-8 rounded-xl border-2 border-ink bg-brand-light flex items-center justify-center font-display font-extrabold text-sm text-brand">
-                    1
-                  </span>
                   <h3 className="font-display font-extrabold text-lg text-ink">Wygeneruj token dla rodzica</h3>
                 </div>
                 <p className="text-xs sm:text-sm font-bold text-content-secondary leading-relaxed mb-4">
@@ -426,22 +385,19 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                   <p role="alert" className="mt-3 text-xs font-bold text-red-600">{codeError}</p>
                 )}
               </div>
-
-              {/* Karta 2: wpisz token od rodzica */}
+              ) : (
+              /* Karta 2: wpisz token od rodzica */
               <div className="rounded-3xl border-[2.5px] border-ink bg-white shadow-pop-sm p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-8 h-8 rounded-xl border-2 border-ink bg-brand-light flex items-center justify-center font-display font-extrabold text-sm text-brand">
-                    2
-                  </span>
-                  <h3 className="font-display font-extrabold text-lg text-ink">Wpisz token od rodzica</h3>
+                  <h3 className="font-display font-extrabold text-lg text-ink">Wpisz token od ucznia</h3>
                 </div>
                 <p className="text-xs sm:text-sm font-bold text-content-secondary leading-relaxed mb-4">
-                  Masz już kod wygenerowany przez rodzica? Wpisz go poniżej, aby połączyć konta.
+                  Masz już kod wygenerowany przez ucznia? Wpisz go poniżej, aby połączyć konta.
                 </p>
                 <form onSubmit={handleLinkChild} className="space-y-3">
                   <div>
                     <label htmlFor="link-code" className="block text-xs font-extrabold uppercase tracking-wider text-content-muted mb-1.5">
-                      Kod połączenia (np. PAR-7319-AK)
+                      Kod połączenia (np. Z3DKVSQ8)
                     </label>
                     <input
                       id="link-code"
@@ -450,7 +406,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                       type="text"
                       value={linkCode}
                       onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
-                      placeholder="PAR-7319-AK"
+                      placeholder="Z3DKVSQ8"
                       disabled={isLinking}
                       className="w-full h-12 px-4 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0 uppercase"
                     />
@@ -461,14 +417,14 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose }) => {
                     className="w-full h-12 rounded-xl border-2 border-ink bg-white font-display font-extrabold text-sm text-ink hover:bg-paper transition-colors disabled:opacity-60 active:translate-y-0.5 flex items-center justify-center gap-2"
                   >
                     Połącz konto
-                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                    <ArrowBigRight className="w-4 h-4 stroke-[2.5] fill-current" />
                   </button>
                 </form>
                 {linkError && (
                   <p role="alert" className="mt-3 text-xs font-bold text-red-600">{linkError}</p>
                 )}
               </div>
-            </div>
+              )}
           </section>
 
           {/* Połączenie konta opiekunów */}
