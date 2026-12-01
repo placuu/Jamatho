@@ -11,6 +11,7 @@ import {
   Sigma,
   X,
 } from 'lucide-react';
+import { getInitials } from '../utils/initials';
 
 export type DashboardNavItem =
   | 'pulpit'
@@ -26,6 +27,7 @@ interface SidebarProps {
   onNavigate: (item: DashboardNavItem) => void;
   onClose: () => void;
   onLogout?: () => void;
+  onProfileClick?: () => void;
 }
 
 const navItems: { id: DashboardNavItem; label: string; icon: typeof LayoutGrid }[] = [
@@ -43,11 +45,12 @@ export const Sidebar: FC<SidebarProps> = ({
   onNavigate,
   onClose,
   onLogout,
+  onProfileClick,
 }) => {
   const intensity = Math.min(streak / 15, 1);
   const hue = Math.round(48 - intensity * 24);
   const lightness = Math.round(96 - intensity * 18);
-  const initials = displayName.slice(0, 2).toUpperCase();
+  const initials = getInitials(displayName);
 
   return (
     <div className="flex flex-col min-h-full justify-between p-4 bg-white">
@@ -144,7 +147,7 @@ export const Sidebar: FC<SidebarProps> = ({
       </div>
 
       <div className="space-y-3 pt-4">
-        <div
+        {roleLabel==='Konto ucznia' && (<div
           style={{
             backgroundColor: `hsl(${hue}, 95%, ${lightness}%)`,
             borderColor: `hsl(${hue}, 85%, ${lightness - 18}%)`,
@@ -166,7 +169,7 @@ export const Sidebar: FC<SidebarProps> = ({
                   ? `Małe kroki, duży wynik. Tak trzymaj, ${displayName}.`
                   : `Niesamowita passa, ${displayName}! Jesteś nie do zatrzymania!`}
           </p>
-        </div>
+        </div>)}
 
         <button
           type="button"
@@ -177,7 +180,15 @@ export const Sidebar: FC<SidebarProps> = ({
         </button>
 
         <div className="w-full flex items-center justify-between gap-2 p-2.5 rounded-2xl border-2 border-ink bg-white">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => {
+              onProfileClick?.();
+              onClose();
+            }}
+            aria-label={`Otwórz profil ${displayName}`}
+            className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer"
+          >
             <div className="w-9 h-9 rounded-full bg-sun border-2 border-ink flex items-center justify-center font-display font-extrabold text-xs text-ink shrink-0">
               {initials}
             </div>
@@ -189,7 +200,7 @@ export const Sidebar: FC<SidebarProps> = ({
                 {roleLabel}
               </div>
             </div>
-          </div>
+          </button>
 
           <button
             type="button"

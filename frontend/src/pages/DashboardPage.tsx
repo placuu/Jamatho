@@ -28,6 +28,14 @@ interface DashboardPageProps {
   onLogout?: () => void;
 }
 
+interface DashboardUser {
+  username?: string;
+  role?: string;
+  streak?: number;
+  experience?: number;
+  level?: number;
+}
+
 const WEEK_DAYS = [
   { label: 'P', done: true },
   { label: 'W', done: true },
@@ -64,6 +72,11 @@ const getActiveNavFromUrl = (): DashboardNavItem => {
   return isDashboardNavItem(section) ? section : 'pulpit';
 };
 
+const getStoredUser = (): DashboardUser | null => {
+  const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
+  return savedUser ? JSON.parse(savedUser) as DashboardUser : null;
+};
+
 const setDashboardUrl = (
   section: DashboardNavItem,
   quizId: string | null,
@@ -92,6 +105,7 @@ const setDashboardUrl = (
 };
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
+  const [currentUser, setCurrentUser] = useState<DashboardUser | null>(getStoredUser);
   const [selectedQuizId, setSelectedQuizId] = useState<string | null>(
     getQuizIdFromUrl
   );
@@ -104,6 +118,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     const handlePopState = () => {
       setSelectedQuizId(getQuizIdFromUrl());
       setActiveNav(getActiveNavFromUrl());
+      setShowProfile(false);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -226,8 +241,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   const isTopicsPage = activeNav === 'tematy';
   const isExamsPage = activeNav === 'arkusze';
   const selectedQuiz = quizzes.find((quiz) => quiz.id === selectedQuizId);
-  const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
-  const currentUser = savedUser ? JSON.parse(savedUser) : null;
   const roleLabel =
   currentUser?.role === 'Parent' ? 'Konto rodzica' : 'Konto ucznia';
   const displayName = currentUser?.username || 'Uczeń';
@@ -266,6 +279,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   const handleNavigate = (item: DashboardNavItem) => {
     ++categoryLessonsRequest.current;
     ++lessonRequest.current;
+    setShowProfile(false);
     setSelectedCategory(null);
     setSelectedLessonId(null);
     setSelectedLesson(null);
@@ -276,6 +290,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
 
   const handleOpenProfile = () => {
     setShowProfile(true);
+  };
+
+  const handleUsernameChange = (username: string) => {
+    setCurrentUser((current) => ({ ...current, username }));
   };
 
   const handleCloseProfile = () => {
@@ -431,7 +449,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
 
   return (
     <DashboardLayout
-      title={selectedLesson?.title ?? selectedCategory?.name ?? selectedQuiz?.title ?? pageTitle}
+      title={
+        showProfile
+          ? 'Mój profil'
+          : selectedLesson?.title ??
+            selectedCategory?.name ??
+            selectedQuiz?.title ??
+            pageTitle
+      }
       activeNav={activeNav}
       displayName={displayName}
       roleLabel={roleLabel}
@@ -441,7 +466,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       onProfileClick={handleOpenProfile}
     >
       {showProfile ? (
-        <ProfilePage onClose={handleCloseProfile} />
+        <ProfilePage
+          onClose={handleCloseProfile}
+          onUsernameChange={handleUsernameChange}
+        />
       ) : selectedQuizId ? (
         <QuizDetailsPage
           quizId={selectedQuizId}

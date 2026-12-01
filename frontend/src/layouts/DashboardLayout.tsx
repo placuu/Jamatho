@@ -1,6 +1,6 @@
 import { useEffect, useState, type FC, type ReactNode } from 'react';
-import { Bell, Menu, Search } from 'lucide-react';
 import { Sidebar, type DashboardNavItem } from '../components/Sidebar';
+import { Header } from '../components/Header';
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -53,7 +53,6 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
     };
   }, [mobileMenuOpen]);
 
-  const initials = displayName.slice(0, 2).toUpperCase();
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
@@ -68,6 +67,7 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
           onNavigate={onNavigate}
           onClose={closeMobileMenu}
           onLogout={onLogout}
+          onProfileClick={onProfileClick}
         />
       </aside>
 
@@ -89,62 +89,20 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
               onNavigate={onNavigate}
               onClose={closeMobileMenu}
               onLogout={onLogout}
+              onProfileClick={onProfileClick}
             />
           </div>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Wspólny nagłówek strony z przyciskiem mobilnego menu. */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-[3px] border-ink px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl border-2 border-ink bg-paper text-ink"
-              aria-label="Otwórz menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold">
-              <span className="text-ink font-extrabold">{title}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="relative hidden md:flex items-center">
-              <Search className="w-4 h-4 text-content-muted absolute left-3.5 pointer-events-none" />
-              <input
-                id="global-search"
-                name="search"
-                aria-label="Szukaj tematu lub zadania"
-                autoComplete="off"
-                type="text"
-                placeholder="Szukaj tematu lub zadania"
-                className="w-64 xl:w-72 h-10 pl-10 pr-12 rounded-xl bg-paper border-2 border-ink text-xs font-bold text-ink placeholder:text-content-muted focus:outline-none focus:bg-white focus:shadow-pop-sm transition-all"
-              />
-            </div>
-
-            <button
-              type="button"
-              className="relative w-10 h-10 rounded-xl border-2 border-ink bg-white hover:bg-paper flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Powiadomienia"
-            >
-              <Bell className="w-4 h-4 text-ink" />
-              <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-pink border border-ink" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onProfileClick}
-              className="relative w-10 h-10 rounded-full border-2 border-ink bg-white hover:bg-paper flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Otwórz mój profil"
-            >
-              {initials}
-            </button>
-          </div>
-        </header>
+        <Header
+          title={title}
+          displayName={displayName}
+          mobileMenuOpen={mobileMenuOpen}
+          onMenuOpen={() => setMobileMenuOpen(true)}
+          onProfileClick={onProfileClick}
+        />
 
         {/* Zawartość strony jest przekazywana do layoutu jako children. */}
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
