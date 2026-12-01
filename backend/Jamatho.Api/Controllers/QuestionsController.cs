@@ -1,5 +1,7 @@
 ﻿using Jamatho.Api.Data;
 using Jamatho.Api.Models.DTOs;
+using Jamatho.Api.Models.Entities;
+using Jamatho.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,10 +12,12 @@ namespace Jamatho.Api.Controllers
     public class QuestionsController : BaseApiController
     {
         private readonly JamathoDbContext _context;
+        private readonly StudentProgressService _progressService;
 
-        public QuestionsController(JamathoDbContext context)
+        public QuestionsController(JamathoDbContext context, StudentProgressService progressService)
         {
             _context = context;
+            _progressService = progressService;
         }
 
         [HttpGet("category/{categoryId:guid}")]
@@ -44,9 +48,9 @@ namespace Jamatho.Api.Controllers
                     ImageUrl = qq.ImageUrl,
                     SourceTitle = qq.Quiz.Title,
                     SourceYear = qq.Quiz.Year,
-                    IsCompleted = userId != Guid.Empty && qq.AttemptDetails.Any(ad =>
-                        ad.QuizAttempt.StudentId == userId &&
-                        ad.AwardedPoints == qq.Points),
+                    IsCompleted = userId != Guid.Empty && qq.StudentProgresses.Any(sp =>
+                        sp.StudentId == userId &&
+                        sp.IsCompleted),
                     Answers = qq.QuizAnswers
                         .Select(a => new QuestionBankAnswerDto
                         {
@@ -59,6 +63,79 @@ namespace Jamatho.Api.Controllers
                 .ToListAsync();
 
             return Ok(questions);
+        }
+
+
+        [HttpPost("{questionId:guid}/check")]
+        public async Task<ActionResult<CheckQuestionResultDto>> CheckQuestion(
+            Guid questionId,
+            [FromBody] CheckQuestionRequestDto dto,
+            CancellationToken cancellationToken)
+        {
+            var question = await _context.QuizQuestions
+                .AsNoTracking()
+                .Include(q => q.QuizAnswers)
+                .FirstOrDefaultAsync(q => q.Id == questionId, cancellationToken);
+
+            if(question == null)
+            {
+                return NotFound(new { message = "Nie znaleziono zadania" });
+            }
+
+            var correctAnswerIds = question.QuizAnswers
+                .Where(a => a.IsCorrect)
+                .Select(a => a.Id)
+                .ToList();
+
+            bool isCorrect = question.QuestionType switch
+            {
+                "SELF_CHECK" => dto.IsSelfCheckPassed == true,
+                _ => correctAnswerIds.Count > 0
+                     && dto.SelectedAnswerIds.Count == correctAnswerIds.Count
+                     && !correctAnswerIds.Except(dto.SelectedAnswerIds).Any()
+            };
+
+            int earnedXp = 0;
+
+            if (isCorrect)
+            {
+                var userId = GetCurrentUserId();
+
+                if(userId != Guid.Empty)
+                {
+                    var existingProgress = await _context.StudentQuestionProgresses
+                        .FirstOrDefaultAsync(sp => sp.QuestionId == questionId && sp.StudentId == userId, cancellationToken);
+
+                    if(existingProgress == null)
+                    {
+                        _context.StudentQuestionProgresses.Add(new StudentQuestionProgress
+                        {
+                            StudentId = userId,
+                            QuestionId = questionId,
+                            IsCompleted = true,
+                            CompletedAt = DateTime.UtcNow,
+                        });
+
+                        var student = await _context.Students.FirstOrDefaultAsync(s => s.Id == userId, cancellationToken);
+
+                        if(student != null)
+                        {
+                            earnedXp = question.Points * 10;
+                            _progressService.AddXp(student, earnedXp);
+                        }
+
+                        await _context.SaveChangesAsync(cancellationToken);
+                    }
+                }
+            }
+
+            return Ok(new CheckQuestionResultDto
+            {
+                IsCorrect = isCorrect,
+                CorrectAnswerIds = correctAnswerIds,
+                Explanation = question.Explanation,
+                EarnedXp = earnedXp
+            });
         }
 
     }

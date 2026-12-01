@@ -18,5 +18,6 @@
 
         public List<QuizAnswer> QuizAnswers { get; set; } = [];
         public List<QuizAttemptDetail> AttemptDetails { get; set; } = [];
+        public List<StudentQuestionProgress> StudentProgresses { get; set; } = [];
     }
 }

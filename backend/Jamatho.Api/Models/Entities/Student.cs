@@ -21,5 +21,6 @@
         public List<PasswordResetToken> PasswordResetTokens { get; set; } = [];
         public List<LessonProgress> LessonProgress { get; set; } = [];
         public List<QuizAttempt> QuizAttempts { get; set; } = [];
+        public List<StudentQuestionProgress> QuestionProgresses { get; set; } = [];
     }
 }

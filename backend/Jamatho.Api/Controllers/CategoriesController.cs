@@ -58,7 +58,7 @@ namespace Jamatho.Api.Controllers
                     CategoryIndex = c.CategoryIndex,
                     QuestionCount = c.Questions.Count(q => q.Quiz.QuizType != "TOPIC"),
                     CompletedQuestions = userId == Guid.Empty 
-                        ? 0 : c.Questions.Count(q => q.AttemptDetails.Any(ad =>  ad.Id == userId && ad.AwardedPoints == q.Points))
+                        ? 0 : c.Questions.Count(q => q.Quiz.QuizType != "TOPIC" && q.StudentProgresses.Any(sp => sp.StudentId == userId && sp.IsCompleted))
                 })
                 .ToListAsync(cancellationToken);
 

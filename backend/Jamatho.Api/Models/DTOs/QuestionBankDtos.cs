@@ -30,4 +30,18 @@
         public bool IsCompleted { get; set; }
         public List<QuestionBankAnswerDto> Answers { get; set; } = [];
     }
+
+    public class CheckQuestionRequestDto
+    {
+        public List<Guid> SelectedAnswerIds { get; set; } = [];
+        public bool? IsSelfCheckPassed { get; set; }
+    }
+
+    public class CheckQuestionResultDto
+    {
+        public bool IsCorrect { get; set; }
+        public List<Guid> CorrectAnswerIds { get; set; } = [];
+        public string? Explanation { get; set; }
+        public int EarnedXp { get; set; }
+    }
 }

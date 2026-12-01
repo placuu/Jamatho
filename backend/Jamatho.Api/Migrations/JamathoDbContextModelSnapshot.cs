@@ -536,6 +536,34 @@ namespace Jamatho.Api.Migrations
                     b.ToTable("StudentInviteCodes");
                 });
 
+            modelBuilder.Entity("Jamatho.Api.Models.Entities.StudentQuestionProgress", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("QuestionId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("StudentQuestionProgresses");
+                });
+
             modelBuilder.Entity("Jamatho.Api.Models.Entities.Lesson", b =>
                 {
                     b.HasOne("Jamatho.Api.Models.Entities.Category", "Category")
@@ -691,7 +719,7 @@ namespace Jamatho.Api.Migrations
             modelBuilder.Entity("Jamatho.Api.Models.Entities.QuizQuestion", b =>
                 {
                     b.HasOne("Jamatho.Api.Models.Entities.Category", "Category")
-                        .WithMany()
+                        .WithMany("Questions")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -733,9 +761,30 @@ namespace Jamatho.Api.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("Jamatho.Api.Models.Entities.StudentQuestionProgress", b =>
+                {
+                    b.HasOne("Jamatho.Api.Models.Entities.QuizQuestion", "Question")
+                        .WithMany("StudentProgresses")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Jamatho.Api.Models.Entities.Student", "Student")
+                        .WithMany("QuestionProgresses")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("Jamatho.Api.Models.Entities.Category", b =>
                 {
                     b.Navigation("Lessons");
+
+                    b.Navigation("Questions");
                 });
 
             modelBuilder.Entity("Jamatho.Api.Models.Entities.Lesson", b =>
@@ -783,6 +832,8 @@ namespace Jamatho.Api.Migrations
                     b.Navigation("AttemptDetails");
 
                     b.Navigation("QuizAnswers");
+
+                    b.Navigation("StudentProgresses");
                 });
 
             modelBuilder.Entity("Jamatho.Api.Models.Entities.Student", b =>
@@ -792,6 +843,8 @@ namespace Jamatho.Api.Migrations
                     b.Navigation("ParentStudents");
 
                     b.Navigation("PasswordResetTokens");
+
+                    b.Navigation("QuestionProgresses");
 
                     b.Navigation("QuizAttempts");
 
