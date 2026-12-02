@@ -16,6 +16,7 @@ interface QuizDetailsPageProps {
   quizId: string;
   onBack: () => void;
   isQuestionBank: boolean;
+  onProgressUpdate: (experience: number, level: number) => void;
 }
 
 interface QuizDraft {
@@ -109,6 +110,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   quizId,
   onBack,
   isQuestionBank,
+  onProgressUpdate,
 }) => {
   const [quiz, setQuiz] = useState<QuizDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -141,6 +143,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
         answers: quiz.quizQuestions.map((q) => buildAnswer(q, responses)),
       });
       localStorage.removeItem(quizDraftKey(quizId));
+      onProgressUpdate(checked.totalXp, checked.newLevel);
       setResult(checked);
       scrollToTop();
     } catch (err) {
