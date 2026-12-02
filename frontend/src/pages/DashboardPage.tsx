@@ -253,7 +253,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     postepy: 'Moje postępy',
   }[activeNav];
   // Pobieramy z currentUser (jeśli backend zwraca te pola) lub ustawiamy domyślne wartości
-  const userXp = currentUser?.experience ?? 1360;
+  const userXp = currentUser?.experience ?? 0;
   const userLevel = currentUser?.level ?? Math.floor(userXp / 500) + 1;
 
   // Obliczenie postępu w ramach aktualnego poziomu (np. 500 XP na każdy poziom)
@@ -294,6 +294,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
 
   const handleUsernameChange = (username: string) => {
     setCurrentUser((current) => ({ ...current, username }));
+  };
+
+  const updateUserProgress = (
+    updates: Pick<DashboardUser, 'experience' | 'level'> &
+      Partial<Pick<DashboardUser, 'streak'>>
+  ) => {
+    setCurrentUser((current) => ({ ...current, ...updates }));
+
+    const userStorage = localStorage.getItem('user') ? localStorage : sessionStorage;
+    const savedUser = userStorage.getItem('user');
+    if (savedUser) {
+      userStorage.setItem(
+        'user',
+        JSON.stringify({ ...JSON.parse(savedUser), ...updates })
+      );
+    }
   };
 
   const handleCloseProfile = () => {
@@ -394,20 +410,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       setLessonCompletionError(null);
       const completion = await categoriesService.completeLesson(selectedLesson.id);
       setLessonCompletion(completion);
-      const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
-      const userStorage = localStorage.getItem('user') ? localStorage : sessionStorage;
-      if (savedUser) {
-        const user = JSON.parse(savedUser) as Record<string, unknown>;
-        userStorage.setItem(
-          'user',
-          JSON.stringify({
-            ...user,
-            experience: completion.experience,
-            level: completion.level,
-            streak: completion.streak,
-          })
-        );
-      }
+      updateUserProgress({
+        experience: completion.experience,
+        level: completion.level,
+        streak: completion.streak,
+      });
       setSelectedLesson((current) =>
         current ? { ...current, isCompleted: completion.isCompleted } : current
       );
@@ -475,6 +482,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
           quizId={selectedQuizId}
           onBack={closeQuiz}
           isQuestionBank={activeNav === 'baza'}
+          onProgressUpdate={(experience, level) =>
+            updateUserProgress({ experience, level })
+          }
         />
       ) : (
       <div>
