@@ -41,6 +41,28 @@ namespace Jamatho.Api.Controllers
             return Ok(category);
         }
 
-        
+
+        [HttpGet("questions")]
+        public async Task<ActionResult<IEnumerable<QuestionCategoryDto>>> GetQuestionCategories(CancellationToken cancellationToken)
+        {
+            var userId = GetCurrentUserId();
+
+            var category = await _context.Categories
+                .AsNoTracking()
+                .OrderBy(c => c.CategoryIndex)
+                .Select(c => new QuestionCategoryDto
+                {
+                    Id = c.Id,
+                    Name = c.Name,
+                    Description = c.Description,
+                    CategoryIndex = c.CategoryIndex,
+                    QuestionCount = c.Questions.Count(q => q.Quiz.QuizType != "TOPIC"),
+                    CompletedQuestions = userId == Guid.Empty 
+                        ? 0 : c.Questions.Count(q => q.Quiz.QuizType != "TOPIC" && q.StudentProgresses.Any(sp => sp.StudentId == userId && sp.IsCompleted))
+                })
+                .ToListAsync(cancellationToken);
+
+            return Ok(category);
+        }
     }
 }

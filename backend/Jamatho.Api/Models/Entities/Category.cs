@@ -9,5 +9,6 @@
         public int CategoryIndex { get; set; }
 
         public List<Lesson> Lessons { get; set; } = [];
+        public List<QuizQuestion> Questions { get; set; } = [];
     }
 }
