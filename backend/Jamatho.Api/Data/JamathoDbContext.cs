@@ -26,6 +26,7 @@ namespace Jamatho.Api.Data
         public DbSet<QuizAttempt> QuizAttempts { get; set; }
         public DbSet<QuizAttemptDetail> QuizAttemptDetails { get; set; }
         public DbSet<QuizQuestion> QuizQuestions { get; set; }
+        public DbSet<StudentQuestionProgress> StudentQuestionProgresses { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -75,7 +76,7 @@ namespace Jamatho.Api.Data
 
             modelBuilder.Entity<Lesson>()
                 .HasOne(l => l.Category)
-                .WithMany(c=> c.Lessons)
+                .WithMany(c => c.Lessons)
                 .HasForeignKey(l => l.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
@@ -93,6 +94,22 @@ namespace Jamatho.Api.Data
                 .HasOne(lp => lp.Student)
                 .WithMany(s => s.LessonProgress)
                 .HasForeignKey(lp => lp.StudentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<StudentQuestionProgress>()
+                .HasIndex(sqp => new { sqp.QuestionId, sqp.StudentId })
+                .IsUnique();
+
+            modelBuilder.Entity<StudentQuestionProgress>()
+                .HasOne(sqp => sqp.Question)
+                .WithMany(qq => qq.StudentProgresses)
+                .HasForeignKey(sqp => sqp.QuestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<StudentQuestionProgress>()
+                .HasOne(sqp => sqp.Student)
+                .WithMany(s => s.QuestionProgresses)
+                .HasForeignKey(sqp => sqp.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             //3.Zadania Praktyczne(PracticeProblem, PracticeHint)
@@ -146,7 +163,7 @@ namespace Jamatho.Api.Data
                     .HasDefaultValue(1);
 
                 entity.HasOne(qq => qq.Category)
-                    .WithMany()
+                    .WithMany(c => c.Questions)
                     .HasForeignKey(qq => qq.CategoryId)
                     .OnDelete(DeleteBehavior.Restrict);
 

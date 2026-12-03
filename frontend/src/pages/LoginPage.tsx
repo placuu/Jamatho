@@ -11,6 +11,7 @@ import {
   Star,
 } from 'lucide-react';
 import { MathView } from '../components/MathView';
+import { usersService } from '../services/usersService';
 
 interface LoginPageProps {
   onLoginSuccess?: () => void;
@@ -210,6 +211,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
       const result: { token: string } = await response.json();
       localStorage.setItem('token', result.token);
+      try {
+        const user = await usersService.getMe();
+        localStorage.setItem('user', JSON.stringify(user));
+      } catch {
+        localStorage.removeItem('token');
+        throw new Error(
+          'Konto utworzono, ale nie udało się pobrać profilu. Zaloguj się, aby kontynuować.'
+        );
+      }
+
       setIsRegisterOpen(false);
       onLoginSuccess?.();
     } catch (error) {

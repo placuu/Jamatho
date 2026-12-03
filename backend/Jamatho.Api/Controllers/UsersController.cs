@@ -1,6 +1,7 @@
 using Jamatho.Api.Data;
 using Jamatho.Api.Models.DTOs;
 using Jamatho.Api.Models.Entities;
+using Jamatho.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,10 +15,12 @@ namespace Jamatho.Api.Controllers
     public class UsersController : BaseApiController
     {
         private readonly JamathoDbContext _context;
+        private readonly StudentProgressService _progressService;
 
-        public UsersController(JamathoDbContext context)
+        public UsersController(JamathoDbContext context, StudentProgressService progressService)
         {
             _context = context;
+            _progressService = progressService;
         }
 
         [HttpGet("me")]
@@ -34,13 +37,15 @@ namespace Jamatho.Api.Controllers
             if (role == "Student")
             {
                 var student = await _context.Students
-                    .AsNoTracking()
                     .FirstOrDefaultAsync(s => s.Id == userId, cancellationToken);
 
                 if (student == null)
                 {
                     return NotFound("Nie znaleziono konta ucznia.");
                 }
+
+                _progressService.UpdateStreak(student);
+                await _context.SaveChangesAsync(cancellationToken);
 
                 return Ok(new UserProfileDto
                 {
