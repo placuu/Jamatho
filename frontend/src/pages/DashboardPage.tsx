@@ -283,9 +283,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     };
   }, []);
 
-  const questionBankQuizzes = quizzes.filter(
-    (quiz) => quiz.quizType === 'QUESTION_BANK'
-  );
   const visibleCategories = categories.slice(0, 3);
   const activeQuizType =
     activeNav === 'baza' ? 'QUESTION_BANK' : 'FULL_EXAM';
@@ -1107,56 +1104,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                         Baza zadań
                       </h2>
                       <p className="text-xs font-bold text-content-secondary">
-                        Wybierz zestaw zadań i ćwicz przed egzaminem.
+                        Wybierz kategorię zadań i ćwicz przed egzaminem.
                       </p>
                     </div>
                   </div>
-
-                  {isLoadingQuizzes ? (
-                    <div className="p-6 rounded-2xl bg-white border-[2.5px] border-ink shadow-pop-sm text-center text-xs font-bold text-content-secondary">
-                      Ładowanie bazy zadań…
-                    </div>
-                  ) : quizzesError ? (
-                    <div
-                      role="alert"
-                      className="p-4 rounded-2xl bg-red-50 border-2 border-red-400 text-xs font-extrabold text-red-700"
-                    >
-                      {quizzesError}
-                    </div>
-                  ) : questionBankQuizzes.length === 0 ? (
-                    <div className="p-6 rounded-2xl bg-white border-[2.5px] border-ink shadow-pop-sm text-center text-xs font-bold text-content-secondary">
-                      Brak zadań w bazie do wyświetlenia.
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {questionBankQuizzes.slice(0, 2).map((quiz) => (
-                        <button
-                          key={quiz.id}
-                          type="button"
-                          onClick={() => openQuiz(quiz)}
-                          className="bg-white rounded-2xl border-[2.5px] border-ink shadow-pop-sm hover:-translate-y-1 p-5 flex flex-col justify-between text-left transition-transform cursor-pointer"
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-brand-light flex items-center justify-center shrink-0">
-                              <FileText className="w-5 h-5 text-brand" />
-                            </div>
-                            <div>
-                              <h3 className="font-display font-extrabold text-base text-ink">
-                                {quiz.title}
-                              </h3>
-                              <p className="text-xs font-bold text-content-secondary mt-0.5">
-                                {quiz.year ?? 'Zestaw zadań'}
-                              </p>
-                            </div>
-                          </div>
-                          <span className="mt-5 pt-3.5 border-t-2 border-dashed border-border-light inline-flex items-center gap-1 text-xs font-extrabold text-brand">
-                            Rozwiąż zadania
-                            <ArrowBigRight className="w-3.5 h-3.5 fill-current" />
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <QuestionCategoryList
+                    categories={questionCategories}
+                    isLoading={isLoadingQuestionCategories}
+                    error={questionCategoriesError}
+                    onSelectCategory={handleOpenQuestionCategory}
+                    variant="compact"
+                    limit={3}
+                    showHeader={false}
+                  />
                 </section>
               )}
               {activeNav === 'baza' && (
@@ -1168,13 +1128,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                 />
               )}
               {/* SEKCJA: Sprawdź się na arkuszu */}
-              {activeNav !== 'tematy' && (
+              {(activeNav !== 'tematy' && activeNav !== 'baza') && (
               <section>
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-display text-xl font-extrabold text-ink">
-                    {activeNav === 'baza'
-                      ? 'Zadania z bazy'
-                      : 'Sprawdź się na arkuszu'}
+                    Sprawdź się na arkuszu
                   </h2>
                   <button
                     type="button"
@@ -1199,9 +1157,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                   </div>
                 ) : examQuizzes.length === 0 ? (
                   <div className="p-6 rounded-2xl bg-white border-[2.5px] border-ink shadow-pop-sm text-center text-xs font-bold text-content-secondary">
-                    {activeNav === 'baza'
-                      ? 'Brak zadań w bazie do wyświetlenia.'
-                      : 'Brak arkuszy egzaminacyjnych do wyświetlenia.'}
+                    Brak arkuszy egzaminacyjnych do wyświetlenia.
                   </div>
                 ) : (
                   <div

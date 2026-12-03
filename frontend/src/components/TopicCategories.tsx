@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { ArrowBigRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { Category } from '../services/categoriesService';
 
 interface TopicCategoriesProps {
@@ -140,9 +140,7 @@ export const TopicCategories: FC<TopicCategoriesProps> = ({
                       style={{ width: `${percent}%` }}
                     />
                   </div>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-brand">
-                    Otwórz temat <ArrowBigRight className="h-3.5 w-3.5 fill-current" />
-                  </span>
+                  
                 </div>
               </button>
             );
