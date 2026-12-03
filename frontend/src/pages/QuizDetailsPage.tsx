@@ -4,6 +4,7 @@ import {
   QuestionCard,
   selfPointsKey,
 } from '../components/quiz/QuestionCard';
+import { categoriesService } from '../services/categoriesService';
 import {
   quizzesService,
   type QuizDetails,
@@ -14,6 +15,8 @@ import {
 
 interface QuizDetailsPageProps {
   quizId: string;
+  categoryId?: string;
+  categoryTitle?: string;
   onBack: () => void;
   isQuestionBank: boolean;
   onProgressUpdate: (experience: number, level: number) => void;
@@ -108,10 +111,13 @@ const buildAnswer = (
 
 export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   quizId,
+  categoryId,
+  categoryTitle,
   onBack,
   isQuestionBank,
   onProgressUpdate,
 }) => {
+  const draftId = categoryId ? `category-${categoryId}` : quizId;
   const [quiz, setQuiz] = useState<QuizDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -139,10 +145,10 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
       setIsSubmitting(true);
       setSubmitError(null);
       const checked = await quizzesService.submitQuiz({
-        quizId: quiz.id,
+        quizId: categoryId ? null : quiz.id,
         answers: quiz.quizQuestions.map((q) => buildAnswer(q, responses)),
       });
-      localStorage.removeItem(quizDraftKey(quizId));
+      localStorage.removeItem(quizDraftKey(draftId));
       onProgressUpdate(checked.totalXp, checked.newLevel);
       setResult(checked);
       scrollToTop();
@@ -156,7 +162,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   };
 
   const handleRetry = () => {
-    localStorage.removeItem(quizDraftKey(quizId));
+    localStorage.removeItem(quizDraftKey(draftId));
     setResult(null);
     setResponses({});
     setSubmitError(null);
@@ -176,9 +182,33 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
       try {
         setIsLoading(true);
         setError(null);
-        const details = await quizzesService.getQuizById(quizId);
+        let details: QuizDetails;
+        if (categoryId) {
+          const questions =
+            await categoriesService.getQuestionsByCategory(categoryId);
+          details = {
+            id: categoryId,
+            title: 'Zadania z kategorii',
+            year: null,
+            timeLimitMinutes: null,
+            passingScore: 0,
+            quizQuestions: questions.map((question) => ({
+              id: question.id,
+              questionNumber: question.questionNumber,
+              questionText: question.questionText,
+              questionType: question.questionType,
+              points: question.points,
+              imageUrl: question.imageUrl,
+              sourceTitle: question.sourceTitle,
+              sourceYear: question.sourceYear,
+              quizAnswers: question.answers,
+            })),
+          };
+        } else {
+          details = await quizzesService.getQuizById(quizId);
+        }
         if (isMounted) {
-          const draft = readQuizDraft(quizId);
+          const draft = readQuizDraft(draftId);
           setResponses(draft?.responses ?? {});
           setIsStarted(draft?.isStarted ?? false);
           setQuiz(details);
@@ -199,12 +229,12 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [quizId]);
+  }, [categoryId, draftId, quizId]);
 
   useEffect(() => {
     if (!quiz) return;
 
-    const key = quizDraftKey(quizId);
+    const key = quizDraftKey(draftId);
     if (result) {
       localStorage.removeItem(key);
       return;
@@ -218,7 +248,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
     } else {
       localStorage.removeItem(key);
     }
-  }, [isStarted, quiz, quizId, responses, result]);
+  }, [draftId, isStarted, quiz, responses, result]);
 
   const passed = result
   ? (result.isPassed ?? result.percentage >= (quiz?.passingScore ?? 0))
@@ -254,7 +284,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
               {isQuestionBank ? 'Rozwiąż zadania' : 'Rozwiąż arkusz'}
             </div>
             <h1 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
-              {quiz.title}
+              {categoryId ? categoryTitle ?? quiz.title : quiz.title}
             </h1>
             <div className="mt-5 flex flex-wrap gap-3 text-xs font-extrabold">
               {quiz.year != null && (
@@ -274,9 +304,11 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
               <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
                 {totalPoints} punktów
               </span>
-              <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
-                Próg zaliczenia: {quiz.passingScore}%
-              </span>
+              {!categoryId && (
+                <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
+                  Próg zaliczenia: {quiz.passingScore}%
+                </span>
+              )}
             </div>
           </header>
 
@@ -284,11 +316,15 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
             <section
               role="status"
               className={`rounded-3xl border-[3px] border-ink p-6 text-ink shadow-pop-lg sm:p-8 ${
-                passed ? 'bg-mint' : 'bg-red-300'
+                categoryId ? 'bg-brand-light' : passed ? 'bg-mint' : 'bg-red-300'
               }`}
             >
               <p className="text-xs font-extrabold uppercase tracking-wider">
-                {passed ? 'Egzamin zaliczony 🎉' : 'Egzamin niezaliczony'}
+                {categoryId
+                  ? 'Zadania sprawdzone'
+                  : passed
+                    ? 'Egzamin zaliczony 🎉'
+                    : 'Egzamin niezaliczony'}
               </p>
               <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-1">
                 <span className="font-display text-4xl font-extrabold sm:text-5xl">
@@ -334,14 +370,21 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
           {(isQuestionBank || isStarted) && (
             <>
               <div className="space-y-5">
-                {quiz.quizQuestions.map((question, index) => (
+                {quiz.quizQuestions.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-ink bg-white p-6 text-center text-sm font-bold text-content-secondary">
+                    Brak zadań w tej kategorii.
+                  </p>
+                ) : quiz.quizQuestions.map((question, index) => (
                   <QuestionCard
                     key={question.id}
                     question={question}
                     index={index}
                     responses={responses}
                     onAnswerChange={handleAnswerChange}
-                    sourceTitle={isQuestionBank ? quiz.title : undefined}
+                    sourceTitle={
+                      question.sourceTitle ??
+                      (isQuestionBank ? quiz.title : undefined)
+                    }
                     result={result?.questionResults.find(
                       (r) => r.questionId === question.id
                     )}
@@ -349,7 +392,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
                 ))}
               </div>
 
-              {!result && (
+              {!result && quiz.quizQuestions.length > 0 && (
                 <div className="flex flex-col items-center gap-3 pb-6">
                   {submitError && (
                     <div
@@ -366,7 +409,11 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
                     className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-6 py-3.5 font-display text-base font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
                   >
                     <CheckCheck className="h-5 w-5" />
-                    {isSubmitting ? 'Sprawdzanie…' : 'Sprawdź egzamin'}
+                    {isSubmitting
+                      ? 'Sprawdzanie…'
+                      : isQuestionBank
+                        ? 'Sprawdź zadania'
+                        : 'Sprawdź egzamin'}
                   </button>
                 </div>
               )}

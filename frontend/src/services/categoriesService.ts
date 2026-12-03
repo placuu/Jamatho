@@ -6,6 +6,32 @@ export interface Category {
   completedLessons: number;
 }
 
+export interface QuestionCategory {
+  id: string;
+  name: string;
+  description: string | null;
+  categoryIndex: number;
+  questionCount: number;
+  completedQuestions: number;
+}
+
+export interface CategoryQuestion {
+  id: string;
+  questionNumber: number;
+  questionText: string;
+  points: number;
+  questionType: string;
+  imageUrl: string | null;
+  sourceTitle: string;
+  sourceYear: number | null;
+  isCompleted: boolean;
+  answers: {
+    id: string;
+    answerText: string;
+    subQuestionGroup: number;
+  }[];
+}
+
 export interface LessonCard {
   id: string;
   title: string;
@@ -46,11 +72,46 @@ export interface CompleteLessonResult {
 }
 
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-const LESSONS_API_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:8080'
-).replace(/\/$/, '');
+
 
 export const categoriesService = {
+  async getQuestionCategories(): Promise<QuestionCategory[]> {
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+    const response = await fetch(`${API_URL}/api/categories/questions`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Nie udało się pobrać kategorii zadań.');
+    }
+
+    return response.json();
+  },
+
+  async getQuestionsByCategory(categoryId: string): Promise<CategoryQuestion[]> {
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+    const response = await fetch(
+      `${API_URL}/api/questions/category/${encodeURIComponent(categoryId)}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Nie udało się pobrać zadań dla wybranej kategorii.');
+    }
+
+    return response.json();
+  },
+
   async getCategories(): Promise<Category[]> {
 const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 
@@ -73,7 +134,7 @@ const token = localStorage.getItem('token') || sessionStorage.getItem('token');
   async getLessonsByCategory(categoryId: string): Promise<LessonCard[]> {
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     const response = await fetch(
-      `${LESSONS_API_URL}/api/lesson/category/${encodeURIComponent(categoryId)}`,
+      `${API_URL}/api/lesson/category/${encodeURIComponent(categoryId)}`,
       {
         method: 'GET',
         headers: {
@@ -93,7 +154,7 @@ const token = localStorage.getItem('token') || sessionStorage.getItem('token');
   async getLessonById(lessonId: string): Promise<LessonDetails> {
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     const response = await fetch(
-      `${LESSONS_API_URL}/api/lesson/${encodeURIComponent(lessonId)}`,
+      `${API_URL}/api/lesson/${encodeURIComponent(lessonId)}`,
       {
         method: 'GET',
         headers: {
@@ -113,7 +174,7 @@ const token = localStorage.getItem('token') || sessionStorage.getItem('token');
   async completeLesson(lessonId: string): Promise<CompleteLessonResult> {
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     const response = await fetch(
-      `${LESSONS_API_URL}/api/lesson/${encodeURIComponent(lessonId)}/complete`,
+      `${API_URL}/api/lesson/${encodeURIComponent(lessonId)}/complete`,
       {
         method: 'POST',
         headers: {

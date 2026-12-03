@@ -15,10 +15,13 @@ export interface QuizAnswer {
 
 export interface QuizQuestion {
   id: string;
+  questionNumber?: number;
   questionText: string;
   questionType: string;
   points: number;
   imageUrl: string | null;
+  sourceTitle?: string;
+  sourceYear?: number | null;
   quizAnswers: QuizAnswer[];
 }
 
@@ -38,7 +41,7 @@ export interface SubmitQuizAnswer {
 }
 
 export interface SubmitQuizPayload {
-  quizId: string;
+  quizId: string | null;
   answers: SubmitQuizAnswer[];
 }
 

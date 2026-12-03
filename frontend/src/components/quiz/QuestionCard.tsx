@@ -53,6 +53,7 @@ export const QuestionCard: FC<QuestionCardProps> = ({
 
   /** Zielone = poprawna odpowiedź, czerwone = zaznaczona, ale błędna */
   const correctIds = new Set(result?.correctAnswerIds ?? []);
+  const questionNumber = question.questionNumber ?? index + 1;
 
 /** Zielone = poprawna opcja, czerwone = zaznaczona, ale błędna */
 const getStatus = (
@@ -77,7 +78,7 @@ const getStatus = (
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="font-display text-lg sm:text-xl font-extrabold text-ink">
-          Zadanie {index + 1}
+          Zadanie {questionNumber}
         </h2>
         <div className="flex min-w-0 items-center justify-end gap-2">
           {sourceTitle && (
@@ -105,7 +106,7 @@ const getStatus = (
       {question.imageUrl && (
         <img
           src={quizzesService.getImageUrl(question.imageUrl) || undefined}
-          alt={`Ilustracja do zadania ${index + 1}`}
+          alt={`Ilustracja do zadania ${questionNumber}`}
           className="mt-5 h-auto max-w-full rounded-2xl border-2 border-ink"
         />
       )}
