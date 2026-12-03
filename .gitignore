@@ -76,10 +76,4 @@ nunit-*.xml
 #node_modules
 node_modules
 frontend/node_modules
-<<<<<<< HEAD
-
 frontend/dist
-
-=======
-frontend/dist
->>>>>>> 30759de73161a99845b2bc8eeb3d3504c26d36da
