@@ -326,155 +326,322 @@
         { "answerText": "Długość odcinka $DB$ jest równa długości odcinka $AB$.", "isCorrect": false, "subQuestionGroup": 2 }
       ]
     },
-    {
-      "questionNumber": 23,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Uzasadnij, że pierwszy dzień września i pierwszy dzień grudnia tego samego roku wypadają w tym samym dniu tygodnia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nObliczamy liczbę dni, jaka upływa od $1$ września do $1$ grudnia tego samego roku:\n- wrzesień: $30\\text{ dni}$\n- październik: $31\\text{ dni}$\n- listopad: $30\\text{ dni}$\nRazem: $30 + 31 + 30 = 91\\text{ dni}$.\n\nDzielimy liczbę dni przez $7$ (liczbę dni w tygodniu):\n$91 : 7 = 13$ (reszta $0$).\n\nOd $1$ września do $1$ grudnia mija dokładnie $13$ pełnych tygodni, dlatego $1$ grudnia wypada w tym samym dniu tygodnia co $1$ września.",
-      "answers": []
-    },
-    {
-      "questionNumber": 24,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "W tabeli podano wybrane informacje na temat dwóch rodzajów herbat, które pije rodzina Nowaków.\n\nRodzina ta wypija dziennie średnio $12$ kubków herbaty i zamierza kupić możliwie najmniejszą liczbę opakowań herbaty jednego rodzaju, aby wystarczyło jej na $30\\text{ dni}$.\n\nOblicz koszt zakupu herbaty w torebkach oraz koszt zakupu herbaty sypkiej. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q24.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nLiczba kubków herbaty wypijanych w ciągu $30\\text{ dni}$: $30 \\cdot 12 = 360\\text{ kubków}$.\n\n1) Herbata w torebkach:\nPotrzeba $360\\text{ torebek}$.\nLiczba opakowań: $360 : 50 = 7,2 \\Rightarrow$ należy kupić $8$ opakowań.\nKoszt zakupu: $8 \\cdot 8,50\\text{ zł} = 68\\text{ zł}$.\n\n2) Herbata sypka:\nPotrzeba $360 \\cdot 2\\text{ g} = 720\\text{ g}$ herbaty.\nLiczba opakowań: $720 : 50 = 14,4 \\Rightarrow$ należy kupić $15$ opakowań.\nKoszt zakupu: $15 \\cdot 5,00\\text{ zł} = 75\\text{ zł}$.\n\nOdpowiedź: Za herbatę w torebkach trzeba zapłacić $68\\text{ zł}$, a za herbatę sypką $75\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 25,
-      "category": "Układ współrzędnych i symetrie",
-      "questionType": "SELF_CHECK",
-      "questionText": "W układzie współrzędnych na płaszczyźnie dane są punkty: $K = (-2, 8)$ i $M = (4, 6)$.\n\nOblicz współrzędne punktu $P$ takiego, że jeden z trzech punktów $P, K, M$ jest środkiem odcinka o końcach w dwóch pozostałych punktach. Zapisz wszystkie możliwości.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nRozważamy $3$ przypadki położenia punktu $P = (x, y)$:\n\n1) Punkt $P$ jest środkiem odcinka $KM$:\n$x = \\frac{-2 + 4}{2} = 1$, $y = \\frac{8 + 6}{2} = 7$\n$P = (1, 7)$\n\n2) Punkt $K$ jest środkiem odcinka $PM$:\n$\\frac{x + 4}{2} = -2 \\Rightarrow x + 4 = -4 \\Rightarrow x = -8$\n$\\frac{y + 6}{2} = 8 \\Rightarrow y + 6 = 16 \\Rightarrow y = 10$\n$P = (-8, 10)$\n\n3) Punkt $M$ jest środkiem odcinka $PK$:\n$\\frac{x - 2}{2} = 4 \\Rightarrow x - 2 = 8 \\Rightarrow x = 10$\n$\\frac{y + 8}{2} = 6 \\Rightarrow y + 8 = 12 \\Rightarrow y = 4$\n$P = (10, 4)$\n\nOdpowiedź: Punkt $P$ może mieć współrzędne: $(1, 7)$, $(-8, 10)$ lub $(10, 4)$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 26,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "W tabeli przedstawiono ceny kupna i sprzedaży dwóch walut w kantorze Pik.\n\nMarcin chce wymienić $400$ funtów brytyjskich na dolary. W tym celu musi najpierw wymienić funty na złotówki, a następnie – otrzymane złotówki na dolary.\n\nOblicz, ile dolarów otrzyma Marcin, jeżeli wymieni walutę w kantorze Pik. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q26.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Kantor skupuje od Marcina funty brytyjskie po kursie kupna ($5,10\\text{ zł}$):\n$400 \\cdot 5,10\\text{ zł} = 2040\\text{ zł}$.\n\n2) Kantor sprzedaje Marcinowi dolary po kursie sprzedaży ($4,25\\text{ zł}$):\n$2040\\text{ zł} : 4,25\\text{ zł} = 480$.\n\nOdpowiedź: Za $400$ funtów brytyjskich Marcin otrzyma $480$ dolarów.",
-      "answers": []
-    },
-    {
-      "questionNumber": 27,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Bok $CD$ kwadratu $ABCD$ podzielono punktami $E$ i $F$ na trzy odcinki równej długości. Przez wierzchołek $A$ kwadratu i przez punkt $E$ poprowadzono prostą (zobacz rysunek). Pole trójkąta $AED$ jest równe $24\\text{ cm}^2$.\n\nOblicz pole kwadratu $ABCD$. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q27.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy długość odcinka $DE$ jako $a$. Wówczas bok kwadratu $AD = 3a$.\nKorzystamy ze wzoru na pole trójkąta prostokątnego $AED$:\n$P = \\frac{1}{2} \\cdot a \\cdot 3a = 24$\n$\\frac{3}{2}a^2 = 24 \\Rightarrow a^2 = 16 \\Rightarrow a = 4\\text{ cm}$.\n\nBok kwadratu ma długość $3a = 3 \\cdot 4\\text{ cm} = 12\\text{ cm}$.\nPole kwadratu $ABCD$: $P = 12^2 = 144\\text{ cm}^2$.\n\nOdpowiedź: Pole kwadratu $ABCD$ jest równe $144\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 28,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "W pierwszym zbiorniku było cztery razy więcej litrów wody niż w drugim. Do każdego zbiornika wlano po $6\\text{ litrów}$ wody. Teraz w pierwszym zbiorniku jest dwa razy więcej litrów wody niż w drugim zbiorniku.\n\nOblicz, ile łącznie litrów wody jest w obu zbiornikach. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy początkową ilość wody w drugim zbiorniku jako $x$, a w pierwszym jako $4x$.\nPo dolaniu po $6\\text{ litrów}$ wody do każdego zbiornika układamy równanie:\n$4x + 6 = 2(x + 6)$\n$4x + 6 = 2x + 12$\n$2x = 6 \\Rightarrow x = 3$ (litry).\n\nPoczątkowo w drugim zbiorniku były $3\\text{ litry}$, a w pierwszym $4 \\cdot 3 = 12\\text{ litrów}$.\nObecnie w pierwszym zbiorniku jest $12 + 6 = 18\\text{ litrów}$, a w drugim $3 + 6 = 9\\text{ litrów}$.\nŁącznie w obu zbiornikach: $18 + 9 = 27\\text{ litrów}$.\n\nOdpowiedź: W obu zbiornikach jest łącznie $27\\text{ litrów}$ wody.",
-      "answers": []
-    },
-    {
-      "questionNumber": 29,
-      "category": "Wyrażenia algebraiczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Prostokąt $ABCD$ podzielono na $6$ kwadratów: jeden duży, dwa średnie i trzy małe (zobacz rysunek).\n\nUzasadnij, że pole dużego kwadratu jest większe niż połowa pola prostokąta $ABCD$.",
-      "imageUrl": "e8_informator_2025_q29.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy bok małego kwadratu jako $x$.\nWysokość prostokąta $AD$ jest równa $3x$ (trzy małe kwadraty), więc duży kwadrat ma bok długości $3x$.\nDwa średnie kwadraty mają łączną wysokość $3x$, więc bok średniego kwadratu ma długość $1,5x$.\n\nObliczamy pola figur:\n- Pole dużego kwadratu: $P_D = (3x)^2 = 9x^2$.\n- Długość boku $AB$ prostokąta: $1,5x + 3x + x = 5,5x$.\n- Pole prostokąta $ABCD$: $P_{ABCD} = 3x \\cdot 5,5x = 16,5x^2$.\n\nPołowa pola prostokąta $ABCD$ wynosi $16,5x^2 : 2 = 8,25x^2$.\nPonieważ $9x^2 > 8,25x^2$ (dla $x > 0$), pole dużego kwadratu jest większe niż połowa pola prostokąta $ABCD$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 30,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Prostokątny pasek papieru pocięto na cztery części w sposób przedstawiony na rysunku $1$. Z tych części ułożono figurę w kształcie kwadratu tak, jak pokazano na rysunku $2$. Pole tego kwadratu jest równe $36\\text{ cm}^2$.\n\nOblicz obwód paska papieru przed pocięciem. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q30.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Długość boku ułożonego kwadratu: $a = \\sqrt{36} = 6\\text{ cm}$.\n2) Na pionowy bok kwadratu składają się $3$ szerokości paska papieru, zatem szerokość paska wynosi: $6\\text{ cm} : 3 = 2\\text{ cm}$.\n3) Pole paska przed pocięciem jest równe polu kwadratu ($36\\text{ cm}^2$), więc długość paska wynosi: $36\\text{ cm}^2 : 2\\text{ cm} = 18\\text{ cm}$.\n4) Obwód paska o wymiarach $2\\text{ cm} \\times 18\\text{ cm}$:\n$\\text{Obw} = 2 \\cdot 2\\text{ cm} + 2 \\cdot 18\\text{ cm} = 4\\text{ cm} + 36\\text{ cm} = 40\\text{ cm}$.\n\nOdpowiedź: Obwód paska papieru przed pocięciem był równy $40\\text{ cm}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 31,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Trzy sąsiadki zamówiły wspólnie kawę w sklepie internetowym. Kawa dla pani Malinowskiej miała kosztować $120\\text{ zł}$, a dla pani Wiśniewskiej i dla pani Śliwińskiej – po $90\\text{ zł}$. Sąsiadki przy zakupie otrzymały rabat i za zamówioną kawę zapłaciły $260\\text{ zł}$.\n\nOblicz, ile pieniędzy powinna zapłacić każda z pań, aby jej wpłata była proporcjonalna do pierwotnej wartości zamówienia. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Wyznaczamy stosunek pierwotnych wartości zamówień:\n$120 : 90 : 90 = 4 : 3 : 3$.\nŁączna liczba części: $4 + 3 + 3 = 10$.\n\n2) Obliczamy wartość jednej części po rabacie:\n$260\\text{ zł} : 10 = 26\\text{ zł}$.\n\n3) Obliczamy kwoty do zapłaty:\n- Pani Malinowska: $4 \\cdot 26\\text{ zł} = 104\\text{ zł}$.\n- Pani Wiśniewska: $3 \\cdot 26\\text{ zł} = 78\\text{ zł}$.\n- Pani Śliwińska: $3 \\cdot 26\\text{ zł} = 78\\text{ zł}$.\n\nOdpowiedź: Pani Malinowska powinna zapłacić $104\\text{ zł}$, a panie Wiśniewska i Śliwińska po $78\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 32,
-      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Proste $a$ i $b$ są równoległe. Półproste $PA$ i $PB$ przecinają te proste w punktach $A$ i $B$, w wyniku czego tworzą z nimi kąty ostre o miarach podanych na rysunku.\n\nUzasadnij, że kąt $APB$ jest prosty.",
-      "imageUrl": "e8_informator_2025_q32.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nPoprowadźmy przez punkt $P$ prostą $c$ równoległą do prostych $a$ i $b$.\nProsta $c$ dzieli kąt $APB$ na dwie części:\n- pierwsza część jest kątem odpowiadającym do kąta o mierze $27^\\circ$ (utworzonego przez półprostą $PA$ i prostą $a$), więc ma miarę $27^\\circ$,\n- druga część jest kątem odpowiadającym do kąta o mierze $63^\\circ$ (utworzonego przez półprostą $PB$ i prostą $b$), więc ma miarę $63^\\circ$.\n\nZatem miara kąta $APB$ wynosi:\n$|\\angle APB| = 27^\\circ + 63^\\circ = 90^\\circ$, co oznacza, że kąt $APB$ jest kątem prostym.",
-      "answers": []
-    },
-    {
-      "questionNumber": 33,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Trójkąt przedstawiony na rysunku jest ścianą boczną ostrosłupa prawidłowego czworokątnego.\n\nOblicz pole powierzchni całkowitej tego ostrosłupa. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q33.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Wysokość $h$ ściany bocznej (trójkąta równoramiennego) dzieli podstawę o długości $8\\text{ cm}$ na dwie części po $4\\text{ cm}$. Z twierdzenia Pitagorasa:\n$4^2 + h^2 = 9^2 \\Rightarrow 16 + h^2 = 81 \\Rightarrow h^2 = 65 \\Rightarrow h = \\sqrt{65}\\text{ cm}$.\n\n2) Pole jednej ściany bocznej:\n$P_b = \\frac{1}{2} \\cdot 8 \\cdot \\sqrt{65} = 4\\sqrt{65}\\text{ cm}^2$.\n\n3) Podstawa ostrosłupa prawidłowego czworokątnego jest kwadratem o boku $8\\text{ cm}$:\n$P_p = 8^2 = 64\\text{ cm}^2$.\n\n4) Pole powierzchni całkowitej (podstawa i $4$ ściany boczne):\n$P_c = 64 + 4 \\cdot 4\\sqrt{65} = (64 + 16\\sqrt{65})\\text{ cm}^2$.\n\nOdpowiedź: Pole powierzchni całkowitej ostrosłupa jest równe $(64 + 16\\sqrt{65})\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 34,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Jaskinię Książęcą może zwiedzić codziennie tylko dziesięć grup, które wchodzą po jednej w jednakowych odstępach czasu. Pierwsza grupa rozpoczyna zwiedzanie o $9:00$, a ostatnia – o $16:30$. Grupa harcerzy przyszła zwiedzić jaskinię o godzinie $13:25$.\n\nOblicz, ile co najmniej minut harcerze będą czekali na wejście do jaskini. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Od godziny $9:00$ do $16:30$ upływa $7\\text{ godzin}$ i $30\\text{ minut} = 450\\text{ minut}$.\n2) Między wejściem $1.$ grupy a wejściem $10.$ grupy jest $9$ równych odstępów czasu.\nCzas jednego odstępu: $450\\text{ min} : 9 = 50\\text{ minut}$.\n3) Kolejne godziny wejść: $9:00$, $9:50$, $10:40$, $11:30$, $12:20$, $13:10$, $14:00$.\n4) Harcerze przyszli o godzinie $13:25$, więc najbliższe wejście odbędzie się o $14:00$. Czas oczekiwania wynosi $35\\text{ minut}$.\n\nOdpowiedź: Harcerze będą czekali na wejście do jaskini co najmniej $35\\text{ minut}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 35,
-      "category": "Liczby naturalne, całkowite i oś liczbowa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Agnieszka zapisała liczbę czterocyfrową podzielną przez $7$. Skreśliła w tej liczbie cyfrę jedności i otrzymała liczbę $496$.\n\nJaką liczbę czterocyfrową zapisała Agnieszka? Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy szukaną cyfrę jedności jako $x$ ($x \\in \\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$).\nSzukana liczba czterocyfrowa ma postać: $4960 + x$.\nRozkładamy ją na sumę składników: $4960 + x = 4900 + 60 + x$.\n\nPonieważ liczba $4900 = 7 \\cdot 700$ jest podzielna przez $7$, to cała liczba dzieli się przez $7$ wtedy i tylko wtedy, gdy suma $60 + x$ jest podzielna przez $7$.\nJedyną wielokrotnością liczby $7$ w przedziale od $60$ do $69$ jest $63$ ($60 + 3 = 63$, czyli $x = 3$).\n\nOdpowiedź: Agnieszka zapisała liczbę $4963$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 36,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Prostokąt o bokach długości $12$ i $6$ podzielono na dwa prostokąty (zobacz rysunek). Obwód jednego z prostokątów otrzymanych w wyniku podziału jest $2$ razy większy od obwodu drugiego prostokąta.\n\nOblicz wymiary prostokąta o mniejszym obwodzie. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q36.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy długość krótszego boku mniejszego prostokąta jako $x$; drugi jego bok ma długość $6$.\nWiększy prostokąt ma boki o długościach $(12 - x)$ oraz $6$.\n\nObwody obu prostokątów:\n- mniejszy: $\\text{Obw}_1 = 2x + 2 \\cdot 6 = 2x + 12$\n- większy: $\\text{Obw}_2 = 2(12 - x) + 2 \\cdot 6 = 36 - 2x$\n\nUkładamy równanie:\n$36 - 2x = 2(2x + 12)$\n$36 - 2x = 4x + 24$\n$6x = 12 \\Rightarrow x = 2$.\n\nOdpowiedź: Prostokąt o mniejszym obwodzie ma wymiary $6$ i $2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 37,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na okręgu o środku $S$ i promieniu $r = 10\\text{ cm}$ zaznaczono punkty $A$ i $B$, takie że odcinek $AB$ ma długość $16\\text{ cm}$. Następnie dorysowano odcinki $AS$ i $BS$ (zobacz rysunek).\n\nOblicz pole zacieniowanej figury. W obliczeniach przyjmij $\\pi \\approx 3,14$. Zapisz obliczenia.",
-      "imageUrl": "e8_informator_2025_q37.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Trójkąt $ABS$ jest równoramienny o ramionach $AS = BS = r = 10\\text{ cm}$ i podstawie $AB = 16\\text{ cm}$.\nWysokość $h$ opuszczona z wierzchołka $S$ dzieli podstawę na dwie równe części po $8\\text{ cm}$.\nZ twierdzenia Pitagorasa:\n$8^2 + h^2 = 10^2 \\Rightarrow 64 + h^2 = 100 \\Rightarrow h^2 = 36 \\Rightarrow h = 6\\text{ cm}$.\n\n2) Pole trójkąta $ABS$:\n$P_{\\triangle ABS} = \\frac{1}{2} \\cdot 16 \\cdot 6 = 48\\text{ cm}^2$.\n\n3) Pole koła o promieniu $r = 10\\text{ cm}$:\n$P_{\\text{koła}} = \\pi \\cdot 10^2 = 100\\pi \\approx 100 \\cdot 3,14 = 314\\text{ cm}^2$.\n\n4) Pole zacieniowanej figury:\n$P = 314 - 48 = 266\\text{ cm}^2$.\n\nOdpowiedź: Pole zacieniowanej figury jest równe w przybliżeniu $266\\text{ cm}^2$.",
-      "answers": []
-    }
+    [
+  {
+    "questionNumber": 23,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Uzasadnij, że pierwszy dzień września i pierwszy dzień grudnia tego samego roku wypadają w tym samym dniu tygodnia.\n\nOdpowiedź: Od $1$ września do $1$ grudnia upływa {{1}} dni, czyli dokładnie {{2}} pełnych tygodni, zatem oba dni wypadają w tym samym dniu tygodnia.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nObliczamy liczbę dni, jaka upływa od $1$ września do $1$ grudnia tego samego roku:\n- wrzesień: $30\\text{ dni}$\n- październik: $31\\text{ dni}$\n- listopad: $30\\text{ dni}$\nRazem: $30 + 31 + 30 = 91\\text{ dni}$.\n\nDzielimy liczbę dni przez $7$ (liczbę dni w tygodniu):\n$91 : 7 = 13$ (reszta $0$).\n\nOd $1$ września do $1$ grudnia mija dokładnie $13$ pełnych tygodni, dlatego $1$ grudnia wypada w tym samym dniu tygodnia co $1$ września.",
+    "answers": [
+      {
+        "answerText": "91",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "13",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 24,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "W tabeli podano wybrane informacje na temat dwóch rodzajów herbat, które pije rodzina Nowaków.\n\nRodzina ta wypija dziennie średnio $12$ kubków herbaty i zamierza kupić możliwie najmniejszą liczbę opakowań herbaty jednego rodzaju, aby wystarczyło jej na $30\\text{ dni}$.\n\nOblicz koszt zakupu herbaty w torebkach oraz koszt zakupu herbaty sypkiej.\n\nOdpowiedź: Za herbatę w torebkach trzeba zapłacić {{1}} zł, a za herbatę sypką {{2}} zł.",
+    "imageUrl": "e8_informator_2025_q24.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nLiczba kubków herbaty wypijanych w ciągu $30\\text{ dni}$: $30 \\cdot 12 = 360\\text{ kubków}$.\n\n1) Herbata w torebkach:\nPotrzeba $360\\text{ torebek}$.\nLiczba opakowań: $360 : 50 = 7,2 \\Rightarrow$ należy kupić $8$ opakowań.\nKoszt zakupu: $8 \\cdot 8,50\\text{ zł} = 68\\text{ zł}$.\n\n2) Herbata sypka:\nPotrzeba $360 \\cdot 2\\text{ g} = 720\\text{ g}$ herbaty.\nLiczba opakowań: $720 : 50 = 14,4 \\Rightarrow$ należy kupić $15$ opakowań.\nKoszt zakupu: $15 \\cdot 5,00\\text{ zł} = 75\\text{ zł}$.\n\nOdpowiedź: Za herbatę w torebkach trzeba zapłacić $68\\text{ zł}$, a za herbatę sypką $75\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "68",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "75",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 25,
+    "category": "Układ współrzędnych i symetrie",
+    "questionType": "GAP_FILL",
+    "questionText": "W układzie współrzędnych na płaszczyźnie dane są punkty: $K = (-2, 8)$ i $M = (4, 6)$.\n\nOblicz współrzędne punktu $P$ takiego, że jeden z trzech punktów $P, K, M$ jest środkiem odcinka o końcach w dwóch pozostałych punktach.\n\nOdpowiedź: Punkt $P$ może mieć współrzędne (uporządkuj punkty rosnąco według współrzędnej $x$): ({{1}}, {{2}}), ({{3}}, {{4}}) lub ({{5}}, {{6}}).",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nRozważamy $3$ przypadki położenia punktu $P = (x, y)$:\n\n1) Punkt $P$ jest środkiem odcinka $KM$:\n$x = \\frac{-2 + 4}{2} = 1$, $y = \\frac{8 + 6}{2} = 7$\n$P = (1, 7)$\n\n2) Punkt $K$ jest środkiem odcinka $PM$:\n$\\frac{x + 4}{2} = -2 \\Rightarrow x + 4 = -4 \\Rightarrow x = -8$\n$\\frac{y + 6}{2} = 8 \\Rightarrow y + 6 = 16 \\Rightarrow y = 10$\n$P = (-8, 10)$\n\n3) Punkt $M$ jest środkiem odcinka $PK$:\n$\\frac{x - 2}{2} = 4 \\Rightarrow x - 2 = 8 \\Rightarrow x = 10$\n$\\frac{y + 8}{2} = 6 \\Rightarrow y + 8 = 12 \\Rightarrow y = 4$\n$P = (10, 4)$\n\nOdpowiedź: Punkt $P$ może mieć współrzędne: $(1, 7)$, $(-8, 10)$ lub $(10, 4)$.",
+    "answers": [
+      {
+        "answerText": "-8",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "10",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "1",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      },
+      {
+        "answerText": "7",
+        "isCorrect": true,
+        "subQuestionGroup": 4
+      },
+      {
+        "answerText": "10",
+        "isCorrect": true,
+        "subQuestionGroup": 5
+      },
+      {
+        "answerText": "4",
+        "isCorrect": true,
+        "subQuestionGroup": 6
+      }
+    ]
+  },
+  {
+    "questionNumber": 26,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "W tabeli przedstawiono ceny kupna i sprzedaży dwóch walut w kantorze Pik.\n\nMarcin chce wymienić $400$ funtów brytyjskich na dolary. W tym celu musi najpierw wymienić funty na złotówki, a następnie – otrzymane złotówki na dolary.\n\nOblicz, ile dolarów otrzyma Marcin, jeżeli wymieni walutę w kantorze Pik.\n\nOdpowiedź: Za $400$ funtów brytyjskich Marcin otrzyma {{1}} dolarów.",
+    "imageUrl": "e8_informator_2025_q26.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Kantor skupuje od Marcina funty brytyjskie po kursie kupna ($5,10\\text{ zł}$):\n$400 \\cdot 5,10\\text{ zł} = 2040\\text{ zł}$.\n\n2) Kantor sprzedaje Marcinowi dolary po kursie sprzedaży ($4,25\\text{ zł}$):\n$2040\\text{ zł} : 4,25\\text{ zł} = 480$.\n\nOdpowiedź: Za $400$ funtów brytyjskich Marcin otrzyma $480$ dolarów.",
+    "answers": [
+      {
+        "answerText": "480",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 27,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Bok $CD$ kwadratu $ABCD$ podzielono punktami $E$ i $F$ na trzy odcinki równej długości. Przez wierzchołek $A$ kwadratu i przez punkt $E$ poprowadzono prostą (zobacz rysunek). Pole trójkąta $AED$ jest równe $24\\text{ cm}^2$.\n\nOblicz pole kwadratu $ABCD$.\n\nOdpowiedź: Pole kwadratu $ABCD$ jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_informator_2025_q27.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy długość odcinka $DE$ jako $a$. Wówczas bok kwadratu $AD = 3a$.\nKorzystamy ze wzoru na pole trójkąta prostokątnego $AED$:\n$P = \\frac{1}{2} \\cdot a \\cdot 3a = 24$\n$\\frac{3}{2}a^2 = 24 \\Rightarrow a^2 = 16 \\Rightarrow a = 4\\text{ cm}$.\n\nBok kwadratu ma długość $3a = 3 \\cdot 4\\text{ cm} = 12\\text{ cm}$.\nPole kwadratu $ABCD$: $P = 12^2 = 144\\text{ cm}^2$.\n\nOdpowiedź: Pole kwadratu $ABCD$ jest równe $144\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "144",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 28,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "W pierwszym zbiorniku było cztery razy więcej litrów wody niż w drugim. Do każdego zbiornika wlano po $6\\text{ litrów}$ wody. Teraz w pierwszym zbiorniku jest dwa razy więcej litrów wody niż w drugim zbiorniku.\n\nOblicz, ile łącznie litrów wody jest w obu zbiornikach.\n\nOdpowiedź: W obu zbiornikach jest łącznie {{1}} litrów wody.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy początkową ilość wody w drugim zbiorniku jako $x$, a w pierwszym jako $4x$.\nPo dolaniu po $6\\text{ litrów}$ wody do każdego zbiornika układamy równanie:\n$4x + 6 = 2(x + 6)$\n$4x + 6 = 2x + 12$\n$2x = 6 \\Rightarrow x = 3$ (litry).\n\nPoczątkowo w drugim zbiorniku były $3\\text{ litry}$, a w pierwszym $4 \\cdot 3 = 12\\text{ litrów}$.\nObecnie w pierwszym zbiorniku jest $12 + 6 = 18\\text{ litrów}$, a w drugim $3 + 6 = 9\\text{ litrów}$.\nŁącznie w obu zbiornikach: $18 + 9 = 27\\text{ litrów}$.\n\nOdpowiedź: W obu zbiornikach jest łącznie $27\\text{ litrów}$ wody.",
+    "answers": [
+      {
+        "answerText": "27",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 29,
+    "category": "Wyrażenia algebraiczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Prostokąt $ABCD$ podzielono na $6$ kwadratów: jeden duży, dwa średnie i trzy małe (zobacz rysunek).\n\nUzasadnij, że pole dużego kwadratu jest większe niż połowa pola prostokąta $ABCD$.\n\nOdpowiedź: Przyjmując bok małego kwadratu jako $x$, pole dużego kwadratu wynosi {{1}} $x^2$, a połowa pola prostokąta $ABCD$ wynosi {{2}} $x^2$, więc pole dużego kwadratu jest większe.",
+    "imageUrl": "e8_informator_2025_q29.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy bok małego kwadratu jako $x$.\nWysokość prostokąta $AD$ jest równa $3x$ (trzy małe kwadraty), więc duży kwadrat ma bok długości $3x$.\nDwa średnie kwadraty mają łączną wysokość $3x$, więc bok średniego kwadratu ma długość $1,5x$.\n\nObliczamy pola figur:\n- Pole dużego kwadratu: $P_D = (3x)^2 = 9x^2$.\n- Długość boku $AB$ prostokąta: $1,5x + 3x + x = 5,5x$.\n- Pole prostokąta $ABCD$: $P_{ABCD} = 3x \\cdot 5,5x = 16,5x^2$.\n\nPołowa pola prostokąta $ABCD$ wynosi $16,5x^2 : 2 = 8,25x^2$.\nPonieważ $9x^2 > 8,25x^2$ (dla $x > 0$), pole dużego kwadratu jest większe niż połowa pola prostokąta $ABCD$.",
+    "answers": [
+      {
+        "answerText": "9",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "8,25",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 30,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Prostokątny pasek papieru pocięto na cztery części w sposób przedstawiony na rysunku $1$. Z tych części ułożono figurę w kształcie kwadratu tak, jak pokazano na rysunku $2$. Pole tego kwadratu jest równe $36\\text{ cm}^2$.\n\nOblicz obwód paska papieru przed pocięciem.\n\nOdpowiedź: Obwód paska papieru przed pocięciem był równy {{1}} $\\text{cm}$.",
+    "imageUrl": "e8_informator_2025_q30.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Długość boku ułożonego kwadratu: $a = \\sqrt{36} = 6\\text{ cm}$.\n2) Na pionowy bok kwadratu składają się $3$ szerokości paska papieru, zatem szerokość paska wynosi: $6\\text{ cm} : 3 = 2\\text{ cm}$.\n3) Pole paska przed pocięciem jest równe polu kwadratu ($36\\text{ cm}^2$), więc długość paska wynosi: $36\\text{ cm}^2 : 2\\text{ cm} = 18\\text{ cm}$.\n4) Obwód paska o wymiarach $2\\text{ cm} \\times 18\\text{ cm}$:\n$\\text{Obw} = 2 \\cdot 2\\text{ cm} + 2 \\cdot 18\\text{ cm} = 4\\text{ cm} + 36\\text{ cm} = 40\\text{ cm}$.\n\nOdpowiedź: Obwód paska papieru przed pocięciem był równy $40\\text{ cm}$.",
+    "answers": [
+      {
+        "answerText": "40",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 31,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Trzy sąsiadki zamówiły wspólnie kawę w sklepie internetowym. Kawa dla pani Malinowskiej miała kosztować $120\\text{ zł}$, a dla pani Wiśniewskiej i dla pani Śliwińskiej – po $90\\text{ zł}$. Sąsiadki przy zakupie otrzymały rabat i za zamówioną kawę zapłaciły $260\\text{ zł}$.\n\nOblicz, ile pieniędzy powinna zapłacić każda z pań, aby jej wpłata była proporcjonalna do pierwotnej wartości zamówienia.\n\nOdpowiedź: Pani Malinowska powinna zapłacić {{1}} zł, pani Wiśniewska {{2}} zł, a pani Śliwińska {{3}} zł.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Wyznaczamy stosunek pierwotnych wartości zamówień:\n$120 : 90 : 90 = 4 : 3 : 3$.\nŁączna liczba części: $4 + 3 + 3 = 10$.\n\n2) Obliczamy wartość jednej części po rabacie:\n$260\\text{ zł} : 10 = 26\\text{ zł}$.\n\n3) Obliczamy kwoty do zapłaty:\n- Pani Malinowska: $4 \\cdot 26\\text{ zł} = 104\\text{ zł}$.\n- Pani Wiśniewska: $3 \\cdot 26\\text{ zł} = 78\\text{ zł}$.\n- Pani Śliwińska: $3 \\cdot 26\\text{ zł} = 78\\text{ zł}$.\n\nOdpowiedź: Pani Malinowska powinna zapłacić $104\\text{ zł}$, a panie Wiśniewska i Śliwińska po $78\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "104",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "78",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "78",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  },
+  {
+    "questionNumber": 32,
+    "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+    "questionType": "GAP_FILL",
+    "questionText": "Proste $a$ i $b$ są równoległe. Półproste $PA$ i $PB$ przecinają te proste w punktach $A$ i $B$, w wyniku czego tworzą z nimi kąty ostre o miarach podanych na rysunku.\n\nUzasadnij, że kąt $APB$ jest prosty.\n\nOdpowiedź: Kąt $APB$ jest sumą kątów o miarach {{1}}$^\\circ$ oraz {{2}}$^\\circ$, więc jego miara wynosi {{3}}$^\\circ$, co oznacza, że jest to kąt prosty.",
+    "imageUrl": "e8_informator_2025_q32.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nPoprowadźmy przez punkt $P$ prostą $c$ równoległą do prostych $a$ i $b$.\nProsta $c$ dzieli kąt $APB$ na dwie części:\n- pierwsza część jest kątem odpowiadającym do kąta o mierze $27^\\circ$ (utworzonego przez półprostą $PA$ i prostą $a$), więc ma miarę $27^\\circ$,\n- druga część jest kątem odpowiadającym do kąta o mierze $63^\\circ$ (utworzonego przez półprostą $PB$ i prostą $b$), więc ma miarę $63^\\circ$.\n\nZatem miara kąta $APB$ wynosi:\n$|\\angle APB| = 27^\\circ + 63^\\circ = 90^\\circ$, co oznacza, że kąt $APB$ jest kątem prostym.",
+    "answers": [
+      {
+        "answerText": "27",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "63",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "90",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 33,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Trójkąt przedstawiony na rysunku jest ścianą boczną ostrosłupa prawidłowego czworokątnego.\n\nOblicz pole powierzchni całkowitej tego ostrosłupa.\n\nOdpowiedź: Pole powierzchni całkowitej ostrosłupa jest równe ({{1}} + {{2}}√{{3}}) $\\text{cm}^2$.",
+    "imageUrl": "e8_informator_2025_q33.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Wysokość $h$ ściany bocznej (trójkąta równoramiennego) dzieli podstawę o długości $8\\text{ cm}$ na dwie części po $4\\text{ cm}$. Z twierdzenia Pitagorasa:\n$4^2 + h^2 = 9^2 \\Rightarrow 16 + h^2 = 81 \\Rightarrow h^2 = 65 \\Rightarrow h = \\sqrt{65}\\text{ cm}$.\n\n2) Pole jednej ściany bocznej:\n$P_b = \\frac{1}{2} \\cdot 8 \\cdot \\sqrt{65} = 4\\sqrt{65}\\text{ cm}^2$.\n\n3) Podstawa ostrosłupa prawidłowego czworokątnego jest kwadratem o boku $8\\text{ cm}$:\n$P_p = 8^2 = 64\\text{ cm}^2$.\n\n4) Pole powierzchni całkowitej (podstawa i $4$ ściany boczne):\n$P_c = 64 + 4 \\cdot 4\\sqrt{65} = (64 + 16\\sqrt{65})\\text{ cm}^2$.\n\nOdpowiedź: Pole powierzchni całkowitej ostrosłupa jest równe $(64 + 16\\sqrt{65})\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "64",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "16",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "65",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  },
+  {
+    "questionNumber": 34,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Jaskinię Książęcą może zwiedzić codziennie tylko dziesięć grup, które wchodzą po jednej w jednakowych odstępach czasu. Pierwsza grupa rozpoczyna zwiedzanie o $9:00$, a ostatnia – o $16:30$. Grupa harcerzy przyszła zwiedzić jaskinię o godzinie $13:25$.\n\nOblicz, ile co najmniej minut harcerze będą czekali na wejście do jaskini.\n\nOdpowiedź: Harcerze będą czekali na wejście do jaskini co najmniej {{1}} minut.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Od godziny $9:00$ do $16:30$ upływa $7\\text{ godzin}$ i $30\\text{ minut} = 450\\text{ minut}$.\n2) Między wejściem $1.$ grupy a wejściem $10.$ grupy jest $9$ równych odstępów czasu.\nCzas jednego odstępu: $450\\text{ min} : 9 = 50\\text{ minut}$.\n3) Kolejne godziny wejść: $9:00$, $9:50$, $10:40$, $11:30$, $12:20$, $13:10$, $14:00$.\n4) Harcerze przyszli o godzinie $13:25$, więc najbliższe wejście odbędzie się o $14:00$. Czas oczekiwania wynosi $35\\text{ minut}$.\n\nOdpowiedź: Harcerze będą czekali na wejście do jaskini co najmniej $35\\text{ minut}$.",
+    "answers": [
+      {
+        "answerText": "35",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 35,
+    "category": "Liczby naturalne, całkowite i oś liczbowa",
+    "questionType": "GAP_FILL",
+    "questionText": "Agnieszka zapisała liczbę czterocyfrową podzielną przez $7$. Skreśliła w tej liczbie cyfrę jedności i otrzymała liczbę $496$.\n\nJaką liczbę czterocyfrową zapisała Agnieszka?\n\nOdpowiedź: Agnieszka zapisała liczbę {{1}}.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy szukaną cyfrę jedności jako $x$ ($x \\in \\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$).\nSzukana liczba czterocyfrowa ma postać: $4960 + x$.\nRozkładamy ją na sumę składników: $4960 + x = 4900 + 60 + x$.\n\nPonieważ liczba $4900 = 7 \\cdot 700$ jest podzielna przez $7$, to cała liczba dzieli się przez $7$ wtedy i tylko wtedy, gdy suma $60 + x$ jest podzielna przez $7$.\nJedyną wielokrotnością liczby $7$ w przedziale od $60$ do $69$ jest $63$ ($60 + 3 = 63$, czyli $x = 3$).\n\nOdpowiedź: Agnieszka zapisała liczbę $4963$.",
+    "answers": [
+      {
+        "answerText": "4963",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 36,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Prostokąt o bokach długości $12$ i $6$ podzielono na dwa prostokąty (zobacz rysunek). Obwód jednego z prostokątów otrzymanych w wyniku podziału jest $2$ razy większy od obwodu drugiego prostokąta.\n\nOblicz wymiary prostokąta o mniejszym obwodzie.\n\nOdpowiedź: Prostokąt o mniejszym obwodzie ma wymiary {{1}} i {{2}}.",
+    "imageUrl": "e8_informator_2025_q36.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy długość krótszego boku mniejszego prostokąta jako $x$; drugi jego bok ma długość $6$.\nWiększy prostokąt ma boki o długościach $(12 - x)$ oraz $6$.\n\nObwody obu prostokątów:\n- mniejszy: $\\text{Obw}_1 = 2x + 2 \\cdot 6 = 2x + 12$\n- większy: $\\text{Obw}_2 = 2(12 - x) + 2 \\cdot 6 = 36 - 2x$\n\nUkładamy równanie:\n$36 - 2x = 2(2x + 12)$\n$36 - 2x = 4x + 24$\n$6x = 12 \\Rightarrow x = 2$.\n\nOdpowiedź: Prostokąt o mniejszym obwodzie ma wymiary $6$ i $2$.",
+    "answers": [
+      {
+        "answerText": "2",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "6",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 37,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Na okręgu o środku $S$ i promieniu $r = 10\\text{ cm}$ zaznaczono punkty $A$ i $B$, takie że odcinek $AB$ ma długość $16\\text{ cm}$. Następnie dorysowano odcinki $AS$ i $BS$ (zobacz rysunek).\n\nOblicz pole zacieniowanej figury. W obliczeniach przyjmij $\\pi \\approx 3,14$.\n\nOdpowiedź: Pole zacieniowanej figury jest równe w przybliżeniu {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_informator_2025_q37.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Trójkąt $ABS$ jest równoramienny o ramionach $AS = BS = r = 10\\text{ cm}$ i podstawie $AB = 16\\text{ cm}$.\nWysokość $h$ opuszczona z wierzchołka $S$ dzieli podstawę na dwie równe części po $8\\text{ cm}$.\nZ twierdzenia Pitagorasa:\n$8^2 + h^2 = 10^2 \\Rightarrow 64 + h^2 = 100 \\Rightarrow h^2 = 36 \\Rightarrow h = 6\\text{ cm}$.\n\n2) Pole trójkąta $ABS$:\n$P_{\\triangle ABS} = \\frac{1}{2} \\cdot 16 \\cdot 6 = 48\\text{ cm}^2$.\n\n3) Pole koła o promieniu $r = 10\\text{ cm}$:\n$P_{\\text{koła}} = \\pi \\cdot 10^2 = 100\\pi \\approx 100 \\cdot 3,14 = 314\\text{ cm}^2$.\n\n4) Pole zacieniowanej figury:\n$P = 314 - 48 = 266\\text{ cm}^2$.\n\nOdpowiedź: Pole zacieniowanej figury jest równe w przybliżeniu $266\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "266",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+]
   ]
 }
