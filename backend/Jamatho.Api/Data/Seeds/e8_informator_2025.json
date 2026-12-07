@@ -326,7 +326,6 @@
         { "answerText": "Długość odcinka $DB$ jest równa długości odcinka $AB$.", "isCorrect": false, "subQuestionGroup": 2 }
       ]
     },
-    [
   {
     "questionNumber": 23,
     "category": "Obliczenia praktyczne",
@@ -643,5 +642,4 @@
     ]
   }
 ]
-  ]
 }

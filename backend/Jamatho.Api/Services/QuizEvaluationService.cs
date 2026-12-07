@@ -1,5 +1,6 @@
 ﻿using Jamatho.Api.Data;
 using Jamatho.Api.Models.DTOs;
+using Jamatho.Api.Models.Entities;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -47,6 +48,7 @@ namespace Jamatho.Api.Services
 
                 int pointsEarned = 0;
                 bool isCorrect = false;
+                List<string> correctGapAnswers = [];
 
                 if (selectedAnswerIds.Count == 1 && correctAnswerIds.SetEquals(selectedAnswerIds))
                 {
@@ -58,11 +60,19 @@ namespace Jamatho.Api.Services
                     pointsEarned = question.Points;
                     isCorrect = true;
                 }
-                else if (question.QuestionType == "SELF_CHECK")
+                else if (question.QuestionType == "GAP_FILL")
                 {
-                    var claimedPoints = answer.SelfAssessedPoints ?? 0;
-                    pointsEarned = Math.Clamp(claimedPoints, 0, question.Points);
-                    isCorrect = pointsEarned == question.Points;
+                    isCorrect = EvaluateGapFill(question, answer.GapAnswers);
+                    if (isCorrect)
+                    {
+                        pointsEarned = question.Points;
+                    }
+
+                    correctGapAnswers = question.QuizAnswers
+                        .Where(a => a.IsCorrect)
+                        .OrderBy(a => a.SubQuestionGroup)
+                        .Select(a => a.AnswerText)
+                        .ToList();
                 }
 
                 totalEarned += pointsEarned;
@@ -75,7 +85,8 @@ namespace Jamatho.Api.Services
                     MaxPoints = question.Points,
                     Explanation = question.Explanation,
                     SelectedAnswerIds = selectedAnswerIds.ToList(),
-                    CorrectAnswerIds = correctAnswerIds.ToList()
+                    CorrectAnswerIds = correctAnswerIds.ToList(),
+                    CorrectGapAnswers = correctGapAnswers.ToList()
                 });
             }
 
@@ -133,6 +144,58 @@ namespace Jamatho.Api.Services
                 CurrentStreak = currentStreak,
                 QuestionResults = questionResults
             };
+        }
+
+        public static bool EvaluateGapFill(QuizQuestion question, List<GapAnswerInputDto>? userGaps)
+        {
+            var correctGroups = question.QuizAnswers
+                .Where(a => a.IsCorrect)
+                .GroupBy(a => a.SubQuestionGroup)
+                .OrderBy(g => g.Key)
+                .ToList();
+
+            int totalExpectedGaps = correctGroups.Sum(g => g.Count());
+            if (userGaps == null || userGaps.Count != totalExpectedGaps)
+            {
+                return false;
+            }
+
+            var orderedUserValues = userGaps
+                .OrderBy(g => g.GapIndex)
+                .Select(g => NormalizeAnswer(g.Value))
+                .ToList();
+
+            int cursor = 0;
+            foreach (var group in correctGroups)
+            {
+                int count = group.Count();
+                var expectedSorted = group
+                    .Select(a => NormalizeAnswer(a.AnswerText))
+                    .OrderBy(v => v)
+                    .ToList();
+
+                var actualSorted = orderedUserValues
+                    .Skip(cursor)
+                    .Take(count)
+                    .OrderBy(v => v)
+                    .ToList();
+
+                if (!expectedSorted.SequenceEqual(actualSorted))
+                {
+                    return false;
+                }
+
+                cursor += count;
+            }
+
+            return true;
+        }
+
+        private static string NormalizeAnswer(string? input)
+        {
+            return string.IsNullOrWhiteSpace(input)
+                ? string.Empty
+                : input.Trim().Replace(',', '.').ToLowerInvariant();
         }
     }
 }

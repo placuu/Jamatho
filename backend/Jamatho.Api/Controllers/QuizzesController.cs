@@ -68,7 +68,7 @@ namespace Jamatho.Api.Controllers
                                 .Select(qa => new QuizAnswerDto
                                 {
                                     Id = qa.Id,
-                                    AnswerText = qa.AnswerText,
+                                    AnswerText = qq.QuestionType == "GAP_FILL" ? string.Empty : qa.AnswerText,
                                     SubQuestionGroup = qa.SubQuestionGroup
                                 }).ToList()
                         }).ToList()
