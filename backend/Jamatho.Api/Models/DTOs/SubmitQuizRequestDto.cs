@@ -10,6 +10,12 @@
     {
         public Guid QuestionId { get; set; }
         public List<Guid> SelectedAnswers { get; set; } = [];
-        public int? SelfAssessedPoints { get; set; }
+        public List<GapAnswerInputDto> GapAnswers { get; set; } = [];   
+    }
+
+    public class GapAnswerInputDto
+    {
+        public int GapIndex { get; set; }
+        public string Value { get; set; } = string.Empty;
     }
 }

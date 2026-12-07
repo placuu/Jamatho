@@ -25,5 +25,6 @@
         public string? Explanation { get; set; }
         public List<Guid> SelectedAnswerIds { get; set; } = [];
         public List<Guid> CorrectAnswerIds { get; set; } = [];
+        public List<string> CorrectGapAnswers { get; set; } = [];
     }
 }

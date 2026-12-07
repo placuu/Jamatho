@@ -52,10 +52,11 @@ namespace Jamatho.Api.Controllers
                         sp.StudentId == userId &&
                         sp.IsCompleted),
                     Answers = qq.QuizAnswers
+                        .OrderBy(a => a.SubQuestionGroup)
                         .Select(a => new QuestionBankAnswerDto
                         {
                             Id = a.Id,
-                            AnswerText = a.AnswerText,
+                            AnswerText = qq.QuestionType == "GAP_FILL" ? string.Empty : a.AnswerText,
                             SubQuestionGroup = a.SubQuestionGroup
                         })
                         .ToList()
@@ -89,7 +90,7 @@ namespace Jamatho.Api.Controllers
 
             bool isCorrect = question.QuestionType switch
             {
-                "SELF_CHECK" => dto.IsSelfCheckPassed == true,
+                "GAP_FILL" => QuizEvaluationService.EvaluateGapFill(question, dto.GapAnswers),
                 _ => correctAnswerIds.Count > 0
                      && dto.SelectedAnswerIds.Count == correctAnswerIds.Count
                      && !correctAnswerIds.Except(dto.SelectedAnswerIds).Any()
@@ -133,6 +134,12 @@ namespace Jamatho.Api.Controllers
             {
                 IsCorrect = isCorrect,
                 CorrectAnswerIds = correctAnswerIds,
+                CorrectGapAnsweres = question.QuestionType == "GAP_FILL" 
+                ? question.QuizAnswers
+                    .Where(a => a.IsCorrect)
+                    .OrderBy(a=> a.SubQuestionGroup)
+                    .Select(a => a.AnswerText)
+                    .ToList() : [],
                 Explanation = question.Explanation,
                 EarnedXp = earnedXp
             });

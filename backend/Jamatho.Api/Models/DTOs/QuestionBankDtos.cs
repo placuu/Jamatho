@@ -34,13 +34,14 @@
     public class CheckQuestionRequestDto
     {
         public List<Guid> SelectedAnswerIds { get; set; } = [];
-        public bool? IsSelfCheckPassed { get; set; }
+        public List<GapAnswerInputDto> GapAnswers { get; set; } = [];
     }
 
     public class CheckQuestionResultDto
     {
         public bool IsCorrect { get; set; }
         public List<Guid> CorrectAnswerIds { get; set; } = [];
+        public List<string> CorrectGapAnsweres { get; set; } = [];
         public string? Explanation { get; set; }
         public int EarnedXp { get; set; }
     }
