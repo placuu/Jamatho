@@ -1,21 +1,27 @@
-﻿using Jamatho.Api.Data;
-using Jamatho.Api.Services.Auth;
-using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using Jamatho.Api.Data;
 using Jamatho.Api.Models.DTOs;
-using Microsoft.EntityFrameworkCore;
 using Jamatho.Api.Models.Entities;
 using Jamatho.Api.Services;
+using Jamatho.Api.Services.Auth;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Jamatho.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class AuthController : ControllerBase
+    public class AuthController : BaseApiController
     {
         private readonly JamathoDbContext _context;
         private readonly ITokenService _tokenService;
         private readonly IPasswordService _passwordService;
         private readonly StudentProgressService _progressService;
+        private readonly IConfiguration _configuration; 
+        private readonly IEmailService _emailService;
 
         public AuthController(JamathoDbContext context, ITokenService tokenService, IPasswordService passwordService, StudentProgressService progressService)
         {
@@ -133,9 +139,9 @@ namespace Jamatho.Api.Controllers
 
             var parent = await _context.Parents.FirstOrDefaultAsync(p => p.Email == dto.Username);
 
-            if(parent != null)
+            if (parent != null)
             {
-                if(!_passwordService.VerifyPassword(dto.Password, parent.PasswordHashed))
+                if (!_passwordService.VerifyPassword(dto.Password, parent.PasswordHashed))
                 {
                     return Unauthorized("Niepoprawne dane logowania.");
                 }
@@ -151,6 +157,152 @@ namespace Jamatho.Api.Controllers
             }
 
             return Unauthorized("Nieprawidłowe dane logowania.");
+        }
+
+        [Authorize]
+        [HttpPost("change-password")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequestDto dto, CancellationToken cancellationToken)
+        {
+            if (dto.CurrentPassword == dto.NewPassword)
+            {
+                return BadRequest(new { message = "Hasła nie mogą być takie same." });
+            }
+
+            var userId = GetCurrentUserId();
+            var role = User.FindFirstValue(ClaimTypes.Role);
+
+            if (userId == Guid.Empty)
+            {
+                return Unauthorized(new { message = "Nie jesteś upoważniony" });
+            }
+
+            if (role == "Parent")
+            {
+                var parent = await _context.Parents.FirstOrDefaultAsync(p => p.Id == userId, cancellationToken);
+                if (parent == null)
+                {
+                    return Unauthorized(new { message = "Nie znaleziono konta użytkownika." });
+                }
+
+                if (!BCrypt.Net.BCrypt.Verify(dto.CurrentPassword, parent.PasswordHashed))
+                {
+                    return BadRequest(new { message = "Aktualne hasło jest nieprawidłowe." });
+                }
+
+                parent.PasswordHashed = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            }
+            else
+            {
+                var student = await _context.Students.FirstOrDefaultAsync(s => s.Id == userId, cancellationToken);
+                if (student == null)
+                {
+                    return BadRequest(new { message = "Nie znaleziono konta użytkownika." });
+                }
+
+                if (!BCrypt.Net.BCrypt.Verify(dto.CurrentPassword, student.PasswordHashed))
+                {
+                    return BadRequest(new { message = "Aktualne hasło jest nieprawidłowe." });
+                }
+
+                student.PasswordHashed = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+            return Ok(new { message = "Hasło zostało pomyślnie zmienione!" });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequestDto dto, CancellationToken cancellationToken)
+        {
+            var normalizedEmail = dto.Email.Trim().ToLowerInvariant();
+
+            var student = await _context.Students.FirstOrDefaultAsync(s => s.Email.ToLower() == normalizedEmail, cancellationToken);
+
+            Parent? parent = null;
+            if (student == null)
+            {
+                parent = await _context.Parents.FirstOrDefaultAsync(p => p.Email.ToLower() == normalizedEmail, cancellationToken);
+            }
+
+            if (student != null || parent != null)
+            {
+                var activeTokens = await _context.PasswordResetTokens
+                    .Where(t => !t.IsUsed && t.ExpiresAt > DateTime.UtcNow &&
+                    ((student != null && t.StudentId == student.Id) ||
+                    (parent != null && t.ParentId == parent.Id)))
+                    .ToListAsync(cancellationToken);
+
+                foreach (var oldToken in activeTokens)
+                {
+                    oldToken.IsUsed = true;
+                }
+
+                var rawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32))
+                    .Replace("+", "-")
+                    .Replace("/", "_")
+                    .TrimEnd('=');
+
+                var resetToken = new PasswordResetToken
+                {
+                    TokenHashed = HashToken(rawToken),
+                    ExpiresAt = DateTime.UtcNow.AddMinutes(30),
+                    StudentId = student?.Id,
+                    ParentId = parent?.Id,
+                };
+
+                _context.PasswordResetTokens.Add(resetToken);
+                await _context.SaveChangesAsync(cancellationToken);
+
+                var frontendUrl = _configuration["FrontendUrl"] ?? "http://localhost:5173";
+                var resetLink = $"{frontendUrl}/reset-password?token={rawToken}";
+
+                var targetEmail = student?.Email ?? parent!.Email;
+                await _emailService.SendPasswordResetEmailAsync(targetEmail, resetLink, cancellationToken);
+            }
+
+            return Ok(new { message = "Jeśli podany adres e-mail istnieje w bazie, wysłaliśmy na niego link do resetu hasła." });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequestDto dto, CancellationToken cancellationToken)
+        {
+            var incomingToken = HashToken(dto.Token);
+
+            var resetToken = await _context.PasswordResetTokens
+                .Include(t => t.Student)
+                .Include(t => t.Parent)
+                .FirstOrDefaultAsync(t => t.TokenHashed == incomingToken, cancellationToken);
+
+            if (resetToken == null || resetToken.IsUsed || resetToken.ExpiresAt < DateTime.UtcNow)
+            {
+                return BadRequest(new { message = "Link do resetowania hasła jest nieprawidłowy lub wygasł." });
+            }
+
+            if (resetToken.Student != null)
+            {
+                resetToken.Student.PasswordHashed = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            }
+            else if (resetToken.Parent != null)
+            {
+                resetToken.Parent.PasswordHashed = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            }
+            else
+            {
+                return BadRequest(new { message = "Nie znaleziono konta powiązanego z tym tokenem." });
+            }
+
+            resetToken.IsUsed = true;
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return Ok(new { message = "Hasło zostało zmienione. Możesz się teraz zalogować." });
+        }
+
+        private static string HashToken(string token)
+        {
+            var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(token));
+            return Convert.ToHexString(bytes);
         }
     }
 }
