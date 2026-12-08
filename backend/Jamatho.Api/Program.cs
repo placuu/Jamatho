@@ -25,6 +25,7 @@ builder.Services.AddScoped<ITokenService,  TokenService>();
 builder.Services.AddScoped<QuizEvaluationService>();
 builder.Services.AddScoped<IParentLinkService, ParentLinkService>();
 builder.Services.AddScoped<StudentProgressService>();
+builder.Services.AddScoped<IEmailService, ConsoleEmailService>();
 
 var secretKey = builder.Configuration["JwtSettings:SecretKey"]
     ?? throw new InvalidOperationException("Brak klucza JwtSettings:SecretKey w konfiguracji.");
