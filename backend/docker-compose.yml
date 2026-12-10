@@ -24,6 +24,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     ports:
       - "8080:8080"
     environment:
@@ -34,6 +36,11 @@ services:
       JwtSettings__Issuer: "JamathoApi"
       JwtSettings__Audience: "JamathoClient"
       JwtSettings__ExpiryMinutes: "1440"
+      EmailSettings__SmtpServer: "mailpit"
+      EmailSettings__SmtpPort: "1025"
+      EmailSettings__SenderName: "Jamatho"
+      EmailSettings__SenderEmail: "noreply@jamatho.local"
+
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: jamatho-pgadmin
@@ -49,6 +56,10 @@ services:
       - jamatho_pgadmin_data:/var/lib/pgadmin
       - ./servers.json:/pgadmin4/servers.json
 
+  mailpit:
+    image: axllent/mailpit
+    container_name: jamatho-mailpit
+     
 volumes:
   jamatho_pgdata:
   jamatho_pgadmin_data:
