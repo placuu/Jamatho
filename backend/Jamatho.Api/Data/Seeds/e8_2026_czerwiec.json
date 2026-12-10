@@ -211,65 +211,123 @@
         { "answerText": "$150\\text{ cm}^2$", "isCorrect": true, "subQuestionGroup": 0 }
       ]
     },
-    {
-      "questionNumber": 15,
-      "category": "Ułamki zwykłe i dziesiętne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na klombie rośnie $150$ tulipanów. Każdy z nich ma kwiat w jednym z trzech kolorów: w czerwonym, w żółtym albo w białym. Wśród tych kwiatów $\\frac{1}{5}$ ma kolor czerwony i $\\frac{1}{3}$ ma kolor żółty.\n\nOblicz, jaką część liczby wszystkich tulipanów stanowi liczba białych tulipanów na tym klombie. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy, jaką część wszystkich tulipanów stanowią łącznie tulipany czerwone i żółte:\n$\\frac{1}{5} + \\frac{1}{3} = \\frac{3}{15} + \\frac{5}{15} = \\frac{8}{15}$.\n\n2) Obliczamy, jaką część wszystkich tulipanów stanowią tulipany białe:\n$1 - \\frac{8}{15} = \\frac{15}{15} - \\frac{8}{15} = \\frac{7}{15}$.\n\nOdpowiedź: Liczba białych tulipanów stanowi $\\frac{7}{15}$ liczby wszystkich tulipanów na tym klombie.",
-      "answers": []
-    },
-    {
-      "questionNumber": 16,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Gra polega na rzucaniu piłką do kosza. Jeśli rzut jest celny, to liczba dotychczas zdobytych punktów jest zwiększana o $5$ punktów. Jeśli rzut jest nietrafiony, to liczba dotychczas zdobytych punktów jest zmniejszana o $4$ punkty. Janek rozpoczął grę z wynikiem $0$ punktów. Liczba celnych rzutów Janka jest trzy razy większa niż liczba rzutów, w których Janek nie trafił piłką do kosza. W rezultacie Janek zgromadził $132$ punkty.\n\nOblicz, ile razy Janek trafił piłką do kosza. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy przez $x$ liczbę rzutów nietrafionych.\nWówczas:\n- liczba rzutów celnych: $3x$,\n- punkty zdobyte za rzuty celne: $5 \\cdot 3x = 15x$,\n- punkty odjęte za rzuty nietrafione: $4x$.\n\nUkładamy i rozwiązujemy równanie:\n$15x - 4x = 132$\n$11x = 132 \\Rightarrow x = 12$ (rzutów nietrafionych).\n\nObliczamy liczbę rzutów celnych: $3 \\cdot 12 = 36$.\n\nOdpowiedź: Janek trafił piłką do kosza $36$ razy.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "W sklepie ogłoszono dwie promocje przy zakupie szamponu *Pięć ziół* (zobacz rysunek).\n\nOla i Ania kupiły szampony *Pięć ziół* w cenie promocyjnej. Ola kupiła dwie butelki o pojemności $500\\text{ ml}$ i zapłaciła $24\\text{ zł}$. Ania kupiła cztery butelki o pojemności $250\\text{ ml}$ i zapłaciła $23,50\\text{ zł}$.\n\nCzy w tym sklepie koszt zakupu bez promocji jednego litra szamponu *Pięć ziół* w butelkach o pojemności $500\\text{ ml}$ oraz koszt zakupu bez promocji jednego litra tego szamponu w butelkach o pojemności $250\\text{ ml}$ jest taki sam? Zapisz obliczenia.",
-      "imageUrl": "e8_2026_czerwiec_q17.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy cenę bez promocji $1$ litra szamponu w butelkach o pojemności $500\\text{ ml}$ (oznaczmy przez $x$ cenę jednej butelki $500\\text{ ml}$ bez promocji):\n$x + 0,6x = 24\\text{ zł} \\Rightarrow 1,6x = 24\\text{ zł} \\Rightarrow x = 15\\text{ zł}$.\nJeden litr to dwie butelki po $500\\text{ ml}$, więc koszt bez promocji wynosi: $2 \\cdot 15\\text{ zł} = 30\\text{ zł}$.\n\n2) Obliczamy cenę bez promocji $1$ litra szamponu w butelkach o pojemności $250\\text{ ml}$ (oznaczmy przez $y$ cenę jednej butelki $250\\text{ ml}$ bez promocji):\n$3y + 1\\text{ zł} = 23,50\\text{ zł} \\Rightarrow 3y = 22,50\\text{ zł} \\Rightarrow y = 7,50\\text{ zł}$.\nJeden litr to cztery butelki po $250\\text{ ml}$, więc koszt bez promocji wynosi: $4 \\cdot 7,50\\text{ zł} = 30\\text{ zł}$.\n\nOdpowiedź: Tak, koszt zakupu bez promocji jednego litra szamponu w obu przypadkach jest taki sam i wynosi $30\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Proste $k$ i $l$ są równoległe. Na prostej $l$ zaznaczono punkty $D, A, B$, a na prostej $k$ zaznaczono punkty $C$ i $E$. Odcinek $CD$ jest prostopadły do prostych $k$ i $l$. Kąt $ACD$ ma miarę $40^\\circ$ i kąt $ECB$ ma miarę $26^\\circ$ (zobacz rysunek).\n\nCzy trójkąt $ABC$ jest równoramienny? Odpowiedź uzasadnij.",
-      "imageUrl": "e8_2026_czerwiec_q18.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Kąty $ECB$ i $ABC$ są kątami naprzemianległymi utworzonymi przez proste równoległe $k$ i $l$ przecięte prostą $BC$, zatem:\n$|\\sphericalangle ABC| = |\\sphericalangle ECB| = 26^\\circ$.\n\n2) Odcinek $CD$ jest prostopadły do prostej $k$, więc $|\\sphericalangle DCE| = 90^\\circ$. Stąd obliczamy miarę kąta $BCA$:\n$|\\sphericalangle BCA| = 90^\\circ - 40^\\circ - 26^\\circ = 24^\\circ$.\n\n3) Obliczamy miarę trzeciego kąta wewnętrznego trójkąta $ABC$:\n$|\\sphericalangle CAB| = 180^\\circ - 26^\\circ - 24^\\circ = 130^\\circ$.\n\nKąty wewnętrzne trójkąta $ABC$ mają miary $24^\\circ$, $26^\\circ$ i $130^\\circ$. Ponieważ żadne dwa kąty w tym trójkącie nie mają równej miary, trójkąt $ABC$ nie jest równoramienny.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest trapez prostokątny $ABCD$, którego długość boku $BC$ jest równa $8\\text{ cm}$, a kąt $DAB$ ma miarę $45^\\circ$ (zobacz rysunek). Długość boku $AB$ jest trzy razy większa od długości boku $CD$.\n\nOblicz pole trapezu $ABCD$. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_czerwiec_q19.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość krótszej podstawy $|CD| = x$. Wtedy $|AB| = 3x$.\n\n2) Poprowadźmy wysokość $DE$ trapezu na podstawę $AB$. Wówczas $|DE| = |BC| = 8\\text{ cm}$ oraz $|EB| = |CD| = x$, więc $|AE| = 3x - x = 2x$.\n\n3) Trójkąt $AED$ jest trójkątem prostokątnym o kącie ostrym $45^\\circ$, czyli jest równoramienny:\n$|AE| = |DE| = 8\\text{ cm}$.\n\n4) Wyznaczamy $x$ oraz długości podstaw trapezu:\n$2x = 8\\text{ cm} \\Rightarrow x = 4\\text{ cm}$, zatem $|CD| = 4\\text{ cm}$, a $|AB| = 3 \\cdot 4\\text{ cm} = 12\\text{ cm}$.\n\n5) Obliczamy pole trapezu $ABCD$:\n$P = \\frac{|AB| + |CD|}{2} \\cdot |BC| = \\frac{12 + 4}{2} \\cdot 8 = \\frac{16}{2} \\cdot 8 = 8 \\cdot 8 = 64\\text{ cm}^2$.\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe $64\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "W graniastosłupie prostym o podstawie trójkąta prostokątnego najkrótsza krawędź podstawy ma długość $5\\text{ cm}$. Ściana boczna tego graniastosłupa o największej powierzchni jest kwadratem o polu $169\\text{ cm}^2$.\n\nOblicz objętość tego graniastosłupa. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_czerwiec_q20.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Ściana boczna o największej powierzchni w graniastosłupie prostym znajduje się przy najdłuższej krawędzi podstawy (czyli przy przeciwprostokątnej $c$ trójkąta prostokątnego). Ponieważ ta ściana jest kwadratem o polu $169\\text{ cm}^2$, jej bok ma długość:\n$a = \\sqrt{169} = 13\\text{ cm}$.\nStąd przeciwprostokątna podstawy $c = 13\\text{ cm}$ oraz wysokość graniastosłupa $H = 13\\text{ cm}$.\n\n2) Z twierdzenia Pitagorasa obliczamy długość drugiej przyprostokątnej $b$ podstawy:\n$5^2 + b^2 = 13^2 \\Rightarrow 25 + b^2 = 169 \\Rightarrow b^2 = 144 \\Rightarrow b = 12\\text{ cm}$.\n\n3) Obliczamy pole podstawy graniastosłupa:\n$P_p = \\frac{1}{2} \\cdot 5 \\cdot 12 = 30\\text{ cm}^2$.\n\n4) Obliczamy objętość graniastosłupa:\n$V = P_p \\cdot H = 30 \\cdot 13 = 390\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa $390\\text{ cm}^3$.",
-      "answers": []
-    }
+    
+  {
+    "questionNumber": 15,
+    "category": "Ułamki zwykłe i dziesiętne",
+    "questionType": "GAP_FILL",
+    "questionText": "Na klombie rośnie $150$ tulipanów. Każdy z nich ma kwiat w jednym z trzech kolorów: w czerwonym, w żółtym albo w białym. Wśród tych kwiatów $\\frac{1}{5}$ ma kolor czerwony i $\\frac{1}{3}$ ma kolor żółty.\n\nOblicz, jaką część liczby wszystkich tulipanów stanowi liczba białych tulipanów na tym klombie.\n\nOdpowiedź: Liczba białych tulipanów stanowi {{1}}/{{2}} liczby wszystkich tulipanów na tym klombie (zapisz w postaci ułamka zwykłego nieskracalnego).",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy, jaką część wszystkich tulipanów stanowią łącznie tulipany czerwone i żółte:\n$\\frac{1}{5} + \\frac{1}{3} = \\frac{3}{15} + \\frac{5}{15} = \\frac{8}{15}$.\n\n2) Obliczamy, jaką część wszystkich tulipanów stanowią tulipany białe:\n$1 - \\frac{8}{15} = \\frac{15}{15} - \\frac{8}{15} = \\frac{7}{15}$.\n\nOdpowiedź: Liczba białych tulipanów stanowi $\\frac{7}{15}$ liczby wszystkich tulipanów na tym klombie.",
+    "answers": [
+      {
+        "answerText": "7",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "15",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Gra polega na rzucaniu piłką do kosza. Jeśli rzut jest celny, to liczba dotychczas zdobytych punktów jest zwiększana o $5$ punktów. Jeśli rzut jest nietrafiony, to liczba dotychczas zdobytych punktów jest zmniejszana o $4$ punkty. Janek rozpoczął grę z wynikiem $0$ punktów. Liczba celnych rzutów Janka jest trzy razy większa niż liczba rzutów, w których Janek nie trafił piłką do kosza. W rezultacie Janek zgromadził $132$ punkty.\n\nOblicz, ile razy Janek trafił piłką do kosza.\n\nOdpowiedź: Janek trafił piłką do kosza {{1}} razy.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy przez $x$ liczbę rzutów nietrafionych.\nWówczas:\n- liczba rzutów celnych: $3x$,\n- punkty zdobyte za rzuty celne: $5 \\cdot 3x = 15x$,\n- punkty odjęte za rzuty nietrafione: $4x$.\n\nUkładamy i rozwiązujemy równanie:\n$15x - 4x = 132$\n$11x = 132 \\Rightarrow x = 12$ (rzutów nietrafionych).\n\nObliczamy liczbę rzutów celnych: $3 \\cdot 12 = 36$.\n\nOdpowiedź: Janek trafił piłką do kosza $36$ razy.",
+    "answers": [
+      {
+        "answerText": "36",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "W sklepie ogłoszono dwie promocje przy zakupie szamponu *Pięć ziół* (zobacz rysunek).\n\nOla i Ania kupiły szampony *Pięć ziół* w cenie promocyjnej. Ola kupiła dwie butelki o pojemności $500\\text{ ml}$ i zapłaciła $24\\text{ zł}$. Ania kupiła cztery butelki o pojemności $250\\text{ ml}$ i zapłaciła $23,50\\text{ zł}$.\n\nCzy w tym sklepie koszt zakupu bez promocji jednego litra szamponu *Pięć ziół* w butelkach o pojemności $500\\text{ ml}$ oraz koszt zakupu bez promocji jednego litra tego szamponu w butelkach o pojemności $250\\text{ ml}$ jest taki sam?\n\nOdpowiedź: Koszt zakupu bez promocji $1$ litra szamponu w butelkach o pojemności $500\\text{ ml}$ wynosi {{1}} zł, a w butelkach o pojemności $250\\text{ ml}$ wynosi {{2}} zł, zatem w obu przypadkach koszt jest taki sam.",
+    "imageUrl": "e8_2026_czerwiec_q17.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy cenę bez promocji $1$ litra szamponu w butelkach o pojemności $500\\text{ ml}$ (oznaczmy przez $x$ cenę jednej butelki $500\\text{ ml}$ bez promocji):\n$x + 0,6x = 24\\text{ zł} \\Rightarrow 1,6x = 24\\text{ zł} \\Rightarrow x = 15\\text{ zł}$.\nJeden litr to dwie butelki po $500\\text{ ml}$, więc koszt bez promocji wynosi: $2 \\cdot 15\\text{ zł} = 30\\text{ zł}$.\n\n2) Obliczamy cenę bez promocji $1$ litra szamponu w butelkach o pojemności $250\\text{ ml}$ (oznaczmy przez $y$ cenę jednej butelki $250\\text{ ml}$ bez promocji):\n$3y + 1\\text{ zł} = 23,50\\text{ zł} \\Rightarrow 3y = 22,50\\text{ zł} \\Rightarrow y = 7,50\\text{ zł}$.\nJeden litr to cztery butelki po $250\\text{ ml}$, więc koszt bez promocji wynosi: $4 \\cdot 7,50\\text{ zł} = 30\\text{ zł}$.\n\nOdpowiedź: Tak, koszt zakupu bez promocji jednego litra szamponu w obu przypadkach jest taki sam i wynosi $30\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "30",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "30",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+    "questionType": "GAP_FILL",
+    "questionText": "Proste $k$ i $l$ są równoległe. Na prostej $l$ zaznaczono punkty $D, A, B$, a na prostej $k$ zaznaczono punkty $C$ i $E$. Odcinek $CD$ jest prostopadły do prostych $k$ i $l$. Kąt $ACD$ ma miarę $40^\\circ$ i kąt $ECB$ ma miarę $26^\\circ$ (zobacz rysunek).\n\nCzy trójkąt $ABC$ jest równoramienny? Odpowiedź uzasadnij.\n\nOdpowiedź: Kąty wewnętrzne trójkąta $ABC$ mają miary {{1}}$^\\circ$, {{2}}$^\\circ$ oraz {{3}}$^\\circ$, więc trójkąt $ABC$ nie jest równoramienny.",
+    "imageUrl": "e8_2026_czerwiec_q18.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Kąty $ECB$ i $ABC$ są kątami naprzemianległymi utworzonymi przez proste równoległe $k$ i $l$ przecięte prostą $BC$, zatem:\n$|\\sphericalangle ABC| = |\\sphericalangle ECB| = 26^\\circ$.\n\n2) Odcinek $CD$ jest prostopadły do prostej $k$, więc $|\\sphericalangle DCE| = 90^\\circ$. Stąd obliczamy miarę kąta $BCA$:\n$|\\sphericalangle BCA| = 90^\\circ - 40^\\circ - 26^\\circ = 24^\\circ$.\n\n3) Obliczamy miarę trzeciego kąta wewnętrznego trójkąta $ABC$:\n$|\\sphericalangle CAB| = 180^\\circ - 26^\\circ - 24^\\circ = 130^\\circ$.\n\nKąty wewnętrzne trójkąta $ABC$ mają miary $24^\\circ$, $26^\\circ$ i $130^\\circ$. Ponieważ żadne dwa kąty w tym trójkącie nie mają równej miary, trójkąt $ABC$ nie jest równoramienny.",
+    "answers": [
+      {
+        "answerText": "24",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "26",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "130",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest trapez prostokątny $ABCD$, którego długość boku $BC$ jest równa $8\\text{ cm}$, a kąt $DAB$ ma miarę $45^\\circ$ (zobacz rysunek). Długość boku $AB$ jest trzy razy większa od długości boku $CD$.\n\nOblicz pole trapezu $ABCD$.\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_2026_czerwiec_q19.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość krótszej podstawy $|CD| = x$. Wtedy $|AB| = 3x$.\n\n2) Poprowadźmy wysokość $DE$ trapezu na podstawę $AB$. Wówczas $|DE| = |BC| = 8\\text{ cm}$ oraz $|EB| = |CD| = x$, więc $|AE| = 3x - x = 2x$.\n\n3) Trójkąt $AED$ jest trójkątem prostokątnym o kącie ostrym $45^\\circ$, czyli jest równoramienny:\n$|AE| = |DE| = 8\\text{ cm}$.\n\n4) Wyznaczamy $x$ oraz długości podstaw trapezu:\n$2x = 8\\text{ cm} \\Rightarrow x = 4\\text{ cm}$, zatem $|CD| = 4\\text{ cm}$, a $|AB| = 3 \\cdot 4\\text{ cm} = 12\\text{ cm}$.\n\n5) Obliczamy pole trapezu $ABCD$:\n$P = \\frac{|AB| + |CD|}{2} \\cdot |BC| = \\frac{12 + 4}{2} \\cdot 8 = \\frac{16}{2} \\cdot 8 = 8 \\cdot 8 = 64\\text{ cm}^2$.\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe $64\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "64",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "W graniastosłupie prostym o podstawie trójkąta prostokątnego najkrótsza krawędź podstawy ma długość $5\\text{ cm}$. Ściana boczna tego graniastosłupa o największej powierzchni jest kwadratem o polu $169\\text{ cm}^2$.\n\nOblicz objętość tego graniastosłupa.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa {{1}} $\\text{cm}^3$.",
+    "imageUrl": "e8_2026_czerwiec_q20.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Ściana boczna o największej powierzchni w graniastosłupie prostym znajduje się przy najdłuższej krawędzi podstawy (czyli przy przeciwprostokątnej $c$ trójkąta prostokątnego). Ponieważ ta ściana jest kwadratem o polu $169\\text{ cm}^2$, jej bok ma długość:\n$a = \\sqrt{169} = 13\\text{ cm}$.\nStąd przeciwprostokątna podstawy $c = 13\\text{ cm}$ oraz wysokość graniastosłupa $H = 13\\text{ cm}$.\n\n2) Z twierdzenia Pitagorasa obliczamy długość drugiej przyprostokątnej $b$ podstawy:\n$5^2 + b^2 = 13^2 \\Rightarrow 25 + b^2 = 169 \\Rightarrow b^2 = 144 \\Rightarrow b = 12\\text{ cm}$.\n\n3) Obliczamy pole podstawy graniastosłupa:\n$P_p = \\frac{1}{2} \\cdot 5 \\cdot 12 = 30\\text{ cm}^2$.\n\n4) Obliczamy objętość graniastosłupa:\n$V = P_p \\cdot H = 30 \\cdot 13 = 390\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa $390\\text{ cm}^3$.",
+    "answers": [
+      {
+        "answerText": "390",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+
   ]
 }

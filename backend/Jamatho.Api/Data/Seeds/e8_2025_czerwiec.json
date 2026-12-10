@@ -222,65 +222,108 @@
         { "answerText": "$15\\text{ dm}^3$", "isCorrect": true, "subQuestionGroup": 0 }
       ]
     },
-    {
-      "questionNumber": 16,
-      "category": "Procenty",
-      "questionType": "SELF_CHECK",
-      "questionText": "Takie same hulajnogi są sprzedawane w sklepach A, B, C. W sklepie B cena hulajnogi stanowi $80\\%$ ceny hulajnogi w sklepie A. W sklepie C cena hulajnogi stanowi $120\\%$ ceny hulajnogi w sklepie B.\n\nUzasadnij, że cena hulajnogi w sklepie C jest niższa od ceny hulajnogi w sklepie A. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę hulajnogi w sklepie A jako $x$ (gdzie $x > 0$).\nCena hulajnogi w sklepie B wynosi: $80\\% \\cdot x = 0,8x$.\nCena hulajnogi w sklepie C wynosi: $120\\% \\cdot 0,8x = 1,2 \\cdot 0,8x = 0,96x$.\n\nPonieważ $0,96x < 1x$ ($96\\%$ ceny ze sklepu A jest mniejsze niż $100\\%$), cena hulajnogi w sklepie C jest niższa od ceny hulajnogi w sklepie A.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Ułamki zwykłe i dziesiętne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Kamil otrzymał $300$ złotych na zakup koszulki i torby sportowej. Na koszulkę wydał $\\frac{1}{5}$ tej kwoty. Za torbę sportową zapłacił $\\frac{3}{5}$ kwoty, która została mu po zakupie koszulki.\n\nOblicz, ile złotych zostało Kamilowi po zakupach. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Koszt zakupu koszulki:\n$\\frac{1}{5} \\cdot 300\\text{ zł} = 60\\text{ zł}$\n\n2) Kwota pozostała po zakupie koszulki:\n$300\\text{ zł} - 60\\text{ zł} = 240\\text{ zł}$\n\n3) Koszt zakupu torby sportowej:\n$\\frac{3}{5} \\cdot 240\\text{ zł} = 3 \\cdot 48\\text{ zł} = 144\\text{ zł}$\n\n4) Kwota, która została Kamilowi po zakupach:\n$240\\text{ zł} - 144\\text{ zł} = 96\\text{ zł}$\n\nOdpowiedź: Po zakupach Kamilowi zostało $96\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Kuba i Paweł wyruszyli o godzinie $8:44$ ze szkoły na basen tą samą trasą o długości $7,5\\text{ km}$. Kuba wyruszył skuterem i dojechał na basen o $9:06$. Paweł przejechał tę trasę rowerem elektrycznym z prędkością $18\\frac{\\text{km}}{\\text{h}}$.\n\nOblicz, który z chłopców przejechał tę trasę w krótszym czasie. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Czas przejazdu Kuby na skuterze:\nOd $8:44$ do $9:06$ upłynęły $22$ minuty.\n\n2) Czas przejazdu Pawła rowerem elektrycznym:\n$t = \\frac{s}{v} = \\frac{7,5\\text{ km}}{18\\frac{\\text{km}}{\\text{h}}} = \\frac{75}{180}\\text{ h} = \\frac{25}{60}\\text{ h} = 25$ minut.\n\n3) Porównanie czasów przejazdu:\n$22\\text{ minuty} < 25\\text{ minut}$.\n\nOdpowiedź: Kuba przejechał tę trasę w krótszym czasie.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Liczby naturalne, całkowite i oś liczbowa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dane są dwie osie liczbowe (zobacz rysunek). Na pierwszej z nich zaznaczono punkty $K, L, M$ oraz podano współrzędne punktów $K$ i $L$. Odcinek $KM$ jest podzielony na $9$ równych części. Na drugiej osi liczbowej zaznaczono punkty $P, R, S$ oraz podano współrzędne punktów $P$ i $S$. Odcinek $PS$ jest podzielony na $9$ równych części.\n\nOblicz iloczyn $xy$. Zapisz obliczenia.",
-      "imageUrl": "e8_2025_czerwiec_q19.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Pierwsza oś liczbowa:\nOd punktu $K = 0$ do punktu $L = 5$ znajdują się $2$ równe odcinki, więc długość jednego odcinka wynosi: $5 : 2 = 2,5$.\nPunkt $M$ leży w odległości $9$ odcinków od $K$, zatem: $x = 9 \\cdot 2,5 = 22,5$.\n\n2) Druga oś liczbowa:\nOd punktu $P = 0$ do punktu $S = 18$ znajdują się $9$ równych odcinków, więc długość jednego odcinka wynosi: $18 : 9 = 2$.\nPunkt $R$ leży w odległości $3$ odcinków od $P$, zatem: $y = 3 \\cdot 2 = 6$.\n\n3) Iloczyn $xy$:\n$x \\cdot y = 22,5 \\cdot 6 = 135$.\n\nOdpowiedź: Iloczyn $xy$ jest równy $135$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Obwód trójkąta równoramiennego jest równy $36\\text{ cm}$. Ramię tego trójkąta jest o $3\\text{ cm}$ dłuższe od jego podstawy.\n\nOblicz pole tego trójkąta. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość podstawy jako $x$, a długość ramienia jako $x + 3$.\nUkładamy równanie na obwód:\n$x + 2(x + 3) = 36$\n$3x + 6 = 36$\n$3x = 30 \\Rightarrow x = 10\\text{ cm}$ (podstawa).\nDługość ramienia: $10 + 3 = 13\\text{ cm}$.\n\n2) Wysokość $h$ opuszczona na podstawę dzieli ją na połowy po $5\\text{ cm}$. Z twierdzenia Pitagorasa:\n$h^2 + 5^2 = 13^2$\n$h^2 + 25 = 169$\n$h^2 = 144 \\Rightarrow h = 12\\text{ cm}$.\n\n3) Pole trójkąta:\n$P = \\frac{1}{2} \\cdot 10\\text{ cm} \\cdot 12\\text{ cm} = 60\\text{ cm}^2$.\n\nOdpowiedź: Pole tego trójkąta jest równe $60\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 21,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest ostrosłup prawidłowy czworokątny, którego krawędź podstawy ma długość $3,5\\text{ cm}$. Wysokość ostrosłupa jest o $8\\text{ cm}$ mniejsza od obwodu jego podstawy.\n\nOblicz objętość tego ostrosłupa. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Podstawą ostrosłupa prawidłowego czworokątnego jest kwadrat o boku $a = 3,5\\text{ cm}$.\nPole podstawy: $P_p = (3,5\\text{ cm})^2 = 12,25\\text{ cm}^2$.\n\n2) Obwód podstawy:\n$\\text{Obw} = 4 \\cdot 3,5\\text{ cm} = 14\\text{ cm}$.\n\n3) Wysokość ostrosłupa:\n$H = 14\\text{ cm} - 8\\text{ cm} = 6\\text{ cm}$.\n\n4) Objętość ostrosłupa:\n$V = \\frac{1}{3} \\cdot P_p \\cdot H = \\frac{1}{3} \\cdot 12,25\\text{ cm}^2 \\cdot 6\\text{ cm} = 2 \\cdot 12,25\\text{ cm}^3 = 24,5\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego ostrosłupa jest równa $24,5\\text{ cm}^3$.",
-      "answers": []
-    }
+    
+  {
+    "questionNumber": 16,
+    "category": "Procenty",
+    "questionType": "GAP_FILL",
+    "questionText": "Takie same hulajnogi są sprzedawane w sklepach A, B, C. W sklepie B cena hulajnogi stanowi $80\\%$ ceny hulajnogi w sklepie A. W sklepie C cena hulajnogi stanowi $120\\%$ ceny hulajnogi w sklepie B.\n\nUzasadnij, że cena hulajnogi w sklepie C jest niższa od ceny hulajnogi w sklepie A.\n\nOdpowiedź: Cena hulajnogi w sklepie C stanowi {{1}}% ceny hulajnogi w sklepie A, więc jest niższa od ceny w sklepie A.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę hulajnogi w sklepie A jako $x$ (gdzie $x > 0$).\nCena hulajnogi w sklepie B wynosi: $80\\% \\cdot x = 0,8x$.\nCena hulajnogi w sklepie C wynosi: $120\\% \\cdot 0,8x = 1,2 \\cdot 0,8x = 0,96x$.\n\nPonieważ $0,96x < 1x$ ($96\\%$ ceny ze sklepu A jest mniejsze niż $100\\%$), cena hulajnogi w sklepie C jest niższa od ceny hulajnogi w sklepie A.",
+    "answers": [
+      {
+        "answerText": "96",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Ułamki zwykłe i dziesiętne",
+    "questionType": "GAP_FILL",
+    "questionText": "Kamil otrzymał $300$ złotych na zakup koszulki i torby sportowej. Na koszulkę wydał $\\frac{1}{5}$ tej kwoty. Za torbę sportową zapłacił $\\frac{3}{5}$ kwoty, która została mu po zakupie koszulki.\n\nOblicz, ile złotych zostało Kamilowi po zakupach.\n\nOdpowiedź: Po zakupach Kamilowi zostało {{1}} zł.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Koszt zakupu koszulki:\n$\\frac{1}{5} \\cdot 300\\text{ zł} = 60\\text{ zł}$\n\n2) Kwota pozostała po zakupie koszulki:\n$300\\text{ zł} - 60\\text{ zł} = 240\\text{ zł}$\n\n3) Koszt zakupu torby sportowej:\n$\\frac{3}{5} \\cdot 240\\text{ zł} = 3 \\cdot 48\\text{ zł} = 144\\text{ zł}$\n\n4) Kwota, która została Kamilowi po zakupach:\n$240\\text{ zł} - 144\\text{ zł} = 96\\text{ zł}$\n\nOdpowiedź: Po zakupach Kamilowi zostało $96\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "96",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Kuba i Paweł wyruszyli o godzinie $8:44$ ze szkoły na basen tą samą trasą o długości $7,5\\text{ km}$. Kuba wyruszył skuterem i dojechał na basen o $9:06$. Paweł przejechał tę trasę rowerem elektrycznym z prędkością $18\\frac{\\text{km}}{\\text{h}}$.\n\nOblicz, który z chłopców przejechał tę trasę w krótszym czasie.\n\nOdpowiedź: Kuba przejechał trasę w czasie {{1}} minut, a Paweł w czasie {{2}} minut, zatem krócej jechał Kuba.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Czas przejazdu Kuby na skuterze:\nOd $8:44$ do $9:06$ upłynęły $22$ minuty.\n\n2) Czas przejazdu Pawła rowerem elektrycznym:\n$t = \\frac{s}{v} = \\frac{7,5\\text{ km}}{18\\frac{\\text{km}}{\\text{h}}} = \\frac{75}{180}\\text{ h} = \\frac{25}{60}\\text{ h} = 25$ minut.\n\n3) Porównanie czasów przejazdu:\n$22\\text{ minuty} < 25\\text{ minut}$.\n\nOdpowiedź: Kuba przejechał tę trasę w krótszym czasie.",
+    "answers": [
+      {
+        "answerText": "22",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "25",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Liczby naturalne, całkowite i oś liczbowa",
+    "questionType": "GAP_FILL",
+    "questionText": "Dane są dwie osie liczbowe (zobacz rysunek). Na pierwszej z nich zaznaczono punkty $K, L, M$ oraz podano współrzędne punktów $K$ i $L$. Odcinek $KM$ jest podzielony na $9$ równych części. Na drugiej osi liczbowej zaznaczono punkty $P, R, S$ oraz podano współrzędne punktów $P$ i $S$. Odcinek $PS$ jest podzielony na $9$ równych części.\n\nOblicz iloczyn $xy$.\n\nOdpowiedź: Iloczyn $xy$ jest równy {{1}}.",
+    "imageUrl": "e8_2025_czerwiec_q19.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Pierwsza oś liczbowa:\nOd punktu $K = 0$ do punktu $L = 5$ znajdują się $2$ równe odcinki, więc długość jednego odcinka wynosi: $5 : 2 = 2,5$.\nPunkt $M$ leży w odległości $9$ odcinków od $K$, zatem: $x = 9 \\cdot 2,5 = 22,5$.\n\n2) Druga oś liczbowa:\nOd punktu $P = 0$ do punktu $S = 18$ znajdują się $9$ równych odcinków, więc długość jednego odcinka wynosi: $18 : 9 = 2$.\nPunkt $R$ leży w odległości $3$ odcinków od $P$, zatem: $y = 3 \\cdot 2 = 6$.\n\n3) Iloczyn $xy$:\n$x \\cdot y = 22,5 \\cdot 6 = 135$.\n\nOdpowiedź: Iloczyn $xy$ jest równy $135$.",
+    "answers": [
+      {
+        "answerText": "135",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+    "questionType": "GAP_FILL",
+    "questionText": "Obwód trójkąta równoramiennego jest równy $36\\text{ cm}$. Ramię tego trójkąta jest o $3\\text{ cm}$ dłuższe od jego podstawy.\n\nOblicz pole tego trójkąta.\n\nOdpowiedź: Pole tego trójkąta jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość podstawy jako $x$, a długość ramienia jako $x + 3$.\nUkładamy równanie na obwód:\n$x + 2(x + 3) = 36$\n$3x + 6 = 36$\n$3x = 30 \\Rightarrow x = 10\\text{ cm}$ (podstawa).\nDługość ramienia: $10 + 3 = 13\\text{ cm}$.\n\n2) Wysokość $h$ opuszczona na podstawę dzieli ją na połowy po $5\\text{ cm}$. Z twierdzenia Pitagorasa:\n$h^2 + 5^2 = 13^2$\n$h^2 + 25 = 169$\n$h^2 = 144 \\Rightarrow h = 12\\text{ cm}$.\n\n3) Pole trójkąta:\n$P = \\frac{1}{2} \\cdot 10\\text{ cm} \\cdot 12\\text{ cm} = 60\\text{ cm}^2$.\n\nOdpowiedź: Pole tego trójkąta jest równe $60\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "60",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest ostrosłup prawidłowy czworokątny, w którym krawędź podstawy ma długość $3,5\\text{ cm}$. Wysokość ostrosłupa jest o $8\\text{ cm}$ mniejsza od obwodu jego podstawy.\n\nOblicz objętość tego ostrosłupa.\n\nOdpowiedź: Objętość tego ostrosłupa jest równa {{1}} $\\text{cm}^3$.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Podstawą ostrosłupa prawidłowego czworokątnego jest kwadrat o boku $a = 3,5\\text{ cm}$.\nPole podstawy: $P_p = (3,5\\text{ cm})^2 = 12,25\\text{ cm}^2$.\n\n2) Obwód podstawy:\n$\\text{Obw} = 4 \\cdot 3,5\\text{ cm} = 14\\text{ cm}$.\n\n3) Wysokość ostrosłupa:\n$H = 14\\text{ cm} - 8\\text{ cm} = 6\\text{ cm}$.\n\n4) Objętość ostrosłupa:\n$V = \\frac{1}{3} \\cdot P_p \\cdot H = \\frac{1}{3} \\cdot 12,25\\text{ cm}^2 \\cdot 6\\text{ cm} = 2 \\cdot 12,25\\text{ cm}^3 = 24,5\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego ostrosłupa jest równa $24,5\\text{ cm}^3$.",
+    "answers": [
+      {
+        "answerText": "24,5",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+
   ]
 }

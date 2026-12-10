@@ -223,65 +223,108 @@
         { "answerText": "Długość okręgu $\\mathcal{O}$ jest równa $20\\pi\\text{ cm}$.", "isCorrect": true, "subQuestionGroup": 2 }
       ]
     },
-    {
-      "questionNumber": 16,
-      "category": "Liczby naturalne, całkowite i oś liczbowa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na festyn wpuszczano uczestników jednym wejściem. Pierwszy wchodzący otrzymał i sok, i ciastko. Następnie co szósty wchodzący otrzymywał sok, a co dziesiąty wchodzący otrzymywał ciastko.\n\nTo znaczy, że sok otrzymali wchodzący: pierwszy, siódmy, trzynasty itd. A ciastko otrzymali wchodzący: pierwszy, jedenasty, dwudziesty pierwszy itd. Na festyn przyszło $450$ osób.\n\nOblicz, ilu uczestników tego festynu otrzymało i sok, i ciastko. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Wyznaczamy najmniejszą wspólną wielokrotność liczb $6$ i $10$:\nWielokrotności $6$: $6, 12, 18, 24, 30, \\dots$\nWielokrotności $10$: $10, 20, 30, \\dots$\n$\\text{NWW}(6, 10) = 30$.\n\n2) Oznacza to, że co $30.$ osoba (począwszy od pierwszej, czyli o numerach $1, 31, 61, \\dots, 421$) otrzymała jednocześnie i sok, i ciastko.\n\n3) Dzielimy liczbę wszystkich uczestników na grupy $30$-osobowe:\n$450 : 30 = 15$.\n\nOdpowiedź: Sok i ciastko otrzymało $15$ uczestników tego festynu.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest trójkąt $ABC$, w którym długości boków opisano za pomocą wyrażeń algebraicznych (zobacz rysunek). Długość boku $AC$ w tym trójkącie jest równa długości boku $BC$.\n\nUzasadnij, że trójkąt $ABC$ jest równoboczny. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_grudzien_q17.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Z równości boków $AC$ i $BC$ układamy równanie:\n$3x - 12 = 88 - 2x$\n$5x = 100$\n$x = 20$\n\n2) Obliczamy długości wszystkich trzech boków dla $x = 20$:\n$|AC| = 3 \\cdot 20 - 12 = 60 - 12 = 48$\n$|BC| = 88 - 2 \\cdot 20 = 88 - 40 = 48$\n$|AB| = 1,5 \\cdot 20 + 18 = 30 + 18 = 48$\n\nPonieważ $|AC| = |BC| = |AB| = 48$ (wszystkie boki mają jednakową długość), trójkąt $ABC$ jest równoboczny.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na rysunku przedstawiono trapez równoramienny $ABCD$, w którym $|AD| = |BC| = 13\\text{ cm}$. Wysokość $DE$ oraz krótsza podstawa $CD$ mają długość po $12\\text{ cm}$.\n\nOblicz pole trapezu $ABCD$. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_grudzien_q18.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość odcinka $AE$ z twierdzenia Pitagorasa dla trójkąta prostokątnego $AED$:\n$|AE|^2 + 12^2 = 13^2$\n$|AE|^2 + 144 = 169$\n$|AE|^2 = 25 \\Rightarrow |AE| = 5\\text{ cm}$\n\n2) Ponieważ trapez $ABCD$ jest równoramienny, opuszczenie drugiej wysokości z wierzchołka $C$ na bok $AB$ odcina odcinek długości $5\\text{ cm}$. Długość dłuższej podstawy $AB$ wynosi:\n$|AB| = 12\\text{ cm} + 2 \\cdot 5\\text{ cm} = 22\\text{ cm}$\n\n3) Obliczamy pole trapezu:\n$P = \\frac{(22\\text{ cm} + 12\\text{ cm}) \\cdot 12\\text{ cm}}{2} = \\frac{34\\text{ cm} \\cdot 12\\text{ cm}}{2} = 204\\text{ cm}^2$\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe $204\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Marek kupił w sklepie sportowym kask narciarski, buty i narty. Kask kosztował $500\\text{ zł}$. Narty i kask kosztowały razem o $700\\text{ zł}$ mniej niż narty i buty łącznie. Buty i kask kosztowały razem tyle co narty.\n\nOblicz, ile kosztowały narty, a ile kosztowały buty, które kupił Marek w tym sklepie. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę butów jako $b$, a cenę nart jako $n$.\n1) Z informacji, że narty i kask kosztowały o $700\\text{ zł}$ mniej niż narty i buty:\n$n + 500 = n + b - 700$\n$500 = b - 700$\n$b = 1200\\text{ (zł)}$\n\n2) Z informacji, że buty i kask kosztowały tyle co narty:\n$n = b + 500$\n$n = 1200 + 500 = 1700\\text{ (zł)}$\n\nOdpowiedź: Narty kosztowały $1700\\text{ zł}$, a buty kosztowały $1200\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na rysunku przedstawiono siatkę graniastosłupa prawidłowego czworokątnego oraz zapisano jeden z wymiarów tej siatki. Wysokość $H$ tego graniastosłupa jest $1,5$ razy większa od długości krawędzi podstawy.\n\nOblicz pole powierzchni bocznej tego graniastosłupa. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_grudzien_q20.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat o boku $a$. Na rysunku odcinek o długości $18\\text{ cm}$ odpowiada trzem krawędziom podstawy:\n$3a = 18\\text{ cm} \\Rightarrow a = 6\\text{ cm}$\n\n2) Obliczamy wysokość $H$ graniastosłupa:\n$H = 1,5 \\cdot 6\\text{ cm} = 9\\text{ cm}$\n\n3) Obliczamy pole powierzchni bocznej ($4$ prostokąty o wymiarach $6\\text{ cm} \\times 9\\text{ cm}$):\n$P_b = 4 \\cdot 6\\text{ cm} \\cdot 9\\text{ cm} = 216\\text{ cm}^2$\n\nOdpowiedź: Pole powierzchni bocznej tego graniastosłupa jest równe $216\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 21,
-      "category": "Procenty",
-      "questionType": "SELF_CHECK",
-      "questionText": "Urządzenie do produkcji kostek lodu nalewa wodę do jednakowych foremek w kształcie sześcianu o pojemności $8\\text{ cm}^3$. Wlana woda wypełnia $75\\%$ pojemności każdej foremki. Z jednej foremki zostanie wyprodukowana jedna kostka lodu.\n\nOblicz, ile kostek lodu wyprodukuje to urządzenie z $3000\\text{ cm}^3$ wody. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy objętość wody wlewanej do jednej foremki:\n$75\\% \\cdot 8\\text{ cm}^3 = \\frac{3}{4} \\cdot 8\\text{ cm}^3 = 6\\text{ cm}^3$\n\n2) Obliczamy, ile foremek napełni $3000\\text{ cm}^3$ wody:\n$3000\\text{ cm}^3 : 6\\text{ cm}^3 = 500$\n\nOdpowiedź: To urządzenie wyprodukuje $500$ kostek lodu z $3000\\text{ cm}^3$ wody.",
-      "answers": []
-    }
+   
+  {
+    "questionNumber": 16,
+    "category": "Liczby naturalne, całkowite i oś liczbowa",
+    "questionType": "GAP_FILL",
+    "questionText": "Na festyn wpuszczano uczestników jednym wejściem. Pierwszy wchodzący otrzymał i sok, i ciastko. Następnie co szósty wchodzący otrzymywał sok, a co dziesiąty wchodzący otrzymywał ciastko.\n\nTo znaczy, że sok otrzymali wchodzący: pierwszy, siódmy, trzynasty itd. A ciastko otrzymali wchodzący: pierwszy, jedenasty, dwudziesty pierwszy itd. Na festyn przyszło $450$ osób.\n\nOblicz, ilu uczestników tego festynu otrzymało i sok, i ciastko.\n\nOdpowiedź: Sok i ciastko otrzymało {{1}} uczestników tego festynu.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Wyznaczamy najmniejszą wspólną wielokrotność liczb $6$ i $10$:\nWielokrotności $6$: $6, 12, 18, 24, 30, \\dots$\nWielokrotności $10$: $10, 20, 30, \\dots$\n$\\text{NWW}(6, 10) = 30$.\n\n2) Oznacza to, że co $30.$ osoba (począwszy od pierwszej, czyli o numerach $1, 31, 61, \\dots, 421$) otrzymała jednocześnie i sok, i ciastko.\n\n3) Dzielimy liczbę wszystkich uczestników na grupy $30$-osobowe:\n$450 : 30 = 15$.\n\nOdpowiedź: Sok i ciastko otrzymało $15$ uczestników tego festynu.",
+    "answers": [
+      {
+        "answerText": "15",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest trójkąt $ABC$, w którym długości boków opisano za pomocą wyrażeń algebraicznych (zobacz rysunek). Długość boku $AC$ w tym trójkącie jest równa długości boku $BC$.\n\nUzasadnij, że trójkąt $ABC$ jest równoboczny.\n\nOdpowiedź: Każdy z boków trójkąta $ABC$ ma długość {{1}}, zatem wszystkie boki mają jednakową długość i trójkąt jest równoboczny.",
+    "imageUrl": "e8_2024_grudzien_q17.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Z równości boków $AC$ i $BC$ układamy równanie:\n$3x - 12 = 88 - 2x$\n$5x = 100$\n$x = 20$\n\n2) Obliczamy długości wszystkich trzech boków dla $x = 20$:\n$|AC| = 3 \\cdot 20 - 12 = 60 - 12 = 48$\n$|BC| = 88 - 2 \\cdot 20 = 88 - 40 = 48$\n$|AB| = 1,5 \\cdot 20 + 18 = 30 + 18 = 48$\n\nPonieważ $|AC| = |BC| = |AB| = 48$ (wszystkie boki mają jednakową długość), trójkąt $ABC$ jest równoboczny.",
+    "answers": [
+      {
+        "answerText": "48",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Na rysunku przedstawiono trapez równoramienny $ABCD$, w którym $|AD| = |BC| = 13\\text{ cm}$. Wysokość $DE$ oraz krótsza podstawa $CD$ mają długość po $12\\text{ cm}$.\n\nOblicz pole trapezu $ABCD$.\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_2024_grudzien_q18.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość odcinka $AE$ z twierdzenia Pitagorasa dla trójkąta prostokątnego $AED$:\n$|AE|^2 + 12^2 = 13^2$\n$|AE|^2 + 144 = 169$\n$|AE|^2 = 25 \\Rightarrow |AE| = 5\\text{ cm}$\n\n2) Ponieważ trapez $ABCD$ jest równoramienny, opuszczenie drugiej wysokości z wierzchołka $C$ na bok $AB$ odcina odcinek długości $5\\text{ cm}$. Długość dłuższej podstawy $AB$ wynosi:\n$|AB| = 12\\text{ cm} + 2 \\cdot 5\\text{ cm} = 22\\text{ cm}$\n\n3) Obliczamy pole trapezu:\n$P = \\frac{(22\\text{ cm} + 12\\text{ cm}) \\cdot 12\\text{ cm}}{2} = \\frac{34\\text{ cm} \\cdot 12\\text{ cm}}{2} = 204\\text{ cm}^2$\n\nOdpowiedź: Pole trapezu $ABCD$ jest równe $204\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "204",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Marek kupił w sklepie sportowym kask narciarski, buty i narty. Kask kosztował $500\\text{ zł}$. Narty i kask kosztowały razem o $700\\text{ zł}$ mniej niż narty i buty łącznie. Buty i kask kosztowały razem tyle co narty.\n\nOblicz, ile kosztowały narty, a ile kosztowały buty, które kupił Marek w tym sklepie.\n\nOdpowiedź: Narty kosztowały {{1}} zł, a buty kosztowały {{2}} zł.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę butów jako $b$, a cenę nart jako $n$.\n1) Z informacji, że narty i kask kosztowały o $700\\text{ zł}$ mniej niż narty i buty:\n$n + 500 = n + b - 700$\n$500 = b - 700$\n$b = 1200\\text{ (zł)}$\n\n2) Z informacji, że buty i kask kosztowały tyle co narty:\n$n = b + 500$\n$n = 1200 + 500 = 1700\\text{ (zł)}$\n\nOdpowiedź: Narty kosztowały $1700\\text{ zł}$, a buty kosztowały $1200\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "1700",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "1200",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Na rysunku przedstawiono siatkę graniastosłupa prawidłowego czworokątnego oraz zapisano jeden z wymiarów tej siatki. Wysokość $H$ tego graniastosłupa jest $1,5$ razy większa od długości krawędzi podstawy.\n\nOblicz pole powierzchni bocznej tego graniastosłupa.\n\nOdpowiedź: Pole powierzchni bocznej tego graniastosłupa jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_2024_grudzien_q20.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat o boku $a$. Na rysunku odcinek o długości $18\\text{ cm}$ odpowiada trzem krawędziom podstawy:\n$3a = 18\\text{ cm} \\Rightarrow a = 6\\text{ cm}$\n\n2) Obliczamy wysokość $H$ graniastosłupa:\n$H = 1,5 \\cdot 6\\text{ cm} = 9\\text{ cm}$\n\n3) Obliczamy pole powierzchni bocznej ($4$ prostokąty o wymiarach $6\\text{ cm} \\times 9\\text{ cm}$):\n$P_b = 4 \\cdot 6\\text{ cm} \\cdot 9\\text{ cm} = 216\\text{ cm}^2$\n\nOdpowiedź: Pole powierzchni bocznej tego graniastosłupa jest równe $216\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "216",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Urządzenie do produkcji kostek lodu nalewa wodę do jednakowych foremek w kształcie sześcianu o pojemności $8\\text{ cm}^3$. Wlana woda wypełnia $75\\%$ pojemności każdej foremki. Z jednej foremki zostanie wyprodukowana jedna kostka lodu.\n\nOblicz, ile kostek lodu wyprodukuje to urządzenie z $3000\\text{ cm}^3$ wody.\n\nOdpowiedź: To urządzenie wyprodukuje {{1}} kostek lodu z $3000\\text{ cm}^3$ wody.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy objętość wody wlewanej do jednej foremki:\n$75\\% \\cdot 8\\text{ cm}^3 = \\frac{3}{4} \\cdot 8\\text{ cm}^3 = 6\\text{ cm}^3$\n\n2) Obliczamy, ile foremek napełni $3000\\text{ cm}^3$ wody:\n$3000\\text{ cm}^3 : 6\\text{ cm}^3 = 500$\n\nOdpowiedź: To urządzenie wyprodukuje $500$ kostek lodu z $3000\\text{ cm}^3$ wody.",
+    "answers": [
+      {
+        "answerText": "500",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+
   ]
 }

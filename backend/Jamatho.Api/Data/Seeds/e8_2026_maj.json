@@ -1,5 +1,5 @@
 {
-  "quizTitle": "Egzamin Ósmoklasisty CKE - Maj 2026",
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Maj 2026 (Termin główny)",
   "quizType": "FULL_EXAM",
   "year": 2026,
   "timeLimitMinutes": 125,
@@ -211,65 +211,113 @@
         { "answerText": "$450$", "isCorrect": false, "subQuestionGroup": 0 }
       ]
     },
-    {
-      "questionNumber": 15,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Do wykonania origami Ela przygotowała łącznie $160$ kartek. Każda z tych kartek była w jednym z czterech kolorów: białym, niebieskim, zielonym lub czerwonym. Kartek białych było $37$. Kartek niebieskich było $1,5$ raza więcej niż czerwonych, a kartek zielonych było o $10$ mniej niż czerwonych.\n\nOblicz, ile kartek niebieskich przygotowała Ela. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę kartek czerwonych jako $x$.\nWówczas:\n- liczba kartek niebieskich: $1,5x$,\n- liczba kartek zielonych: $x - 10$,\n- liczba kartek białych: $37$.\n\nUkładamy i rozwiązujemy równanie:\n$x + 1,5x + (x - 10) + 37 = 160$\n$3,5x + 27 = 160$\n$3,5x = 133 \\Rightarrow x = 38$ (kartek czerwonych).\n\nObliczamy liczbę kartek niebieskich: $1,5 \\cdot 38 = 57$.\n\nOdpowiedź: Ela przygotowała $57$ kartek niebieskich.",
-      "answers": []
-    },
-    {
-      "questionNumber": 16,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Z Polanki do Dębiny prowadzi jedna droga przez Jodłowo i ma długość $123\\text{ km}$. Droga z Polanki do Jodłowa ma długość $48\\text{ km}$ i samochód przejechał ją w czasie $40$ minut. Drogę z Jodłowa do Dębiny ten samochód pokonał z taką samą prędkością, jak drogę z Polanki do Jodłowa.\n\nUzasadnij, że przejazd tego samochodu z Jodłowa do Dębiny trwał dłużej niż godzinę. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość drogi z Jodłowa do Dębiny:\n$s_2 = 123\\text{ km} - 48\\text{ km} = 75\\text{ km}$.\n\n2) Obliczamy prędkość samochodu na trasie z Polanki do Jodłowa ($t_1 = 40\\text{ min} = \\frac{40}{60}\\text{ h} = \\frac{2}{3}\\text{ h}$):\n$v = \\frac{s_1}{t_1} = \\frac{48\\text{ km}}{\\frac{2}{3}\\text{ h}} = 48 \\cdot \\frac{3}{2}\\frac{\\text{km}}{\\text{h}} = 72\\frac{\\text{km}}{\\text{h}}$.\n\n3) Obliczamy czas przejazdu z Jodłowa do Dębiny:\n$t_2 = \\frac{s_2}{v} = \\frac{75\\text{ km}}{72\\frac{\\text{km}}{\\text{h}}} = 1\\frac{3}{72}\\text{ h} = 1\\frac{1}{24}\\text{ h} = 62,5\\text{ min}$.\n\nPonieważ $62,5\\text{ min} > 60\\text{ min}$ ($1\\text{ h}$), przejazd z Jodłowa do Dębiny trwał dłużej niż godzinę.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Statystyka i prawdopodobieństwo",
-      "questionType": "SELF_CHECK",
-      "questionText": "Podczas Dnia Sportu w pewnej szkole rozegrano trzy turnieje sportowe. Każde dziecko, które było uczestnikiem tego Dnia Sportu, wzięło udział w dokładnie jednym turnieju sportowym. W tabeli podano informacje dotyczące liczby dzieci biorących udział w poszczególnych turniejach. Łączna liczba dziewcząt była o $8$ większa od łącznej liczby chłopców uczestniczących w tym Dniu Sportu.\n\nOblicz, ile procent liczby wszystkich uczestników Dnia Sportu stanowi liczba dzieci, które brały udział w turnieju tenisa stołowego. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_maj_q17.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy łączną liczbę chłopców uczestniczących w Dniu Sportu:\n$46 + 16 + 34 = 96$.\n\n2) Obliczamy łączną liczbę dziewcząt:\n$96 + 8 = 104$.\n\n3) Obliczamy łączną liczbę wszystkich uczestników:\n$96 + 104 = 200$.\n\n4) Obliczamy liczbę dziewcząt biorących udział w turnieju tenisa stołowego:\n$104 - (15 + 65) = 104 - 80 = 24$.\n\n5) Obliczamy łączną liczbę uczestników turnieju tenisa stołowego:\n$34 + 24 = 58$.\n\n6) Obliczamy szukany procent:\n$\\frac{58}{200} \\cdot 100\\% = \\frac{29}{100} \\cdot 100\\% = 29\\%$.\n\nOdpowiedź: Liczba dzieci biorących udział w turnieju tenisa stołowego stanowi $29\\%$ liczby wszystkich uczestników Dnia Sportu.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $a$. Punkt $S$ jest środkiem krawędzi $DH$ tego sześcianu. Punkty $A, C, D, S$ są wierzchołkami ostrosłupa trójkątnego (zobacz rysunek).\n\nOblicz, ile razy objętość ostrosłupa $ACDS$ jest mniejsza od objętości sześcianu $ABCDEFGH$. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_maj_q18.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Objętość sześcianu $ABCDEFGH$ o krawędzi $a$:\n$V_{\\text{sześcianu}} = a^3$.\n\n2) Podstawą ostrosłupa $ACDS$ jest trójkąt prostokątny $ACD$, którego pole stanowi połowę pola kwadratu $ABCD$:\n$P_{ACD} = \\frac{1}{2} \\cdot a \\cdot a = \\frac{1}{2}a^2$.\n\n3) Wysokością ostrosłupa jest odcinek $DS$ o długości połowy krawędzi sześcianu:\n$|DS| = \\frac{1}{2}a$.\n\n4) Obliczamy objętość ostrosłupa $ACDS$:\n$V_{ACDS} = \\frac{1}{3} \\cdot P_{ACD} \\cdot |DS| = \\frac{1}{3} \\cdot \\frac{1}{2}a^2 \\cdot \\frac{1}{2}a = \\frac{1}{12}a^3$.\n\n5) Porównujemy objętości:\n$\\frac{V_{\\text{sześcianu}}}{V_{ACDS}} = \\frac{a^3}{\\frac{1}{12}a^3} = 12$.\n\nOdpowiedź: Objętość ostrosłupa $ACDS$ jest $12$ razy mniejsza od objętości sześcianu $ABCDEFGH$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Ogródek pani Anny ma kształt trapezu, którego podstawy mają długości $18\\text{ m}$ i $12\\text{ m}$, a wysokość jest równa $9\\text{ m}$. Pani Anna chce zmienić swój ogródek w łąkę kwietną. Jedno opakowanie z nasionami wybrane przez panią Annę wystarcza na obsianie $25\\text{ m}^2$ powierzchni i kosztuje $23,80\\text{ zł}$.\n\nOblicz, ile złotych musi zapłacić pani Anna za najmniejszą liczbę opakowań z nasionami potrzebnych na obsianie całej powierzchni tego ogródka. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole powierzchni ogródka w kształcie trapezu:\n$P = \\frac{18 + 12}{2} \\cdot 9 = \\frac{30}{2} \\cdot 9 = 15 \\cdot 9 = 135\\text{ m}^2$.\n\n2) Obliczamy najmniejszą liczbę potrzebnych opakowań z nasionami:\n$135 : 25 = 5,4 \\Rightarrow$ należy kupić $6$ opakowań.\n\n3) Obliczamy koszt zakupu $6$ opakowań:\n$6 \\cdot 23,80\\text{ zł} = 142,80\\text{ zł}$.\n\nOdpowiedź: Pani Anna musi zapłacić $142,80\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Z kartonu wycięto prostokąt $ABCD$ o wymiarach $3$ i $9$ (zobacz rysunek $1.$). Następnie ten prostokąt rozcięto na dwie figury: trapez prostokątny oraz trójkąt prostokątny równoramienny. Z tych figur złożono równoległobok $KLMN$, który nie jest prostokątem (zobacz rysunek $2.$).\n\nOblicz obwód równoległoboku $KLMN$. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_maj_q20.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Wycięty trójkąt prostokątny równoramienny ma przyprostokątne równe krótszemu bokowi prostokąta, czyli o długości $3$.\n\n2) Z twierdzenia Pitagorasa obliczamy długość przeciwprostokątnej tego trójkąta, która stanowi ramię $KN$ równoległoboku $KLMN$:\n$|KN|^2 = 3^2 + 3^2 = 9 + 9 = 18 \\Rightarrow |KN| = \\sqrt{18} = 3\\sqrt{2}$.\n\n3) Dłuższe boki równoległoboku $KLMN$ mają długość równą dłuższemu bokowi prostokąta $ABCD$: $|KL| = |NM| = 9$.\n\n4) Obliczamy obwód równoległoboku $KLMN$:\n$\\text{Obw} = 2 \\cdot 9 + 2 \\cdot 3\\sqrt{2} = 18 + 6\\sqrt{2}$ (lub $18 + 2\\sqrt{18}$).\n\nOdpowiedź: Obwód równoległoboku $KLMN$ jest równy $18 + 6\\sqrt{2}$.",
-      "answers": []
-    }
+    
+  {
+    "questionNumber": 15,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Do wykonania origami Ela przygotowała łącznie $160$ kartek. Każda z tych kartek była w jednym z czterech kolorów: białym, niebieskim, zielonym lub czerwonym. Kartek białych było $37$. Kartek niebieskich było $1,5$ raza więcej niż czerwonych, a kartek zielonych było o $10$ mniej niż czerwonych.\n\nOblicz, ile kartek niebieskich przygotowała Ela.\n\nOdpowiedź: Ela przygotowała {{1}} kartek niebieskich.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę kartek czerwonych jako $x$.\nWówczas:\n- liczba kartek niebieskich: $1,5x$,\n- liczba kartek zielonych: $x - 10$,\n- liczba kartek białych: $37$.\n\nUkładamy i rozwiązujemy równanie:\n$x + 1,5x + (x - 10) + 37 = 160$\n$3,5x + 27 = 160$\n$3,5x = 133 \\Rightarrow x = 38$ (kartek czerwonych).\n\nObliczamy liczbę kartek niebieskich: $1,5 \\cdot 38 = 57$.\n\nOdpowiedź: Ela przygotowała $57$ kartek niebieskich.",
+    "answers": [
+      {
+        "answerText": "57",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Z Polanki do Dębiny prowadzi jedna droga przez Jodłowo i ma długość $123\\text{ km}$. Droga z Polanki do Jodłowa ma długość $48\\text{ km}$ i samochód przejechał ją w czasie $40$ minut. Drogę z Jodłowa do Dębiny ten samochód pokonał z taką samą prędkością, jak drogę z Polanki do Jodłowa.\n\nUzasadnij, że przejazd tego samochodu z Jodłowa do Dębiny trwał dłużej niż godzinę.\n\nOdpowiedź: Czas przejazdu samochodu z Jodłowa do Dębiny wyniósł {{1}} minut, czyli był dłuższy niż $60$ minut.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość drogi z Jodłowa do Dębiny:\n$s_2 = 123\\text{ km} - 48\\text{ km} = 75\\text{ km}$.\n\n2) Obliczamy prędkość samochodu na trasie z Polanki do Jodłowa ($t_1 = 40\\text{ min} = \\frac{40}{60}\\text{ h} = \\frac{2}{3}\\text{ h}$):\n$v = \\frac{s_1}{t_1} = \\frac{48\\text{ km}}{\\frac{2}{3}\\text{ h}} = 48 \\cdot \\frac{3}{2}\\frac{\\text{km}}{\\text{h}} = 72\\frac{\\text{km}}{\\text{h}}$.\n\n3) Obliczamy czas przejazdu z Jodłowa do Dębiny:\n$t_2 = \\frac{s_2}{v} = \\frac{75\\text{ km}}{72\\frac{\\text{km}}{\\text{h}}} = 1\\frac{3}{72}\\text{ h} = 1\\frac{1}{24}\\text{ h} = 62,5\\text{ min}$.\n\nPonieważ $62,5\\text{ min} > 60\\text{ min}$ ($1\\text{ h}$), przejazd z Jodłowa do Dębiny trwał dłużej niż godzinę.",
+    "answers": [
+      {
+        "answerText": "62,5",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Statystyka i prawdopodobieństwo",
+    "questionType": "GAP_FILL",
+    "questionText": "Podczas Dnia Sportu w pewnej szkole rozegrano trzy turnieje sportowe. Każde dziecko, które było uczestnikiem tego Dnia Sportu, wzięło udział w dokładnie jednym turnieju sportowym. W tabeli podano informacje dotyczące liczby dzieci biorących udział w poszczególnych turniejach. Łączna liczba dziewcząt była o $8$ większa od łącznej liczby chłopców uczestniczących w tym Dniu Sportu.\n\nOblicz, ile procent liczby wszystkich uczestników Dnia Sportu stanowi liczba dzieci, które brały udział w turnieju tenisa stołowego.\n\nOdpowiedź: Liczba dzieci biorących udział w turnieju tenisa stołowego stanowi {{1}}% liczby wszystkich uczestników Dnia Sportu.",
+    "imageUrl": "e8_2026_maj_q17.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy łączną liczbę chłopców uczestniczących w Dniu Sportu:\n$46 + 16 + 34 = 96$.\n\n2) Obliczamy łączną liczbę dziewcząt:\n$96 + 8 = 104$.\n\n3) Obliczamy łączną liczbę wszystkich uczestników:\n$96 + 104 = 200$.\n\n4) Obliczamy liczbę dziewcząt biorących udział w turnieju tenisa stołowego:\n$104 - (15 + 65) = 104 - 80 = 24$.\n\n5) Obliczamy łączną liczbę uczestników turnieju tenisa stołowego:\n$34 + 24 = 58$.\n\n6) Obliczamy szukany procent:\n$\\frac{58}{200} \\cdot 100\\% = \\frac{29}{100} \\cdot 100\\% = 29\\%$.\n\nOdpowiedź: Liczba dzieci biorących udział w turnieju tenisa stołowego stanowi $29\\%$ liczby wszystkich uczestników Dnia Sportu.",
+    "answers": [
+      {
+        "answerText": "29",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $a$. Punkt $S$ jest środkiem krawędzi $DH$ tego sześcianu. Punkty $A, C, D, S$ są wierzchołkami ostrosłupa trójkątnego (zobacz rysunek).\n\nOblicz, ile razy objętość ostrosłupa $ACDS$ jest mniejsza od objętości sześcianu $ABCDEFGH$.\n\nOdpowiedź: Objętość ostrosłupa $ACDS$ jest {{1}} razy mniejsza od objętości sześcianu $ABCDEFGH$.",
+    "imageUrl": "e8_2026_maj_q18.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Objętość sześcianu $ABCDEFGH$ o krawędzi $a$:\n$V_{\\text{sześcianu}} = a^3$.\n\n2) Podstawą ostrosłupa $ACDS$ jest trójkąt prostokątny $ACD$, którego pole stanowi połowę pola kwadratu $ABCD$:\n$P_{ACD} = \\frac{1}{2} \\cdot a \\cdot a = \\frac{1}{2}a^2$.\n\n3) Wysokością ostrosłupa jest odcinek $DS$ o długości połowy krawędzi sześcianu:\n$|DS| = \\frac{1}{2}a$.\n\n4) Obliczamy objętość ostrosłupa $ACDS$:\n$V_{ACDS} = \\frac{1}{3} \\cdot P_{ACD} \\cdot |DS| = \\frac{1}{3} \\cdot \\frac{1}{2}a^2 \\cdot \\frac{1}{2}a = \\frac{1}{12}a^3$.\n\n5) Porównujemy objętości:\n$\\frac{V_{\\text{sześcianu}}}{V_{ACDS}} = \\frac{a^3}{\\frac{1}{12}a^3} = 12$.\n\nOdpowiedź: Objętość ostrosłupa $ACDS$ jest $12$ razy mniejsza od objętości sześcianu $ABCDEFGH$.",
+    "answers": [
+      {
+        "answerText": "12",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Ogródek pani Anny ma kształt trapezu, którego podstawy mają długości $18\\text{ m}$ i $12\\text{ m}$, a wysokość jest równa $9\\text{ m}$. Pani Anna chce zmienić swój ogródek w łąkę kwietną. Jedno opakowanie z nasionami wybrane przez panią Annę wystarcza na obsianie $25\\text{ m}^2$ powierzchni i kosztuje $23,80\\text{ zł}$.\n\nOblicz, ile złotych musi zapłacić pani Anna za najmniejszą liczbę opakowań z nasionami potrzebnych na obsianie całej powierzchni tego ogródka.\n\nOdpowiedź: Pani Anna musi zapłacić {{1}} zł (zapisz kwotę z dokładnością do groszy).",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole powierzchni ogródka w kształcie trapezu:\n$P = \\frac{18 + 12}{2} \\cdot 9 = \\frac{30}{2} \\cdot 9 = 15 \\cdot 9 = 135\\text{ m}^2$.\n\n2) Obliczamy najmniejszą liczbę potrzebnych opakowań z nasionami:\n$135 : 25 = 5,4 \\Rightarrow$ należy kupić $6$ opakowań.\n\n3) Obliczamy koszt zakupu $6$ opakowań:\n$6 \\cdot 23,80\\text{ zł} = 142,80\\text{ zł}$.\n\nOdpowiedź: Pani Anna musi zapłacić $142,80\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "142,80",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Z kartonu wycięto prostokąt $ABCD$ o wymiarach $3$ i $9$ (zobacz rysunek $1.$). Następnie ten prostokąt rozcięto na dwie figury: trapez prostokątny oraz trójkąt prostokątny równoramienny. Z tych figur złożono równoległobok $KLMN$, który nie jest prostokątem (zobacz rysunek $2.$).\n\nOblicz obwód równoległoboku $KLMN$.\n\nOdpowiedź: Obwód równoległoboku $KLMN$ jest równy {{1}} + {{2}}√{{3}} (wyłącz czynnik przed znak pierwiastka).",
+    "imageUrl": "e8_2026_maj_q20.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Wycięty trójkąt prostokątny równoramienny ma przyprostokątne równe krótszemu bokowi prostokąta, czyli o długości $3$.\n\n2) Z twierdzenia Pitagorasa obliczamy długość przeciwprostokątnej tego trójkąta, która stanowi ramię $KN$ równoległoboku $KLMN$:\n$|KN|^2 = 3^2 + 3^2 = 9 + 9 = 18 \\Rightarrow |KN| = \\sqrt{18} = 3\\sqrt{2}$.\n\n3) Dłuższe boki równoległoboku $KLMN$ mają długość równą dłuższemu bokowi prostokąta $ABCD$: $|KL| = |NM| = 9$.\n\n4) Obliczamy obwód równoległoboku $KLMN$:\n$\\text{Obw} = 2 \\cdot 9 + 2 \\cdot 3\\sqrt{2} = 18 + 6\\sqrt{2}$ (lub $18 + 2\\sqrt{18}$).\n\nOdpowiedź: Obwód równoległoboku $KLMN$ jest równy $18 + 6\\sqrt{2}$.",
+    "answers": [
+      {
+        "answerText": "18",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "6",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "2",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  }
+
   ]
 }

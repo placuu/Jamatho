@@ -220,45 +220,71 @@
         { "answerText": "Pole powierzchni podstawy tego ostrosłupa jest dwa razy większe niż pole powierzchni jego jednej ściany bocznej.", "isCorrect": false, "subQuestionGroup": 2 }
       ]
     },
-    {
-      "questionNumber": 16,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Ela i Ania dostały w prezencie po jednym zestawie puzzli o takiej samej liczbie elementów. Ela ułożyła $\\frac{2}{5}$ swoich puzzli, a Ania $\\frac{1}{3}$ swoich. Dziewczynki ułożyły łącznie $440$ elementów.\n\nOblicz, z ilu elementów składa się jeden zestaw puzzli. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę elementów w jednym zestawie puzzli jako $x$.\nEla ułożyła $\\frac{2}{5}x$ elementów, a Ania ułożyła $\\frac{1}{3}x$ elementów.\nUkładamy równanie:\n$\\frac{2}{5}x + \\frac{1}{3}x = 440$\n$\\frac{6}{15}x + \\frac{5}{15}x = 440$\n$\\frac{11}{15}x = 440$\n$x = 440 : \\frac{11}{15} = 440 \\cdot \\frac{15}{11} = 40 \\cdot 15 = 600$\n\nOdpowiedź: Jeden zestaw puzzli składa się z $600$ elementów.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Prostokąt $ABCD$ podzielono na trzy trójkąty: $AED$, $ACE$, $ABC$ (zobacz rysunek). Na rysunku podano również długości dwóch boków trójkąta $AED$ oraz zaznaczono dwa kąty trójkąta $ACE$, o takiej samej mierze $\\alpha$.\n\nOblicz pole trapezu $ABCE$. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_maj_q17.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość przeciwprostokątnej $AE$ w trójkącie prostokątnym $AED$ z twierdzenia Pitagorasa:\n$|AE|^2 = 15^2 + 20^2 = 225 + 400 = 625 \\Rightarrow |AE| = 25\\text{ cm}$\n\n2) W trójkącie $ACE$ kąty przy podstawie $AC$ mają równe miary $\\alpha$, więc jest to trójkąt równoramienny:\n$|EC| = |AE| = 25\\text{ cm}$\n\n3) Obliczamy długość dłuższego boku prostokąta $ABCD$:\n$|AB| = |DC| = 15\\text{ cm} + 25\\text{ cm} = 40\\text{ cm}$\n\n4) Obliczamy pole trapezu $ABCE$ o podstawach $40\\text{ cm}$ i $25\\text{ cm}$ oraz wysokości $20\\text{ cm}$:\n$P = \\frac{(40 + 25) \\cdot 20}{2} = 65 \\cdot 10 = 650\\text{ cm}^2$\n\nOdpowiedź: Pole trapezu $ABCE$ jest równe $650\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Pan Jan sprzedał w swoim sklepie $120\\text{ kg}$ truskawek. Połowę masy tych truskawek sprzedał w dużych opakowaniach, $10\\%$ masy truskawek – w średnich, a pozostałe truskawki – w małych opakowaniach. W tabeli podano informacje dotyczące sprzedaży truskawek w sklepie pana Jana.\n\nOblicz, jaką kwotę otrzymał pan Jan ze sprzedaży wszystkich truskawek. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_maj_q18.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy masy truskawek w poszczególnych opakowaniach:\n- duże: $50\\% \\cdot 120\\text{ kg} = 60\\text{ kg}$\n- średnie: $10\\% \\cdot 120\\text{ kg} = 12\\text{ kg}$\n- małe: $40\\% \\cdot 120\\text{ kg} = 48\\text{ kg}$\n\n2) Obliczamy liczbę sprzedanych opakowań:\n- duże (po $1\\text{ kg}$): $60 : 1 = 60$ opakowań\n- średnie (po $0,5\\text{ kg}$): $12 : 0,5 = 24$ opakowania\n- małe (po $0,25\\text{ kg}$): $48 : 0,25 = 192$ opakowania\n\n3) Obliczamy przychód ze sprzedaży:\n$60 \\cdot 18\\text{ zł} + 24 \\cdot 10\\text{ zł} + 192 \\cdot 6\\text{ zł} = 1080\\text{ zł} + 240\\text{ zł} + 1152\\text{ zł} = 2472\\text{ zł}$\n\nOdpowiedź: Pan Jan otrzymał ze sprzedaży truskawek $2472\\text{ zł}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Z trzech jednakowych klocków w kształcie sześcianu i jednego klocka w kształcie ostrosłupa prawidłowego czworokątnego zbudowano dwie wieże (zobacz rysunek). Krawędź sześcianu ma długość $10\\text{ cm}$. Krawędź podstawy ostrosłupa prawidłowego czworokątnego ma długość $9\\text{ cm}$, a jego objętość jest równa $324\\text{ cm}^3$.\n\nOblicz różnicę wysokości obu wież. Zapisz obliczenia.",
-      "imageUrl": "e8_2024_maj_q19.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy wysokość ostrosłupa $H$ ze wzoru na jego objętość $V = \\frac{1}{3} \\cdot P_p \\cdot H$:\n$324 = \\frac{1}{3} \\cdot 9^2 \\cdot H$\n$324 = 27H$\n$H = 324 : 27 = 12\\text{ cm}$\n\n2) Obliczamy wysokości obu wież:\n- I wieża (sześcian + ostrosłup): $10\\text{ cm} + 12\\text{ cm} = 22\\text{ cm}$\n- II wieża (dwa sześciany): $10\\text{ cm} + 10\\text{ cm} = 20\\text{ cm}$\n\n3) Obliczamy różnicę wysokości:\n$22\\text{ cm} - 20\\text{ cm} = 2\\text{ cm}$\n\nOdpowiedź: Różnica wysokości obu wież jest równa $2\\text{ cm}$.",
-      "answers": []
-    }
+    
+  {
+    "questionNumber": 16,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Ela i Ania dostały w prezencie po jednym zestawie puzzli o takiej samej liczbie elementów. Ela ułożyła $\\frac{2}{5}$ swoich puzzli, a Ania $\\frac{1}{3}$ swoich. Dziewczynki ułożyły łącznie $440$ elementów.\n\nOblicz, z ilu elementów składa się jeden zestaw puzzli.\n\nOdpowiedź: Jeden zestaw puzzli składa się z {{1}} elementów.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę elementów w jednym zestawie puzzli jako $x$.\nEla ułożyła $\\frac{2}{5}x$ elementów, a Ania ułożyła $\\frac{1}{3}x$ elementów.\nUkładamy równanie:\n$\\frac{2}{5}x + \\frac{1}{3}x = 440$\n$\\frac{6}{15}x + \\frac{5}{15}x = 440$\n$\\frac{11}{15}x = 440$\n$x = 440 : \\frac{11}{15} = 440 \\cdot \\frac{15}{11} = 40 \\cdot 15 = 600$\n\nOdpowiedź: Jeden zestaw puzzli składa się z $600$ elementów.",
+    "answers": [
+      {
+        "answerText": "600",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Prostokąt $ABCD$ podzielono na trzy trójkąty: $AED$, $ACE$, $ABC$ (zobacz rysunek). Na rysunku podano również długości dwóch boków trójkąta $AED$ oraz zaznaczono dwa kąty trójkąta $ACE$, o takiej samej mierze $\\alpha$.\n\nOblicz pole trapezu $ABCE$.\n\nOdpowiedź: Pole trapezu $ABCE$ jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_2024_maj_q17.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość przeciwprostokątnej $AE$ w trójkącie prostokątnym $AED$ z twierdzenia Pitagorasa:\n$|AE|^2 = 15^2 + 20^2 = 225 + 400 = 625 \\Rightarrow |AE| = 25\\text{ cm}$\n\n2) W trójkącie $ACE$ kąty przy podstawie $AC$ mają równe miary $\\alpha$, więc jest to trójkąt równoramienny:\n$|EC| = |AE| = 25\\text{ cm}$\n\n3) Obliczamy długość dłuższego boku prostokąta $ABCD$:\n$|AB| = |DC| = 15\\text{ cm} + 25\\text{ cm} = 40\\text{ cm}$\n\n4) Obliczamy pole trapezu $ABCE$ o podstawach $40\\text{ cm}$ i $25\\text{ cm}$ oraz wysokości $20\\text{ cm}$:\n$P = \\frac{(40 + 25) \\cdot 20}{2} = 65 \\cdot 10 = 650\\text{ cm}^2$\n\nOdpowiedź: Pole trapezu $ABCE$ jest równe $650\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "650",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Pan Jan sprzedał w swoim sklepie $120\\text{ kg}$ truskawek. Połowę masy tych truskawek sprzedał w dużych opakowaniach, $10\\%$ masy truskawek – w średnich, a pozostałe truskawki – w małych opakowaniach. W tabeli podano informacje dotyczące sprzedaży truskawek w sklepie pana Jana.\n\nOblicz, jaką kwotę otrzymał pan Jan ze sprzedaży wszystkich truskawek.\n\nOdpowiedź: Pan Jan otrzymał ze sprzedaży truskawek {{1}} zł.",
+    "imageUrl": "e8_2024_maj_q18.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy masy truskawek w poszczególnych opakowaniach:\n- duże: $50\\% \\cdot 120\\text{ kg} = 60\\text{ kg}$\n- średnie: $10\\% \\cdot 120\\text{ kg} = 12\\text{ kg}$\n- małe: $40\\% \\cdot 120\\text{ kg} = 48\\text{ kg}$\n\n2) Obliczamy liczbę sprzedanych opakowań:\n- duże (po $1\\text{ kg}$): $60 : 1 = 60$ opakowań\n- średnie (po $0,5\\text{ kg}$): $12 : 0,5 = 24$ opakowania\n- małe (po $0,25\\text{ kg}$): $48 : 0,25 = 192$ opakowania\n\n3) Obliczamy przychód ze sprzedaży:\n$60 \\cdot 18\\text{ zł} + 24 \\cdot 10\\text{ zł} + 192 \\cdot 6\\text{ zł} = 1080\\text{ zł} + 240\\text{ zł} + 1152\\text{ zł} = 2472\\text{ zł}$\n\nOdpowiedź: Pan Jan otrzymał ze sprzedaży truskawek $2472\\text{ zł}$.",
+    "answers": [
+      {
+        "answerText": "2472",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Z trzech jednakowych klocków w kształcie sześcianu i jednego klocka w kształcie ostrosłupa prawidłowego czworokątnego zbudowano dwie wieże (zobacz rysunek). Krawędź sześcianu ma długość $10\\text{ cm}$. Krawędź podstawy ostrosłupa prawidłowego czworokątnego ma długość $9\\text{ cm}$, a jego objętość jest równa $324\\text{ cm}^3$.\n\nOblicz różnicę wysokości obu wież.\n\nOdpowiedź: Różnica wysokości obu wież jest równa {{1}} $\\text{cm}$.",
+    "imageUrl": "e8_2024_maj_q19.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy wysokość ostrosłupa $H$ ze wzoru na jego objętość $V = \\frac{1}{3} \\cdot P_p \\cdot H$:\n$324 = \\frac{1}{3} \\cdot 9^2 \\cdot H$\n$324 = 27H$\n$H = 324 : 27 = 12\\text{ cm}$\n\n2) Obliczamy wysokości obu wież:\n- I wieża (sześcian + ostrosłup): $10\\text{ cm} + 12\\text{ cm} = 22\\text{ cm}$\n- II wieża (dwa sześciany): $10\\text{ cm} + 10\\text{ cm} = 20\\text{ cm}$\n\n3) Obliczamy różnicę wysokości:\n$22\\text{ cm} - 20\\text{ cm} = 2\\text{ cm}$\n\nOdpowiedź: Różnica wysokości obu wież jest równa $2\\text{ cm}$.",
+    "answers": [
+      {
+        "answerText": "2",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+
   ]
 }

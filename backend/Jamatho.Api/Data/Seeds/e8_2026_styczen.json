@@ -211,65 +211,117 @@
         { "answerText": "$592$", "isCorrect": false, "subQuestionGroup": 0 }
       ]
     },
-    {
-      "questionNumber": 15,
-      "category": "Pierwiastki",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dana jest liczba\n$$a = \\frac{2\\sqrt{3} \\cdot \\sqrt{10}}{\\sqrt{6}}$$\n\nWyznacz dwie kolejne liczby całkowite dodatnie, między którymi na osi liczbowej znajduje się liczba $a$. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Upraszczamy wartość liczby $a$:\n$a = \\frac{2\\sqrt{3 \\cdot 10}}{\\sqrt{6}} = \\frac{2\\sqrt{30}}{\\sqrt{6}} = 2\\sqrt{5} = \\sqrt{4 \\cdot 5} = \\sqrt{20}$.\n\n2) Szukamy dwóch kolejnych liczb całkowitych dodatnich otaczających $\\sqrt{20}$:\n$\\sqrt{16} < \\sqrt{20} < \\sqrt{25}$, czyli $4 < a < 5$.\n\nOdpowiedź: Liczba $a$ znajduje się na osi liczbowej między liczbami $4$ oraz $5$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 16,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Drużynę harcerską można podzielić na $4$-osobowe zespoły. Gdyby ta drużyna liczyła o $3$ osoby mniej, to wtedy harcerzy można by podzielić na zespoły $5$-osobowe. Liczba zespołów $5$-osobowych byłaby o $2$ mniejsza od liczby zespołów $4$-osobowych.\n\nOblicz, ile osób jest w tej drużynie harcerskiej. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy przez $x$ liczbę zespołów $4$-osobowych. Wówczas liczba osób w drużynie wynosi $4x$.\nGdyby w drużynie było o $3$ osoby mniej, czyli $(4x - 3)$ harcerzy, powstałyby $(x - 2)$ zespoły $5$-osobowe.\n\nUkładamy i rozwiązujemy równanie:\n$4x - 3 = 5(x - 2)$\n$4x - 3 = 5x - 10$\n$5x - 4x = 10 - 3$\n$x = 7$ (liczba zespołów $4$-osobowych).\n\nLiczba harcerzy w drużynie: $4 \\cdot 7 = 28$.\n\nOdpowiedź: W tej drużynie harcerskiej jest $28$ osób.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Kierowca pokonał drogę podzieloną na trzy odcinki (I, II, III). Po przejechaniu każdego odcinka drogi zatrzymywał się na postój. Na wykresie przedstawiono zależność przebytej przez kierowcę drogi od czasu.\n\nOblicz, z jaką prędkością, wyrażoną w $\\frac{\\text{km}}{\\text{h}}$, kierowca pokonał II odcinek drogi. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_styczen_q17.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Odczytujemy z wykresu drogę i czas dla II odcinka:\n- długość II odcinka: $s = 200\\text{ km} - 120\\text{ km} = 80\\text{ km}$,\n- czas przejazdu II odcinka: $t = 180\\text{ min} - 105\\text{ min} = 75\\text{ min} = \\frac{75}{60}\\text{ h} = \\frac{5}{4}\\text{ h}$.\n\n2) Obliczamy prędkość kierowcy:\n$v = \\frac{s}{t} = \\frac{80\\text{ km}}{\\frac{5}{4}\\text{ h}} = 80 \\cdot \\frac{4}{5}\\frac{\\text{km}}{\\text{h}} = 64\\frac{\\text{km}}{\\text{h}}$.\n\nOdpowiedź: Kierowca pokonał II odcinek drogi z prędkością $64\\frac{\\text{km}}{\\text{h}}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Graniastosłup prawidłowy czworokątny o objętości $567\\text{ cm}^3$ ma wysokość równą $7\\text{ cm}$.\n\nOblicz, ile $\\text{cm}^2$ ma pole powierzchni całkowitej tego graniastosłupa. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Podstawa graniastosłupa prawidłowego czworokątnego jest kwadratem o boku $a$. Korzystamy ze wzoru na objętość:\n$V = a^2 \\cdot H$\n$567 = a^2 \\cdot 7 \\Rightarrow a^2 = 81 \\Rightarrow a = 9\\text{ cm}$.\n\n2) Obliczamy pole powierzchni całkowitej:\n$P_c = 2a^2 + 4aH = 2 \\cdot 81 + 4 \\cdot 9 \\cdot 7 = 162 + 252 = 414\\text{ cm}^2$.\n\nOdpowiedź: Pole powierzchni całkowitej tego graniastosłupa jest równe $414\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "W rombie $ABCD$ poprowadzono przekątną $BD$ oraz wysokość opuszczoną z wierzchołka $D$ na bok $AB$ (zobacz rysunek). Długość boku tego rombu jest równa $10\\text{ cm}$, a długość przekątnej $BD$ jest równa $12\\text{ cm}$.\n\nOblicz wysokość rombu $ABCD$ poprowadzoną z wierzchołka $D$ na bok $AB$. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_styczen_q19.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Przekątne rombu przecinają się pod kątem prostym i dzielą się na połowy. Połowa przekątnej $BD$ ma długość $12\\text{ cm} : 2 = 6\\text{ cm}$.\n\n2) Oznaczmy połowę długości przekątnej $AC$ jako $x$. Z twierdzenia Pitagorasa:\n$6^2 + x^2 = 10^2 \\Rightarrow 36 + x^2 = 100 \\Rightarrow x^2 = 64 \\Rightarrow x = 8\\text{ cm}$.\nZatem cała przekątna $AC$ ma długość $2 \\cdot 8\\text{ cm} = 16\\text{ cm}$.\n\n3) Obliczamy pole rombu $ABCD$:\n$P = \\frac{|BD| \\cdot |AC|}{2} = \\frac{12 \\cdot 16}{2} = 96\\text{ cm}^2$.\n\n4) Wyznaczamy wysokość $h$ opuszczoną na bok $AB$ o długości $10\\text{ cm}$:\n$P = a \\cdot h \\Rightarrow 10 \\cdot h = 96 \\Rightarrow h = 9,6\\text{ cm}$.\n\nOdpowiedź: Wysokość rombu $ABCD$ poprowadzona z wierzchołka $D$ na bok $AB$ jest równa $9,6\\text{ cm}$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest czworokąt $ABCD$. Przekątna $BD$ o długości $\\sqrt{18}$ dzieli ten czworokąt na dwa trójkąty prostokątne równoramienne w sposób pokazany na rysunku.\n\nOblicz obwód czworokąta $ABCD$. Zapisz obliczenia.",
-      "imageUrl": "e8_2026_styczen_q20.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Trójkąt $BDC$ jest prostokątny równoramienny o kącie prostym przy wierzchołku $D$, więc $|CD| = |BD| = \\sqrt{18}$.\nZ twierdzenia Pitagorasa obliczamy długość przeciwprostokątnej $BC$:\n$|BC|^2 = (\\sqrt{18})^2 + (\\sqrt{18})^2 = 18 + 18 = 36 \\Rightarrow |BC| = 6$.\n\n2) Trójkąt $ABD$ jest prostokątny równoramienny o kącie prostym przy wierzchołku $A$ i ramionach $|AB| = |AD| = a$. Z twierdzenia Pitagorasa:\n$a^2 + a^2 = (\\sqrt{18})^2 \\Rightarrow 2a^2 = 18 \\Rightarrow a^2 = 9 \\Rightarrow a = 3$.\n\n3) Obliczamy obwód czworokąta $ABCD$:\n$\\text{Obw} = |AB| + |AD| + |BC| + |CD| = 3 + 3 + 6 + \\sqrt{18} = 12 + \\sqrt{18} = 12 + 3\\sqrt{2}$.\n\nOdpowiedź: Obwód czworokąta $ABCD$ jest równy $12 + \\sqrt{18}$ (lub $12 + 3\\sqrt{2}$).",
-      "answers": []
-    }
+  {
+    "questionNumber": 15,
+    "category": "Pierwiastki",
+    "questionType": "GAP_FILL",
+    "questionText": "Dana jest liczba\n$$a = \\frac{2\\sqrt{3} \\cdot \\sqrt{10}}{\\sqrt{6}}$$\n\nWyznacz dwie kolejne liczby całkowite dodatnie, między którymi na osi liczbowej znajduje się liczba $a$.\n\nOdpowiedź: Liczba $a$ znajduje się na osi liczbowej między liczbami {{1}} i {{2}}.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Upraszczamy wartość liczby $a$:\n$a = \\frac{2\\sqrt{3 \\cdot 10}}{\\sqrt{6}} = \\frac{2\\sqrt{30}}{\\sqrt{6}} = 2\\sqrt{5} = \\sqrt{4 \\cdot 5} = \\sqrt{20}$.\n\n2) Szukamy dwóch kolejnych liczb całkowitych dodatnich otaczających $\\sqrt{20}$:\n$\\sqrt{16} < \\sqrt{20} < \\sqrt{25}$, czyli $4 < a < 5$.\n\nOdpowiedź: Liczba $a$ znajduje się na osi liczbowej między liczbami $4$ oraz $5$.",
+    "answers": [
+      {
+        "answerText": "4",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "5",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 16,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Drużynę harcerską można podzielić na $4$-osobowe zespoły. Gdyby ta drużyna liczyła o $3$ osoby mniej, to wtedy harcerzy można by podzielić na zespoły $5$-osobowe. Liczba zespołów $5$-osobowych byłaby o $2$ mniejsza od liczby zespołów $4$-osobowych.\n\nOblicz, ile osób jest w tej drużynie harcerskiej.\n\nOdpowiedź: W tej drużynie harcerskiej jest {{1}} osób.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy przez $x$ liczbę zespołów $4$-osobowych. Wówczas liczba osób w drużynie wynosi $4x$.\nGdyby w drużynie było o $3$ osoby mniej, czyli $(4x - 3)$ harcerzy, powstałyby $(x - 2)$ zespoły $5$-osobowe.\n\nUkładamy i rozwiązujemy równanie:\n$4x - 3 = 5(x - 2)$\n$4x - 3 = 5x - 10$\n$5x - 4x = 10 - 3$\n$x = 7$ (liczba zespołów $4$-osobowych).\n\nLiczba harcerzy w drużynie: $4 \\cdot 7 = 28$.\n\nOdpowiedź: W tej drużynie harcerskiej jest $28$ osób.",
+    "answers": [
+      {
+        "answerText": "28",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Kierowca pokonał drogę podzieloną na trzy odcinki (I, II, III). Po przejechaniu każdego odcinka drogi zatrzymywał się na postój. Na wykresie przedstawiono zależność przebytej przez kierowcę drogi od czasu.\n\nOblicz, z jaką prędkością, wyrażoną w $\\frac{\\text{km}}{\\text{h}}$, kierowca pokonał II odcinek drogi.\n\nOdpowiedź: Kierowca pokonał II odcinek drogi z prędkością {{1}} $\\frac{\\text{km}}{\\text{h}}$.",
+    "imageUrl": "e8_2026_styczen_q17.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Odczytujemy z wykresu drogę i czas dla II odcinka:\n- długość II odcinka: $s = 200\\text{ km} - 120\\text{ km} = 80\\text{ km}$,\n- czas przejazdu II odcinka: $t = 180\\text{ min} - 105\\text{ min} = 75\\text{ min} = \\frac{75}{60}\\text{ h} = \\frac{5}{4}\\text{ h}$.\n\n2) Obliczamy prędkość kierowcy:\n$v = \\frac{s}{t} = \\frac{80\\text{ km}}{\\frac{5}{4}\\text{ h}} = 80 \\cdot \\frac{4}{5}\\frac{\\text{km}}{\\text{h}} = 64\\frac{\\text{km}}{\\text{h}}$.\n\nOdpowiedź: Kierowca pokonał II odcinek drogi z prędkością $64\\frac{\\text{km}}{\\text{h}}$.",
+    "answers": [
+      {
+        "answerText": "64",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Graniastosłup prawidłowy czworokątny o objętości $567\\text{ cm}^3$ ma wysokość równą $7\\text{ cm}$.\n\nOblicz, ile $\\text{cm}^2$ ma pole powierzchni całkowitej tego graniastosłupa.\n\nOdpowiedź: Pole powierzchni całkowitej tego graniastosłupa jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Podstawa graniastosłupa prawidłowego czworokątnego jest kwadratem o boku $a$. Korzystamy ze wzoru na objętość:\n$V = a^2 \\cdot H$\n$567 = a^2 \\cdot 7 \\Rightarrow a^2 = 81 \\Rightarrow a = 9\\text{ cm}$.\n\n2) Obliczamy pole powierzchni całkowitej:\n$P_c = 2a^2 + 4aH = 2 \\cdot 81 + 4 \\cdot 9 \\cdot 7 = 162 + 252 = 414\\text{ cm}^2$.\n\nOdpowiedź: Pole powierzchni całkowitej tego graniastosłupa jest równe $414\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "414",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "W rombie $ABCD$ poprowadzono przekątną $BD$ oraz wysokość opuszczoną z wierzchołka $D$ na bok $AB$ (zobacz rysunek). Długość boku tego rombu jest równa $10\\text{ cm}$, a długość przekątnej $BD$ jest równa $12\\text{ cm}$.\n\nOblicz wysokość rombu $ABCD$ poprowadzoną z wierzchołka $D$ na bok $AB$.\n\nOdpowiedź: Wysokość rombu $ABCD$ poprowadzona z wierzchołka $D$ na bok $AB$ jest równa {{1}} $\\text{cm}$.",
+    "imageUrl": "e8_2026_styczen_q19.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Przekątne rombu przecinają się pod kątem prostym i dzielą się na połowy. Połowa przekątnej $BD$ ma długość $12\\text{ cm} : 2 = 6\\text{ cm}$.\n\n2) Oznaczmy połowę długości przekątnej $AC$ jako $x$. Z twierdzenia Pitagorasa:\n$6^2 + x^2 = 10^2 \\Rightarrow 36 + x^2 = 100 \\Rightarrow x^2 = 64 \\Rightarrow x = 8\\text{ cm}$.\nZatem cała przekątna $AC$ ma długość $2 \\cdot 8\\text{ cm} = 16\\text{ cm}$.\n\n3) Obliczamy pole rombu $ABCD$:\n$P = \\frac{|BD| \\cdot |AC|}{2} = \\frac{12 \\cdot 16}{2} = 96\\text{ cm}^2$.\n\n4) Wyznaczamy wysokość $h$ opuszczoną na bok $AB$ o długości $10\\text{ cm}$:\n$P = a \\cdot h \\Rightarrow 10 \\cdot h = 96 \\Rightarrow h = 9,6\\text{ cm}$.\n\nOdpowiedź: Wysokość rombu $ABCD$ poprowadzona z wierzchołka $D$ na bok $AB$ jest równa $9,6\\text{ cm}$.",
+    "answers": [
+      {
+        "answerText": "9,6",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest czworokąt $ABCD$. Przekątna $BD$ o długości $\\sqrt{18}$ dzieli ten czworokąt na dwa trójkąty prostokątne równoramienne w sposób pokazany na rysunku.\n\nOblicz obwód czworokąta $ABCD$.\n\nOdpowiedź: Obwód czworokąta $ABCD$ jest równy {{1}} + {{2}}√{{3}} (wyłącz czynnik przed znak pierwiastka).",
+    "imageUrl": "e8_2026_styczen_q20.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Trójkąt $BDC$ jest prostokątny równoramienny o kącie prostym przy wierzchołku $D$, więc $|CD| = |BD| = \\sqrt{18}$.\nZ twierdzenia Pitagorasa obliczamy długość przeciwprostokątnej $BC$:\n$|BC|^2 = (\\sqrt{18})^2 + (\\sqrt{18})^2 = 18 + 18 = 36 \\Rightarrow |BC| = 6$.\n\n2) Trójkąt $ABD$ jest prostokątny równoramienny o kącie prostym przy wierzchołku $A$ i ramionach $|AB| = |AD| = a$. Z twierdzenia Pitagorasa:\n$a^2 + a^2 = (\\sqrt{18})^2 \\Rightarrow 2a^2 = 18 \\Rightarrow a^2 = 9 \\Rightarrow a = 3$.\n\n3) Obliczamy obwód czworokąta $ABCD$:\n$\\text{Obw} = |AB| + |AD| + |BC| + |CD| = 3 + 3 + 6 + \\sqrt{18} = 12 + \\sqrt{18} = 12 + 3\\sqrt{2}$.\n\nOdpowiedź: Obwód czworokąta $ABCD$ jest równy $12 + \\sqrt{18}$ (lub $12 + 3\\sqrt{2}$).",
+    "answers": [
+      {
+        "answerText": "12",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "3",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "2",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  }
+
   ]
 }

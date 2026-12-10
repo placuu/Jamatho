@@ -224,65 +224,128 @@
         { "answerText": "$214$", "isCorrect": true, "subQuestionGroup": 0 }
       ]
     },
-    {
-      "questionNumber": 16,
-      "category": "Ułamki zwykłe i dziesiętne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Liczbę $\\frac{7}{15}$ zapisano w postaci sumy trzech ułamków zwykłych, z których jeden jest równy $\\frac{1}{5}$, a drugi $\\frac{1}{6}$.\n\nUzasadnij, że trzeci składnik tej sumy można przedstawić w postaci ułamka zwykłego, którego licznik jest równy $1$, a mianownik jest liczbą całkowitą dodatnią. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy trzeci składnik sumy jako $x$ i obliczmy jego wartość:\n$x = \\frac{7}{15} - \\left(\\frac{1}{5} + \\frac{1}{6}\\right)$\n\nSprowadzamy ułamki do wspólnego mianownika $30$:\n$x = \\frac{14}{30} - \\left(\\frac{6}{30} + \\frac{5}{30}\\right)$\n$x = \\frac{14}{30} - \\frac{11}{30}$\n$x = \\frac{3}{30}$\n\nSkracamy otrzymany ułamek przez $3$:\n$x = \\frac{1}{10}$\n\nOtrzymany ułamek $\\frac{1}{10}$ ma licznik równy $1$ oraz mianownik $10$, który jest liczbą całkowitą dodatnią.",
-      "answers": []
-    },
-    {
-      "questionNumber": 17,
-      "category": "Równania",
-      "questionType": "SELF_CHECK",
-      "questionText": "Troje przyjaciół – Andrzej, Basia i Marek – zbiera plakaty. Andrzej ma o $28$ plakatów więcej od Basi, a Marek ma ich $3$ razy mniej od Basi. Andrzej i Marek mają razem $2$ razy więcej plakatów od Basi.\n\nOblicz, ile plakatów ma każde z tych przyjaciół. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę plakatów Basi jako $b$.\nWówczas:\n- liczba plakatów Andrzeja: $b + 28$\n- liczba plakatów Marka: $\\frac{b}{3}$\n\nZapisujemy równanie wynikające z treści zadania:\n$(b + 28) + \\frac{b}{3} = 2b$\n\nMnożymy obie strony równania przez $3$:\n$3b + 84 + b = 6b$\n$4b + 84 = 6b$\n$2b = 84 \\Rightarrow b = 42$\n\nObliczamy liczbę plakatów pozostałych osób:\n- Basia: $42$ plakaty\n- Andrzej: $42 + 28 = 70$ plakatów\n- Marek: $42 : 3 = 14$ plakatów\n\nOdpowiedź: Basia ma $42$ plakaty, Marek ma $14$ plakatów, a Andrzej ma $70$ plakatów.",
-      "answers": []
-    },
-    {
-      "questionNumber": 18,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na rysunku przedstawiono trapez $ABCD$, w którym kąt $ABC$ ma miarę $48^\\circ$. Odcinek $EC$ dzieli ten trapez na równoległobok $AECD$ i trójkąt $EBC$, w którym kąt $BCE$ ma miarę $57^\\circ$ (zobacz rysunek).\n\nOblicz miary kątów $DAB$, $BCD$, $CDA$ trapezu $ABCD$. Zapisz obliczenia.",
-      "imageUrl": "e8_2025_maj_q18.png",
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Suma miar kątów przy jednym ramieniu trapezu wynosi $180^\\circ$, zatem:\n$|\\sphericalangle BCD| = 180^\\circ - 48^\\circ = 132^\\circ$\n\n2) Obliczamy miarę kąta $ECD$ w równoległoboku $AECD$:\n$|\\sphericalangle ECD| = 132^\\circ - 57^\\circ = 75^\\circ$\n\n3) Przeciwległe kąty w równoległoboku $AECD$ mają równe miary, więc:\n$|\\sphericalangle DAB| = |\\sphericalangle ECD| = 75^\\circ$\n\n4) Suma miar kątów przy drugim ramieniu trapezu również wynosi $180^\\circ$:\n$|\\sphericalangle CDA| = 180^\\circ - 75^\\circ = 105^\\circ$\n\nOdpowiedź: Kąty trapezu $ABCD$ mają miary: $|\\sphericalangle DAB| = 75^\\circ$, $|\\sphericalangle BCD| = 132^\\circ$, $|\\sphericalangle CDA| = 105^\\circ$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 19,
-      "category": "Obliczenia praktyczne",
-      "questionType": "SELF_CHECK",
-      "questionText": "Na ścianie wiszą dwie tablice: mała kwadratowa i duża prostokątna. Mała tablica narysowana w skali $1:20$ jest kwadratem o boku $3\\text{ cm}$. Rzeczywiste wymiary dużej prostokątnej tablicy są równe $240\\text{ cm}$ i $90\\text{ cm}$.\n\nOblicz, ile razy pole dużej tablicy jest większe od pola małej tablicy. Zapisz obliczenia.",
-      "imageUrl": null,
-      "points": 2,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy rzeczywistą długość boku małej tablicy:\n$3\\text{ cm} \\cdot 20 = 60\\text{ cm}$\n\n2) Obliczamy pole małej tablicy:\n$P_{\\text{małej}} = 60\\text{ cm} \\cdot 60\\text{ cm} = 3600\\text{ cm}^2$\n\n3) Obliczamy pole dużej tablicy:\n$P_{\\text{dużej}} = 240\\text{ cm} \\cdot 90\\text{ cm} = 21\\,600\\text{ cm}^2$\n\n4) Obliczamy iloraz pól:\n$21\\,600\\text{ cm}^2 : 3600\\text{ cm}^2 = 6$\n\nOdpowiedź: Pole dużej tablicy jest $6$ razy większe od pola małej tablicy.",
-      "answers": []
-    },
-    {
-      "questionNumber": 20,
-      "category": "Geometria płaska: czworokąty, wielokąty i koło",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest kwadrat $ABCD$ o boku długości $15\\text{ cm}$. Każdy z boków $AB$ i $CD$ podzielono na trzy równe części, a każdy z boków $AD$ i $BC$ podzielono na pięć równych części. Na boku $BC$ zaznaczono punkt $E$, na boku $CD$ zaznaczono punkt $F$, a ponadto poprowadzono odcinki $AE$ i $AF$ (zobacz rysunek).\n\nOblicz pole czworokąta $AECF$. Zapisz obliczenia.",
-      "imageUrl": "e8_2025_maj_q20.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole kwadratu $ABCD$:\n$P_{ABCD} = 15\\text{ cm} \\cdot 15\\text{ cm} = 225\\text{ cm}^2$\n\n2) Obliczamy długość odcinka $BE$ ($2$ z $5$ równych części boku $BC$) oraz pole trójkąta prostokątnego $ABE$:\n$|BE| = 2 \\cdot (15\\text{ cm} : 5) = 6\\text{ cm}$\n$P_{ABE} = \\frac{1}{2} \\cdot 15\\text{ cm} \\cdot 6\\text{ cm} = 45\\text{ cm}^2$\n\n3) Obliczamy długość odcinka $DF$ ($2$ z $3$ równych części boku $CD$) oraz pole trójkąta prostokątnego $ADF$:\n$|DF| = 2 \\cdot (15\\text{ cm} : 3) = 10\\text{ cm}$\n$P_{ADF} = \\frac{1}{2} \\cdot 15\\text{ cm} \\cdot 10\\text{ cm} = 75\\text{ cm}^2$\n\n4) Odejmujemy pola obu trójkątów od pola kwadratu:\n$P_{AECF} = 225\\text{ cm}^2 - 45\\text{ cm}^2 - 75\\text{ cm}^2 = 105\\text{ cm}^2$\n\nOdpowiedź: Pole czworokąta $AECF$ jest równe $105\\text{ cm}^2$.",
-      "answers": []
-    },
-    {
-      "questionNumber": 21,
-      "category": "Geometria przestrzenna",
-      "questionType": "SELF_CHECK",
-      "questionText": "Dany jest ostrosłup prawidłowy czworokątny, w którym wysokość ściany bocznej poprowadzona do krawędzi podstawy jest równa $12\\text{ cm}$ (zobacz rysunek). Pole powierzchni jednej ściany bocznej tego ostrosłupa jest równe $108\\text{ cm}^2$.\n\nOblicz sumę długości wszystkich krawędzi tego ostrosłupa. Zapisz obliczenia.",
-      "imageUrl": "e8_2025_maj_q21.png",
-      "points": 3,
-      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość krawędzi podstawy jako $a$. Korzystamy ze wzoru na pole ściany bocznej (trójkąta):\n$108 = \\frac{1}{2} \\cdot a \\cdot 12$\n$108 = 6a \\Rightarrow a = 18\\text{ cm}$\n\n2) Wysokość ściany bocznej dzieli krawędź podstawy na połowy po $9\\text{ cm}$. Obliczamy długość krawędzi bocznej $c$ z twierdzenia Pitagorasa:\n$c^2 = 12^2 + 9^2$\n$c^2 = 144 + 81 = 225$\n$c = \\sqrt{225} = 15\\text{ cm}$\n\n3) Ostrosłup prawidłowy czworokątny ma $4$ krawędzie podstawy i $4$ krawędzie boczne:\n$\\text{Suma krawędzi} = 4 \\cdot 18\\text{ cm} + 4 \\cdot 15\\text{ cm} = 72\\text{ cm} + 60\\text{ cm} = 132\\text{ cm}$\n\nOdpowiedź: Suma długości wszystkich krawędzi ostrosłupa jest równa $132\\text{ cm}$.",
-      "answers": []
-    }
+    
+  {
+    "questionNumber": 16,
+    "category": "Ułamki zwykłe i dziesiętne",
+    "questionType": "GAP_FILL",
+    "questionText": "Liczbę $\\frac{7}{15}$ zapisano w postaci sumy trzech ułamków zwykłych, z których jeden jest równy $\\frac{1}{5}$, a drugi $\\frac{1}{6}$.\n\nUzasadnij, że trzeci składnik tej sumy można przedstawić w postaci ułamka zwykłego, którego licznik jest równy $1$, a mianownik jest liczbą całkowitą dodatnią.\n\nOdpowiedź: Trzeci składnik tej sumy po skróceniu jest równy {{1}}/{{2}} (zapisz w postaci ułamka zwykłego nieskracalnego).",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy trzeci składnik sumy jako $x$ i obliczmy jego wartość:\n$x = \\frac{7}{15} - \\left(\\frac{1}{5} + \\frac{1}{6}\\right)$\n\nSprowadzamy ułamki do wspólnego mianownika $30$:\n$x = \\frac{14}{30} - \\left(\\frac{6}{30} + \\frac{5}{30}\\right)$\n$x = \\frac{14}{30} - \\frac{11}{30}$\n$x = \\frac{3}{30}$\n\nSkracamy otrzymany ułamek przez $3$:\n$x = \\frac{1}{10}$\n\nOtrzymany ułamek $\\frac{1}{10}$ ma licznik równy $1$ oraz mianownik $10$, który jest liczbą całkowitą dodatnią.",
+    "answers": [
+      {
+        "answerText": "1",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "10",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      }
+    ]
+  },
+  {
+    "questionNumber": 17,
+    "category": "Równania",
+    "questionType": "GAP_FILL",
+    "questionText": "Troje przyjaciół – Andrzej, Basia i Marek – zbiera plakaty. Andrzej ma o $28$ plakatów więcej od Basi, a Marek ma ich $3$ razy mniej od Basi. Andrzej i Marek mają razem $2$ razy więcej plakatów od Basi.\n\nOblicz, ile plakatów ma każde z tych przyjaciół.\n\nOdpowiedź: Basia ma {{1}} plakaty, Marek ma {{2}} plakatów, a Andrzej ma {{3}} plakatów.",
+    "imageUrl": null,
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę plakatów Basi jako $b$.\nWówczas:\n- liczba plakatów Andrzeja: $b + 28$\n- liczba plakatów Marka: $\\frac{b}{3}$\n\nZapisujemy równanie wynikające z treści zadania:\n$(b + 28) + \\frac{b}{3} = 2b$\n\nMnożymy obie strony równania przez $3$:\n$3b + 84 + b = 6b$\n$4b + 84 = 6b$\n$2b = 84 \\Rightarrow b = 42$\n\nObliczamy liczbę plakatów pozostałych osób:\n- Basia: $42$ plakaty\n- Andrzej: $42 + 28 = 70$ plakatów\n- Marek: $42 : 3 = 14$ plakatów\n\nOdpowiedź: Basia ma $42$ plakaty, Marek ma $14$ plakatów, a Andrzej ma $70$ plakatów.",
+    "answers": [
+      {
+        "answerText": "42",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "14",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "70",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  },
+  {
+    "questionNumber": 18,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Na rysunku przedstawiono trapez $ABCD$, w którym kąt $ABC$ ma miarę $48^\\circ$. Odcinek $EC$ dzieli ten trapez na równoległobok $AECD$ i trójkąt $EBC$, w którym kąt $BCE$ ma miarę $57^\\circ$ (zobacz rysunek).\n\nOblicz miary kątów $DAB$, $BCD$, $CDA$ trapezu $ABCD$.\n\nOdpowiedź: Kąty trapezu $ABCD$ mają miary: $|\\sphericalangle DAB| =$ {{1}}$^\\circ$, $|\\sphericalangle BCD| =$ {{2}}$^\\circ$, $|\\sphericalangle CDA| =$ {{3}}$^\\circ$.",
+    "imageUrl": "e8_2025_maj_q18.png",
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Suma miar kątów przy jednym ramieniu trapezu wynosi $180^\\circ$, zatem:\n$|\\sphericalangle BCD| = 180^\\circ - 48^\\circ = 132^\\circ$\n\n2) Obliczamy miarę kąta $ECD$ w równoległoboku $AECD$:\n$|\\sphericalangle ECD| = 132^\\circ - 57^\\circ = 75^\\circ$\n\n3) Przeciwległe kąty w równoległoboku $AECD$ mają równe miary, więc:\n$|\\sphericalangle DAB| = |\\sphericalangle ECD| = 75^\\circ$\n\n4) Suma miar kątów przy drugim ramieniu trapezu również wynosi $180^\\circ$:\n$|\\sphericalangle CDA| = 180^\\circ - 75^\\circ = 105^\\circ$\n\nOdpowiedź: Kąty trapezu $ABCD$ mają miary: $|\\sphericalangle DAB| = 75^\\circ$, $|\\sphericalangle BCD| = 132^\\circ$, $|\\sphericalangle CDA| = 105^\\circ$.",
+    "answers": [
+      {
+        "answerText": "75",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      },
+      {
+        "answerText": "132",
+        "isCorrect": true,
+        "subQuestionGroup": 2
+      },
+      {
+        "answerText": "105",
+        "isCorrect": true,
+        "subQuestionGroup": 3
+      }
+    ]
+  },
+  {
+    "questionNumber": 19,
+    "category": "Obliczenia praktyczne",
+    "questionType": "GAP_FILL",
+    "questionText": "Na ścianie wiszą dwie tablice: mała kwadratowa i duża prostokątna. Mała tablica narysowana w skali $1:20$ jest kwadratem o boku $3\\text{ cm}$. Rzeczywiste wymiary dużej prostokątnej tablicy są równe $240\\text{ cm}$ i $90\\text{ cm}$.\n\nOblicz, ile razy pole dużej tablicy jest większe od pola małej tablicy.\n\nOdpowiedź: Pole dużej tablicy jest {{1}} razy większe od pola małej tablicy.",
+    "imageUrl": null,
+    "points": 2,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy rzeczywistą długość boku małej tablicy:\n$3\\text{ cm} \\cdot 20 = 60\\text{ cm}$\n\n2) Obliczamy pole małej tablicy:\n$P_{\\text{małej}} = 60\\text{ cm} \\cdot 60\\text{ cm} = 3600\\text{ cm}^2$\n\n3) Obliczamy pole dużej tablicy:\n$P_{\\text{dużej}} = 240\\text{ cm} \\cdot 90\\text{ cm} = 21\\,600\\text{ cm}^2$\n\n4) Obliczamy iloraz pól:\n$21\\,600\\text{ cm}^2 : 3600\\text{ cm}^2 = 6$\n\nOdpowiedź: Pole dużej tablicy jest $6$ razy większe od pola małej tablicy.",
+    "answers": [
+      {
+        "answerText": "6",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 20,
+    "category": "Geometria płaska: czworokąty, wielokąty i koło",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest kwadrat $ABCD$ o boku długości $15\\text{ cm}$. Każdy z boków $AB$ i $CD$ podzielono na trzy równe części, a każdy z boków $AD$ i $BC$ podzielono na pięć równych części. Na boku $BC$ zaznaczono punkt $E$, na boku $CD$ zaznaczono punkt $F$, a ponadto poprowadzono odcinki $AE$ i $AF$ (zobacz rysunek).\n\nOblicz pole czworokąta $AECF$.\n\nOdpowiedź: Pole czworokąta $AECF$ jest równe {{1}} $\\text{cm}^2$.",
+    "imageUrl": "e8_2025_maj_q20.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole kwadratu $ABCD$:\n$P_{ABCD} = 15\\text{ cm} \\cdot 15\\text{ cm} = 225\\text{ cm}^2$\n\n2) Obliczamy długość odcinka $BE$ ($2$ z $5$ równych części boku $BC$) oraz pole trójkąta prostokątnego $ABE$:\n$|BE| = 2 \\cdot (15\\text{ cm} : 5) = 6\\text{ cm}$\n$P_{ABE} = \\frac{1}{2} \\cdot 15\\text{ cm} \\cdot 6\\text{ cm} = 45\\text{ cm}^2$\n\n3) Obliczamy długość odcinka $DF$ ($2$ z $3$ równych części boku $CD$) oraz pole trójkąta prostokątnego $ADF$:\n$|DF| = 2 \\cdot (15\\text{ cm} : 3) = 10\\text{ cm}$\n$P_{ADF} = \\frac{1}{2} \\cdot 15\\text{ cm} \\cdot 10\\text{ cm} = 75\\text{ cm}^2$\n\n4) Odejmujemy pola obu trójkątów od pola kwadratu:\n$P_{AECF} = 225\\text{ cm}^2 - 45\\text{ cm}^2 - 75\\text{ cm}^2 = 105\\text{ cm}^2$\n\nOdpowiedź: Pole czworokąta $AECF$ jest równe $105\\text{ cm}^2$.",
+    "answers": [
+      {
+        "answerText": "105",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  },
+  {
+    "questionNumber": 21,
+    "category": "Geometria przestrzenna",
+    "questionType": "GAP_FILL",
+    "questionText": "Dany jest ostrosłup prawidłowy czworokątny, w którym wysokość ściany bocznej poprowadzona do krawędzi podstawy jest równa $12\\text{ cm}$ (zobacz rysunek). Pole powierzchni jednej ściany bocznej tego ostrosłupa jest równe $108\\text{ cm}^2$.\n\nOblicz sumę długości wszystkich krawędzi tego ostrosłupa.\n\nOdpowiedź: Suma długości wszystkich krawędzi ostrosłupa jest równa {{1}} $\\text{cm}$.",
+    "imageUrl": "e8_2025_maj_q21.png",
+    "points": 3,
+    "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość krawędzi podstawy jako $a$. Korzystamy ze wzoru na pole ściany bocznej (trójkąta):\n$108 = \\frac{1}{2} \\cdot a \\cdot 12$\n$108 = 6a \\Rightarrow a = 18\\text{ cm}$\n\n2) Wysokość ściany bocznej dzieli krawędź podstawy na połowy po $9\\text{ cm}$. Obliczamy długość krawędzi bocznej $c$ z twierdzenia Pitagorasa:\n$c^2 = 12^2 + 9^2$\n$c^2 = 144 + 81 = 225$\n$c = \\sqrt{225} = 15\\text{ cm}$\n\n3) Ostrosłup prawidłowy czworokątny ma $4$ krawędzie podstawy i $4$ krawędzie boczne:\n$\\text{Suma krawędzi} = 4 \\cdot 18\\text{ cm} + 4 \\cdot 15\\text{ cm} = 72\\text{ cm} + 60\\text{ cm} = 132\\text{ cm}$\n\nOdpowiedź: Suma długości wszystkich krawędzi ostrosłupa jest równa $132\\text{ cm}$.",
+    "answers": [
+      {
+        "answerText": "132",
+        "isCorrect": true,
+        "subQuestionGroup": 1
+      }
+    ]
+  }
+
   ]
 }
