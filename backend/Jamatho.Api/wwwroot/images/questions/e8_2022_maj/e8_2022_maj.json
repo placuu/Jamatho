@@ -1,0 +1,528 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Maj 2022 (Termin główny)",
+  "quizType": "QUESTION_BANK",
+  "year": 2022,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Procenty",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Wśród uczniów klas ósmych przeprowadzono ankietę z pytaniem: *Jakie filmy oglądasz najchętniej?*. Każdy z uczniów wypełniających ankietę zaznaczył tylko jedną odpowiedź. Czworo spośród ankietowanych zaznaczyło odpowiedź *żadne z wymienionych*. Procentowy rozkład udzielonych odpowiedzi uczniów przedstawiono na poniższym diagramie.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2022_maj_q01.png",
+      "points": 1,
+      "explanation": "1) Odpowiedź *żadne z wymienionych* wybrało $5\\%$ ankietowanych i stanowi to $4$ uczniów. Obliczamy łączną liczbę ankietowanych uczniów ($100\\%$): skoro $5\\%$ to $4$ uczniów, to $100\\% = 20 \\cdot 5\\%$, czyli w ankiecie wzięło udział $20 \\cdot 4 = 80$ uczniów. Zdanie prawdziwe.\n2) Filmy fantasy wybrało $40\\%$ uczniów ($0,4 \\cdot 80 = 32$ uczniów), a filmy przyrodnicze wybrało $15\\%$ uczniów ($0,15 \\cdot 80 = 12$ uczniów). Różnica wynosi $32 - 12 = 20$ uczniów (lub $40\\% - 15\\% = 25\\%$, a $25\\% \\cdot 80 = 20$). Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "W ankiecie wzięło udział $80$ uczniów.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Filmy fantasy wybrało o $20$ uczniów więcej niż uczniów, którzy wybrali filmy przyrodnicze.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $\\frac{4^2}{5} - 3^2$ jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy najpierw potęgi, a następnie sprowadzamy liczby do wspólnego mianownika:\n$\\frac{4^2}{5} - 3^2 = \\frac{16}{5} - 9 = \\frac{16}{5} - \\frac{45}{5} = -\\frac{29}{5}$.",
+      "answers": [
+        {
+          "answerText": "$-\\frac{29}{5}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$-\\frac{22}{5}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{7}{5}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{61}{5}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Spośród wszystkich liczb trzycyfrowych o sumie cyfr równej $6$ wybrano liczbę największą i liczbę najmniejszą.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma wybranych liczb jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Największa liczba trzycyfrowa o sumie cyfr równej $6$ ma na miejscu setek cyfrę $6$, czyli jest to liczba $600$.\nNajmniejsza liczba trzycyfrowa o sumie cyfr równej $6$ ma na miejscu setek cyfrę $1$, na miejscu dziesiątek $0$, a na miejscu jedności $5$, czyli jest to liczba $105$.\nSuma tych liczb wynosi: $600 + 105 = 705$.",
+      "answers": [
+        {
+          "answerText": "$714$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$705$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$606$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$327$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Liczba $k$ jest sumą liczb $323$ i $160$.\n\nCzy liczba $k$ jest podzielna przez $3$? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartość liczby $k$: $k = 323 + 160 = 483$.\nLiczba naturalna jest podzielna przez $3$ wtedy i tylko wtedy, gdy suma jej cyfr jest podzielna przez $3$. Suma cyfr liczby $483$ wynosi $4 + 8 + 3 = 15$, a liczba $15$ dzieli się przez $3$, zatem liczba $k$ jest podzielna przez $3$.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ cyfrą jedności liczby $k$ jest $3$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ żadna z liczb $323$ i $160$ nie dzieli się przez $3$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ suma cyfr $3$, $4$ i $8$ jest liczbą podzielną przez $3$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Potęgi",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są trzy liczby:\n$$x = \\frac{10^{30} \\cdot 10^{70}}{10} \\qquad y = (10^3)^{15} \\cdot 10^{60} \\qquad z = 10^{50} \\cdot \\frac{10^{80}}{10^{20}}$$\n\nKtóra z tych liczb jest mniejsza od liczby $10^{100}$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Zapisujemy każdą z liczb w postaci jednej potęgi o podstawie $10$:\n- $x = \\frac{10^{30 + 70}}{10^1} = \\frac{10^{100}}{10^1} = 10^{100 - 1} = 10^{99} < 10^{100}$\n- $y = 10^{3 \\cdot 15} \\cdot 10^{60} = 10^{45} \\cdot 10^{60} = 10^{45 + 60} = 10^{105} > 10^{100}$\n- $z = 10^{50} \\cdot 10^{80 - 20} = 10^{50} \\cdot 10^{60} = 10^{50 + 60} = 10^{110} > 10^{100}$\nMniejsza od liczby $10^{100}$ jest zatem tylko liczba $x$.",
+      "answers": [
+        {
+          "answerText": "Tylko $x$.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko $y$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko $z$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Każda z liczb $x, y, z$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Obliczenia praktyczne",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Na uszycie $90$ jednakowych bluzek w rozmiarze $S$ potrzeba tyle samo materiału, ile na uszycie $60$ jednakowych bluzek w rozmiarze $L$.\nPrzyjmij, że na uszycie większej lub mniejszej liczby bluzek potrzeba proporcjonalnie więcej lub mniej materiału.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Stosunek liczby bluzek w rozmiarze $S$ do liczby bluzek w rozmiarze $L$ uszytych z tej samej ilości materiału wynosi $90 : 60 = 3 : 2$ (czyli na $3$ bluzki w rozmiarze $S$ potrzeba tyle samo materiału, co na $2$ bluzki w rozmiarze $L$).\n1) Skoro $240 = 80 \\cdot 3$, to zamiast $240$ bluzek w rozmiarze $S$ można uszyć $80 \\cdot 2 = 160$ bluzek w rozmiarze $L$.\n2) Na uszycie dwóch bluzek w rozmiarze $L$ potrzeba tyle samo materiału, co na uszycie trzech bluzek w rozmiarze $S$.",
+      "answers": [
+        {
+          "answerText": "Na uszycie $240$ bluzek w rozmiarze $S$ potrzeba tyle samo materiału, ile potrzeba na uszycie $160$ bluzek w rozmiarze $L$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Na uszycie $240$ bluzek w rozmiarze $S$ potrzeba tyle samo materiału, ile potrzeba na uszycie $150$ bluzek w rozmiarze $L$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Na uszycie dwóch bluzek w rozmiarze $L$ potrzeba tyle samo materiału, ile potrzeba na uszycie trzech bluzek w rozmiarze $S$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Na uszycie dwóch bluzek w rozmiarze $L$ potrzeba tyle samo materiału, ile potrzeba na uszycie pięciu bluzek w rozmiarze $S$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane jest wyrażenie $\\frac{n^4 - 3}{6}$ oraz liczby: $-3, -1, 0, 1, 3$.\n\nDla której z danych liczb wartość podanego wyrażenia jest najmniejsza? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartość wyrażenia dla poszczególnych liczb:\n- dla $n = -3$ oraz $n = 3$: $\\frac{(\\pm 3)^4 - 3}{6} = \\frac{81 - 3}{6} = \\frac{78}{6} = 13$,\n- dla $n = -1$ oraz $n = 1$: $\\frac{(\\pm 1)^4 - 3}{6} = \\frac{1 - 3}{6} = -\\frac{2}{6} = -\\frac{1}{3}$,\n- dla $n = 0$: $\\frac{0^4 - 3}{6} = \\frac{-3}{6} = -\\frac{1}{2}$.\nNajmniejszą z otrzymanych wartości jest $-\\frac{1}{2}$, którą wyrażenie przyjmuje dla $n = 0$.",
+      "answers": [
+        {
+          "answerText": "$-3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$-1$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$0$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$1$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Pierwiastki",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sqrt{60}$ jest",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Szacujemy wartość pierwiastka $\\sqrt{60}$, porównując liczbę $60$ z kwadratami kolejnych liczb naturalnych:\n$7^2 = 49$ oraz $8^2 = 64$.\nPonieważ $49 < 60 < 64$, to $\\sqrt{49} < \\sqrt{60} < \\sqrt{64}$, czyli $7 < \\sqrt{60} < 8$.",
+      "answers": [
+        {
+          "answerText": "większa od $3$ i mniejsza od $4$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "większa od $4$ i mniejsza od $5$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "większa od $7$ i mniejsza od $8$.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "większa od $8$ i mniejsza od $9$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na osi liczbowej zaznaczono punkty $P$, $R$ i $S$ oraz podano współrzędne punktów $P$ i $R$. Odcinek $PS$ jest podzielony na $8$ równych części (zobacz rysunek poniżej).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWspółrzędna punktu $S$ jest równa",
+      "imageUrl": "e8_2022_maj_q09.png",
+      "points": 1,
+      "explanation": "Odległość między punktami $P(-3)$ i $R(7)$ wynosi $7 - (-3) = 10$ jednostek i odpowiada $5$ równym częściom podziału na osi liczbowej.\nJedna część odpowiada zatem $10 : 5 = 2$ jednostkom.\nPunkt $S$ znajduje się o $3$ części na prawo od punktu $R(7)$, więc jego współrzędna jest równa $7 + 3 \\cdot 2 = 13$.",
+      "answers": [
+        {
+          "answerText": "$10$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$11$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$13$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$15$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Plik z prezentacją multimedialną Igora ma rozmiar $13\\text{ MB}$ (megabajtów). Plik z prezentacją multimedialną Lidki ma $2,5$ razy większy rozmiar (wyrażony w $\\text{MB}$) niż plik z prezentacją Igora.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPlik z prezentacją Lidki ma większy rozmiar niż plik z prezentacją Igora o",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy rozmiar pliku Lidki: $2,5 \\cdot 13\\text{ MB} = 32,5\\text{ MB}$.\nObliczamy różnicę rozmiarów obu plików: $32,5\\text{ MB} - 13\\text{ MB} = 19,5\\text{ MB}$.",
+      "answers": [
+        {
+          "answerText": "$12\\text{ MB}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$19,5\\text{ MB}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$25\\text{ MB}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$32,5\\text{ MB}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Równania",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Ogrodnik kupił ziemię ogrodową, którą zaplanował zużyć w maju, czerwcu i lipcu. W maju zużył $\\frac{1}{3}$ masy kupionej ziemi. W czerwcu zużył połowę masy ziemi, która została. Na lipiec pozostało mu jeszcze $60\\text{ kg}$ ziemi.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nJeżeli przez $x$ oznaczymy masę zakupionej ziemi, to sytuację przedstawioną w zadaniu opisuje równanie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Początkowa masa ziemi wynosi $x$. W maju ogrodnik zużył $\\frac{1}{3}x$, więc po maju zostało mu $\\left(x - \\frac{1}{3}x\\right)$ ziemi.\nW czerwcu zużył połowę tej pozostałej ilości, czyli $\\frac{1}{2}\\left(x - \\frac{1}{3}x\\right)$.\nOdejmując ilość zużytą w czerwcu od ilości pozostałej po maju, otrzymujemy masę ziemi na lipiec ($60\\text{ kg}$), co opisuje równanie: $\\left(x - \\frac{1}{3}x\\right) - \\frac{1}{2}\\left(x - \\frac{1}{3}x\\right) = 60$.",
+      "answers": [
+        {
+          "answerText": "$\\left(x - \\frac{1}{3}x\\right) + \\frac{1}{2}x = 60$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\left(x - \\frac{1}{3}x\\right) + \\frac{1}{2}\\left(x - \\frac{1}{3}x\\right) = 60$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\left(x - \\frac{1}{3}x\\right) - \\frac{1}{2}x = 60$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\left(x - \\frac{1}{3}x\\right) - \\frac{1}{2}\\left(x - \\frac{1}{3}x\\right) = 60$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Obliczenia praktyczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Trzy koleżanki kupiły bilety autobusowe w tym samym automacie. Martyna kupiła $6$ biletów $75$-minutowych i zapłaciła za te bilety $24\\text{ zł}$. Weronika kupiła $4$ bilety $20$-minutowe i zapłaciła za nie $12\\text{ zł}$. Ania kupiła $2$ bilety $75$-minutowe i $2$ bilety $20$-minutowe.\n\nIle Ania zapłaciła za bilety? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy cenę jednego biletu każdego rodzaju:\n- cena jednego biletu $75$-minutowego: $24\\text{ zł} : 6 = 4\\text{ zł}$,\n- cena jednego biletu $20$-minutowego: $12\\text{ zł} : 4 = 3\\text{ zł}$.\nAnia kupiła po dwa bilety każdego rodzaju, więc zapłaciła: $2 \\cdot 4\\text{ zł} + 2 \\cdot 3\\text{ zł} = 8\\text{ zł} + 6\\text{ zł} = 14\\text{ zł}$.",
+      "answers": [
+        {
+          "answerText": "$7\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$14\\text{ zł}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$19\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$20\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dany jest trójkąt $ABC$, w którym kąt $BCA$ ma miarę $35^\\circ$. Punkt $D$ leży na boku $BC$ tego trójkąta. Odcinek $AD$ ma taką samą długość jak odcinek $BD$. Kąt $ADC$ ma miarę $130^\\circ$ (zobacz rysunek poniżej).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nKąt $CAB$ ma miarę",
+      "imageUrl": "e8_2022_maj_q13.png",
+      "points": 1,
+      "explanation": "1) W trójkącie $ADC$ suma miar kątów wynosi $180^\\circ$, więc $|\\sphericalangle CAD| = 180^\\circ - 130^\\circ - 35^\\circ = 15^\\circ$.\n2) Kąt $ADB$ jest przyległy do kąta $ADC$, zatem $|\\sphericalangle ADB| = 180^\\circ - 130^\\circ = 50^\\circ$.\n3) Ponieważ $|AD| = |BD|$, trójkąt $ABD$ jest równoramienny o podstawie $AB$, więc kąty przy podstawie są równe: $|\\sphericalangle DAB| = |\\sphericalangle DBA| = \\frac{180^\\circ - 50^\\circ}{2} = 65^\\circ$.\n4) Ostatecznie: $|\\sphericalangle CAB| = |\\sphericalangle CAD| + |\\sphericalangle DAB| = 15^\\circ + 65^\\circ = 80^\\circ$.",
+      "answers": [
+        {
+          "answerText": "$95^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$75^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$90^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$80^\\circ$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W pudełku było wyłącznie $6$ kulek zielonych i $8$ kulek niebieskich. Po dołożeniu do tego pudełka pewnej liczby kulek zielonych prawdopodobieństwo wylosowania kulki niebieskiej jest równe $\\frac{1}{4}$.\n\nIle kulek zielonych dołożono do pudełka? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Liczba kulek niebieskich nie zmieniła się i wynosi $8$. Skoro prawdopodobieństwo wylosowania kulki niebieskiej jest równe $\\frac{1}{4}$, to kulki niebieskie stanowią $\\frac{1}{4}$ wszystkich kulek w pudełku.\nŁączna liczba kulek po dołożeniu zielonych wynosi zatem $8 \\cdot 4 = 32$ kulki.\nLiczba dołożonych kulek zielonych jest równa $32 - (6 + 8) = 32 - 14 = 18$.",
+      "answers": [
+        {
+          "answerText": "$10$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$16$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$18$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$24$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Na rysunku przedstawiono trapez $KLMN$ zbudowany z trzech jednakowych trójkątów prostokątnych o przyprostokątnych długości $3\\text{ cm}$ i $4\\text{ cm}$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2022_maj_q15.png",
+      "points": 1,
+      "explanation": "1) Pole jednego trójkąta prostokątnego wynosi $P_1 = \\frac{1}{2} \\cdot 3\\text{ cm} \\cdot 4\\text{ cm} = 6\\text{ cm}^2$. Trapez $KLMN$ składa się z trzech takich trójkątów, więc jego pole jest równe $P = 3 \\cdot 6\\text{ cm}^2 = 18\\text{ cm}^2$. Zdanie prawdziwe.\n2) Z twierdzenia Pitagorasa obliczamy długość przeciwprostokątnej każdego trójkąta: $c = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5\\text{ cm}$.\nObwód trapezu $KLMN$ jest równy: $|KL| + |LM| + |MN| + |NK| = 3\\text{ cm} + 5\\text{ cm} + (3\\text{ cm} + 3\\text{ cm}) + 4\\text{ cm} = 18\\text{ cm}$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Pole trapezu $KLMN$ jest równe $18\\text{ cm}^2$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Obwód trapezu $KLMN$ jest równy $18\\text{ cm}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Procenty",
+      "questionType": "GAP_FILL",
+      "questionText": "Do wykonania naszyjnika Hania przygotowała $4$ korale srebrne, $8$ korali czerwonych i kilka korali zielonych. Następnie ze wszystkich przygotowanych korali zrobiła naszyjnik. Zielone korale stanowią $20\\%$ wszystkich korali w zrobionym naszyjniku.\n\nOblicz, ile zielonych korali jest w naszyjniku.\n\nOdpowiedź: W naszyjniku są {{1}} korale zielone.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy liczbę zielonych korali przez $x$. Łączna liczba korali srebrnych i czerwonych wynosi $4 + 8 = 12$, więc wszystkich korali w naszyjniku jest $12 + x$.\n\n2) Zielone korale stanowią $20\\% = 0,2$ wszystkich korali, stąd układamy równanie:\n$x = 0,2 \\cdot (12 + x)$\n$x = 2,4 + 0,2x$\n$0,8x = 2,4 \\Rightarrow x = 3$.\n\n(Alternatywnie: $12$ korali srebrnych i czerwonych stanowi $100\\% - 20\\% = 80\\%$ wszystkich korali, zatem $20\\%$ to $12 : 4 = 3$ korale).\n\nOdpowiedź: W naszyjniku są $3$ korale zielone.",
+      "answers": [
+        {
+          "answerText": "3",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "Kierowca przejechał ze stałą prędkością trasę o długości $22,5\\text{ km}$ od godziny $7:50$ do godziny $8:05$.\n\nOblicz prędkość, z jaką kierowca przejechał tę trasę. Wynik wyraź w $\\frac{\\text{km}}{\\text{h}}$.\n\nOdpowiedź: Kierowca przejechał tę trasę z prędkością {{1}} $\\frac{\\text{km}}{\\text{h}}$.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy czas przejazdu od godziny $7:50$ do godziny $8:05$:\n$t = 15\\text{ minut} = \\frac{15}{60}\\text{ h} = \\frac{1}{4}\\text{ h}$.\n\n2) Korzystamy ze wzoru na prędkość $v = \\frac{s}{t}$ dla drogi $s = 22,5\\text{ km}$:\n$v = \\frac{22,5\\text{ km}}{\\frac{1}{4}\\text{ h}} = 22,5 \\cdot 4\\ \\frac{\\text{km}}{\\text{h}} = 90\\ \\frac{\\text{km}}{\\text{h}}$.\n\nOdpowiedź: Kierowca przejechał tę trasę z prędkością $90\\ \\frac{\\text{km}}{\\text{h}}$.",
+      "answers": [
+        {
+          "answerText": "90",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "Dany jest romb $ABCD$. Obwód tego rombu jest równy $52\\text{ cm}$, a przekątna $AC$ ma długość $24\\text{ cm}$ (zobacz rysunek poniżej).\n\nOblicz długość przekątnej $BD$ rombu $ABCD$.\n\nOdpowiedź: Przekątna $BD$ rombu $ABCD$ ma długość {{1}} $\\text{cm}$.",
+      "imageUrl": "e8_2022_maj_q18.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość boku rombu $ABCD$:\n$a = 52\\text{ cm} : 4 = 13\\text{ cm}$.\n\n2) Przekątne rombu przecinają się pod kątem prostym i dzielą się na połowy (punkt przecięcia oznaczmy jako $E$). Połowa przekątnej $AC$ ma długość $|AE| = 24\\text{ cm} : 2 = 12\\text{ cm}$.\n\n3) W trójkącie prostokątnym $ABE$ oznaczamy połowę przekątnej $BD$ jako $x$ ($x = |BE|$) i stosujemy twierdzenie Pitagorasa:\n$x^2 + 12^2 = 13^2$\n$x^2 + 144 = 169$\n$x^2 = 25 \\Rightarrow x = 5\\text{ cm}$.\n\n4) Obliczamy długość całej przekątnej $BD$:\n$|BD| = 2 \\cdot 5\\text{ cm} = 10\\text{ cm}$.\n\nOdpowiedź: Przekątna $BD$ rombu $ABCD$ ma długość $10\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "10",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria przestrzenna",
+      "questionType": "GAP_FILL",
+      "questionText": "Na rysunku przedstawiono siatkę graniastosłupa prawidłowego czworokątnego oraz zapisano niektóre wymiary tej siatki.\n\nOblicz objętość tego graniastosłupa.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa {{1}} $\\text{cm}^3$.",
+      "imageUrl": "e8_2022_maj_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat, więc wszystkie cztery ściany boczne są przystającymi prostokątami o szerokości równej długości krawędzi podstawy $a$.\n\n2) Z wymiaru $48\\text{ cm}$ obejmującego trzy ściany boczne obliczamy długość krawędzi podstawy:\n$3a = 48\\text{ cm} \\Rightarrow a = 16\\text{ cm}$.\n\n3) Z wymiaru $41\\text{ cm}$ (suma wysokości $H$ graniastosłupa i krawędzi podstawy $a$) obliczamy wysokość bryły:\n$H + a = 41\\text{ cm} \\Rightarrow H = 41\\text{ cm} - 16\\text{ cm} = 25\\text{ cm}$.\n\n4) Obliczamy objętość graniastosłupa:\n$V = a^2 \\cdot H = 16^2 \\cdot 25 = 256 \\cdot 25 = 6400\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa $6400\\text{ cm}^3$.",
+      "answers": [
+        {
+          "answerText": "6400",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}

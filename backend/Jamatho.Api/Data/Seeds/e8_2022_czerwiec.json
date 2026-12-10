@@ -1,0 +1,528 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Czerwiec 2022 (Termin dodatkowy)",
+  "quizType": "QUESTION_BANK",
+  "year": 2022,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Wśród pewnej grupy osób przeprowadzono ankietę. Jedno z pytań brzmiało: *Jaka jest twoja ulubiona pora roku?*. Każdy ankietowany wskazał tylko jedną porę roku. Rozkład udzielonych odpowiedzi na to pytanie przedstawiono na diagramie.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2022_czerwiec_q01.png",
+      "points": 1,
+      "explanation": "Odczytujemy z diagramu liczbę osób dla poszczególnych pór roku: jesień – $4$, zima – $7$, wiosna – $5$, lato – $12$. Łącznie w ankiecie wzięło udział $4 + 7 + 5 + 12 = 28$ osób.\n1) Zimę wskazało $7$ osób spośród $28$, co stanowi $\\frac{7}{28} = \\frac{1}{4} = 25\\%$ ankietowanych (więcej niż $24\\%$). Zdanie fałszywe.\n2) Lato wskazało $12$ osób spośród $28$, co stanowi $\\frac{12}{28} = \\frac{3}{7}$ ankietowanych. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Zima jest ulubioną porą roku dla mniej niż $24\\%$ liczby osób ankietowanych.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Lato jest ulubioną porą roku dla $\\frac{3}{7}$ liczby osób ankietowanych.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Równania",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Córka obecnie jest $4$ razy młodsza od swojej mamy. Razem mają $60$ lat.\n\nUzupełnij poniższe zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Oznaczmy obecny wiek córki jako $x$, a obecny wiek mamy jako $4x$. Z warunku sumy wieku układamy równanie:\n$x + 4x = 60 \\Rightarrow 5x = 60 \\Rightarrow x = 12$.\n1) Mama ma obecnie $4 \\cdot 12 = 48$ lat.\n2) Córka ma obecnie $12$ lat, więc za $8$ lat będzie miała $12 + 8 = 20$ lat.",
+      "answers": [
+        {
+          "answerText": "Mama obecnie ma $48$ lat.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Mama obecnie ma $45$ lat.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Córka za $8$ lat będzie miała $23$ lata.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Córka za $8$ lat będzie miała $20$ lat.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Liczby: $x$, $\\left(-\\frac{5}{6}\\right)$, $y$, są uporządkowane rosnąco. Liczba $y$ jest o $0,5$ większa od $\\left(-\\frac{5}{6}\\right)$, a liczba $\\left(-\\frac{5}{6}\\right)$ jest o $0,5$ większa od liczby $x$.\n\nJakie wartości mają liczby $x$ i $y$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Zamieniamy ułamek dziesiętny na zwykły: $0,5 = \\frac{1}{2} = \\frac{3}{6}$.\nObliczamy $x$ oraz $y$:\n- $x = -\\frac{5}{6} - \\frac{3}{6} = -\\frac{8}{6} = -\\frac{4}{3}$,\n- $y = -\\frac{5}{6} + \\frac{3}{6} = -\\frac{2}{6} = -\\frac{1}{3}$.",
+      "answers": [
+        {
+          "answerText": "$x = -\\frac{4}{3}$, $y = -\\frac{1}{3}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$x = -\\frac{7}{6}$, $y = -\\frac{1}{6}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$x = -\\frac{4}{3}$, $y = -\\frac{1}{2}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$x = -\\frac{7}{6}$, $y = -\\frac{1}{3}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Równania",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRozwiązaniem równania $-2(x - 1) - 3(2 - x) = 0$ jest liczba",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Opuszczamy nawiasy i redukujemy wyrazy podobne:\n$-2x + 2 - 6 + 3x = 0$\n$x - 4 = 0 \\Rightarrow x = 4$.",
+      "answers": [
+        {
+          "answerText": "$-4$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$-1,6$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$0,8$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$8$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Obliczenia praktyczne",
+      "questionType": "TRUE_FALSE",
+      "questionText": "O godzinie $14:50$ Maciek wyruszył w podróż pociągiem z Gdańska do Grudziądza. Najpierw dojechał do Iławy, gdzie po $50$-minutowym oczekiwaniu wsiadł do pociągu, którym dojechał do Grudziądza.\n\nNa rysunku pokazano, jak w czasie przebiegała podróż Maćka. Na osi czas przejazdu z Gdańska do Grudziądza podzielono na $20$ jednakowych odstępów.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2022_czerwiec_q05.png",
+      "points": 1,
+      "explanation": "Czas oczekiwania w Iławie odpowiada $5$ odstępom na osi i wynosi $50\\text{ minut}$, więc $1$ odstęp odpowiada $50 : 5 = 10\\text{ minutom}$.\n1) Przejazd z Iławy do Grudziądza obejmuje $6$ odstępów, czyli trwa $6 \\cdot 10\\text{ minut} = 60\\text{ minut} = 1\\text{ godzinę}$. Zdanie prawdziwe.\n2) Cała podróż obejmuje $20$ odstępów, czyli trwa $20 \\cdot 10\\text{ minut} = 200\\text{ minut} = 3\\text{ godziny i }20\\text{ minut}$. Od godziny $14:50$ po upływie $3\\text{ godzin i }20\\text{ minut}$ jest godzina $18:10$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Przejazd z Iławy do Grudziądza trwał jedną godzinę.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Maciek przyjechał do Grudziądza o godzinie $18:10$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Pierwiastki",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są trzy liczby:\n$$g = \\sqrt{120} \\qquad h = 8 + \\sqrt{17} \\qquad k = 9 + \\sqrt{3}$$\n\nKtóre spośród tych liczb są mniejsze od liczby $11$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Porównujemy każdą z liczb z liczbą $11$:\n- $g = \\sqrt{120} < \\sqrt{121} = 11$,\n- $\\sqrt{17} > \\sqrt{16} = 4$, więc $h = 8 + \\sqrt{17} > 8 + 4 = 12 > 11$,\n- $\\sqrt{3} < \\sqrt{4} = 2$, więc $k = 9 + \\sqrt{3} < 9 + 2 = 11$.\nMniejsze od $11$ są więc tylko liczby $g$ i $k$.",
+      "answers": [
+        {
+          "answerText": "Tylko $g$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko $h$ i $k$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko $g$ i $k$.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko $g$ i $h$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Liczbę $404$ można zapisać w postaci $(21 \\cdot 19 + 5)$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Zapis $404 = 21 \\cdot 19 + 5$ (gdzie $0 \\le 5 < 19$) oznacza, że przy dzieleniu liczby $404$ przez $19$ otrzymujemy iloraz $21$ i resztę $5$. Zdanie prawdziwe.\n2) Po zmniejszeniu liczby $404$ o $5$ otrzymujemy $404 - 5 = 399 = 21 \\cdot 19$, a liczba ta dzieli się przez $21$ bez reszty. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Resztą z dzielenia liczby $404$ przez $19$ jest $5$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Jeśli liczbę $404$ zmniejszymy o $5$, to otrzymamy liczbę podzielną przez $21$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na tablicy zapisano wszystkie różne liczby dwucyfrowe, które jednocześnie spełniają trzy warunki: są mniejsze od $40$, są podzielne przez $3$, suma cyfr każdej z nich jest większa od $7$.\n\nIle liczb zapisano na tablicy? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Wypisujemy wszystkie liczby dwucyfrowe mniejsze od $40$ podzielne przez $3$: $12, 15, 18, 21, 24, 27, 30, 33, 36, 39$.\nSpośród nich warunek sumy cyfr większej od $7$ spełniają dokładnie $4$ liczby: $18$ ($1 + 8 = 9$), $27$ ($2 + 7 = 9$), $36$ ($3 + 6 = 9$) oraz $39$ ($3 + 9 = 12$).",
+      "answers": [
+        {
+          "answerText": "$3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$5$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Procenty",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Biuro podróży w ramach oferty promocyjnej obniżyło cenę wycieczki o $20\\%$. Pani Anna skorzystała z promocji i za wycieczkę zapłaciła $1500\\text{ zł}$.\n\nJaka była cena wycieczki przed obniżką? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Cena po obniżce o $20\\%$ stanowi $100\\% - 20\\% = 80\\% = 0,8$ ceny początkowej $x$:\n$0,8x = 1500\\text{ zł} \\Rightarrow x = 1500\\text{ zł} : 0,8 = 1875\\text{ zł}$.",
+      "answers": [
+        {
+          "answerText": "$1800\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$1875\\text{ zł}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2000\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2175\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Potęgi",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $3^5 \\cdot 9^6$ jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Zapisujemy liczbę $9^6$ jako potęgę o podstawie $3$, a następnie dodajemy wykładniki potęg:\n$3^5 \\cdot 9^6 = 3^5 \\cdot (3^2)^6 = 3^5 \\cdot 3^{12} = 3^{5 + 12} = 3^{17}$.",
+      "answers": [
+        {
+          "answerText": "$27^{30}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$27^{11}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3^{17}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3^{13}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Równania",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dany jest wzór na pole powierzchni całkowitej graniastosłupa:\n$$P_c = 2P_p + P_b$$\ngdzie: $P_c$ – pole powierzchni całkowitej, $P_p$ – pole podstawy, $P_b$ – pole powierzchni bocznej.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole podstawy $P_p$ wyznaczone poprawnie z powyższego wzoru opisano równaniem",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Przekształcamy równanie, odejmując obustronnie $P_b$, a następnie dzieląc obie strony przez $2$:\n$P_c - P_b = 2P_p \\Rightarrow P_p = \\frac{P_c - P_b}{2}$.",
+      "answers": [
+        {
+          "answerText": "$P_p = \\frac{P_c - P_b}{2}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$P_p = \\frac{P_c}{2} - P_b$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$P_p = P_c - \\frac{P_b}{2}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$P_p = P_c - P_b$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Geometria przestrzenna",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Na rysunku przedstawiono prostokąt i dwa trójkąty równoramienne $T_1$ i $T_2$ oraz podano długości ich boków.\n\nCzy te trzy wielokąty mogą być ścianami jednego ostrosłupa? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": "e8_2022_czerwiec_q12.png",
+      "points": 1,
+      "explanation": "Prostokąt o bokach $3\\text{ cm}$ i $8\\text{ cm}$ byłby podstawą tego ostrosłupa, a trójkąty $T_1$ (o podstawie $3\\text{ cm}$) oraz $T_2$ (o podstawie $8\\text{ cm}$) stanowiłyby sąsiednie ściany boczne. Ponieważ sąsiednie ściany boczne ostrosłupa stykają się wzdłuż wspólnej krawędzi bocznej, ramiona trójkąta $T_1$ ($5\\text{ cm}$) musiałyby mieć taką samą długość jak ramiona trójkąta $T_2$ ($6\\text{ cm}$), co nie zachodzi.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ długości boków prostokąta są równe długościom podstaw trójkątów $T_1$ i $T_2$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ trójkąty $T_1$ i $T_2$ mają podstawy różnej długości.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ ramiona trójkąta $T_1$ mają inną długość niż ramiona trójkąta $T_2$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W pewnym rombie jeden z kątów wewnętrznych ma miarę $120^\\circ$. Obwód tego rombu jest równy $24\\text{ cm}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDłuższa przekątna tego rombu ma długość",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Bok rombu ma długość $a = 24\\text{ cm} : 4 = 6\\text{ cm}$. Kąt ostry rombu ma miarę $180^\\circ - 120^\\circ = 60^\\circ$. Krótsza przekątna dzieli romb na dwa trójkąty równoboczne o boku $6\\text{ cm}$, a dłuższa przekątna jest podwojoną wysokością takiego trójkąta równobocznego:\n$d = 2 \\cdot \\frac{a\\sqrt{3}}{2} = a\\sqrt{3} = 6\\sqrt{3}\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "$3\\sqrt{3}\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6\\sqrt{3}\\text{ cm}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$12\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na rysunku przedstawiono prostokąt. Długość dłuższego boku oznaczono symbolem $x$ oraz opisano za pomocą wyrażenia algebraicznego $27 - 2x$. Długość krótszego boku oznaczono symbolem $y$ oraz opisano za pomocą wyrażenia algebraicznego $2y - 3$.\n\nKtóre równanie nie opisuje poprawnej zależności między wartościami $x$ i $y$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2022_czerwiec_q14.png",
+      "points": 1,
+      "explanation": "Przeciwległe boki prostokąta mają równe długości, więc:\n- $x = 27 - 2x \\Rightarrow 3x = 27 \\Rightarrow x = 9$,\n- $y = 2y - 3 \\Rightarrow y = 3$.\nSprawdzamy podane równania dla $x = 9$ i $y = 3$: $x - y = 6$ (prawda), $x + y = 12$ (prawda), $x \\cdot y = 27$ (prawda), natomiast $y : x = 3 : 9 = \\frac{1}{3} \\ne 3$, więc równanie $y : x = 3$ nie opisuje poprawnej zależności.",
+      "answers": [
+        {
+          "answerText": "$x - y = 6$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$x + y = 12$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$x \\cdot y = 27$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$y : x = 3$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij poniższe zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Podstawiamy $a = -3$ do wyrażenia $2 - 2a^2$: $2 - 2 \\cdot (-3)^2 = 2 - 2 \\cdot 9 = 2 - 18 = -16$.\n2) Mnożymy każdy wyraz w nawiasie przez $\\frac{1}{2}$: $\\frac{1}{2}(2 - 2a^2) = \\frac{1}{2} \\cdot 2 - \\frac{1}{2} \\cdot 2a^2 = 1 - a^2$.",
+      "answers": [
+        {
+          "answerText": "Wartość wyrażenia $2 - 2a^2$ dla $a = -3$ jest równa $-16$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $2 - 2a^2$ dla $a = -3$ jest równa $20$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wyrażenie $\\frac{1}{2}(2 - 2a^2)$ można przekształcić do postaci $1 - 2a^2$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wyrażenie $\\frac{1}{2}(2 - 2a^2)$ można przekształcić do postaci $1 - a^2$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "W kasie są banknoty $20$-złotowe i $50$-złotowe. Liczba banknotów $20$-złotowych jest taka sama jak liczba banknotów $50$-złotowych. Łączna wartość wszystkich banknotów $50$-złotowych jest o $6$ tysięcy złotych większa od łącznej wartości wszystkich banknotów $20$-złotowych.\n\nOblicz, ile banknotów $20$-złotowych jest w kasie.\n\nOdpowiedź: W kasie jest {{1}} banknotów $20$-złotowych.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę banknotów $20$-złotowych (równą liczbie banknotów $50$-złotowych) przez $x$.\nŁączna wartość banknotów $20$-złotowych wynosi $20x$, a banknotów $50$-złotowych wynosi $50x$.\n\nUkładamy i rozwiązujemy równanie:\n$20x + 6000 = 50x$\n$30x = 6000 \\Rightarrow x = 200$.\n\nOdpowiedź: W kasie jest $200$ banknotów $20$-złotowych.",
+      "answers": [
+        {
+          "answerText": "200",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "GAP_FILL",
+      "questionText": "Janek miał łącznie $84$ piłeczki, z których każda była w jednym z trzech kolorów: czerwonym, zielonym lub niebieskim. Liczby piłeczek czerwonych, zielonych i niebieskich są odpowiednio – kolejnymi liczbami podzielnymi przez $7$. Janek rozdzielił wszystkie piłeczki na siedem identycznych zestawów, przy czym w każdym z nich znalazły się piłeczki w trzech kolorach.\n\nOblicz, ile piłeczek czerwonych, ile – zielonych, a ile – niebieskich było w jednym zestawie.\n\nOdpowiedź: W jednym zestawie było {{1}} piłeczek czerwonych, {{2}} – zielonych oraz {{3}} – niebieskich.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy kolejne liczby podzielne przez $7$ odpowiadające piłeczkom czerwonym, zielonym i niebieskim jako $x$, $x + 7$ oraz $x + 14$.\nUkładamy i rozwiązujemy równanie:\n$x + (x + 7) + (x + 14) = 84$\n$3x + 21 = 84$\n$3x = 63 \\Rightarrow x = 21$.\n\n2) Janek miał więc $21$ piłeczek czerwonych, $28$ zielonych oraz $35$ niebieskich.\n\n3) Dzielimy piłeczki każdego koloru na $7$ identycznych zestawów:\n- czerwone: $21 : 7 = 3$,\n- zielone: $28 : 7 = 4$,\n- niebieskie: $35 : 7 = 5$.\n\nOdpowiedź: W jednym zestawie było $3$ piłeczki czerwone, $4$ – zielone oraz $5$ – niebieskich.",
+      "answers": [
+        {
+          "answerText": "3",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "4",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "5",
+          "isCorrect": true,
+          "subQuestionGroup": 3
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "Prostokątna łąka jest podzielona na dwie części $A$ i $B$, tak jak pokazano na rysunku. Każda z tych części ma kształt trapezu.\n\nKosiarka w ciągu każdej godziny swojej pracy kosi trawę z powierzchni o takim samym polu. Trawę z części $A$ kosiarka skosiła w ciągu trzech godzin.\n\nOblicz, ile godzin kosiarka będzie kosiła trawę w części $B$.\n\nOdpowiedź: Kosiarka będzie kosiła trawę w części $B$ przez {{1}} godzin.",
+      "imageUrl": "e8_2022_czerwiec_q18.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole trapezu $A$ o podstawach $10\\text{ m}$ i $40\\text{ m}$ oraz wysokości $80\\text{ m}$:\n$P_A = \\frac{10 + 40}{2} \\cdot 80 = 25 \\cdot 80 = 2000\\text{ m}^2$.\n\n2) Obliczamy pole trapezu $B$ o podstawach $90\\text{ m}$ i $60\\text{ m}$ oraz wysokości $80\\text{ m}$:\n$P_B = \\frac{90 + 60}{2} \\cdot 80 = 75 \\cdot 80 = 6000\\text{ m}^2$.\n\n3) Powierzchnia części $B$ jest $6000 : 2000 = 3$ razy większa od powierzchni części $A$, zatem czas koszenia części $B$ jest równy:\n$3 \\cdot 3\\text{ godziny} = 9\\text{ godzin}$.\n\nOdpowiedź: Kosiarka będzie kosiła trawę w części $B$ przez $9$ godzin.",
+      "answers": [
+        {
+          "answerText": "9",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria przestrzenna",
+      "questionType": "GAP_FILL",
+      "questionText": "Na rysunku przedstawiono graniastosłup prosty, którego podstawą jest trójkąt prostokątny. Długość jednej z przyprostokątnych jest równa $8\\text{ cm}$, a długość przeciwprostokątnej jest równa $10\\text{ cm}$. Najmniejsza ściana boczna tego graniastosłupa ma pole równe $54\\text{ cm}^2$.\n\nOblicz sumę długości wszystkich krawędzi tego graniastosłupa.\n\nOdpowiedź: Suma długości wszystkich krawędzi tego graniastosłupa jest równa {{1}} $\\text{cm}$.",
+      "imageUrl": "e8_2022_czerwiec_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Z twierdzenia Pitagorasa obliczamy długość drugiej przyprostokątnej $a$ podstawy:\n$a^2 + 8^2 = 10^2 \\Rightarrow a^2 = 100 - 64 = 36 \\Rightarrow a = 6\\text{ cm}$.\n\n2) Najmniejsza ściana boczna graniastosłupa jest prostokątem o jednym boku równym najkrótszej krawędzi podstawy ($6\\text{ cm}$) oraz drugim boku równym wysokości bryły $H$. Obliczamy $H$:\n$6 \\cdot H = 54 \\Rightarrow H = 9\\text{ cm}$.\n\n3) Obliczamy sumę długości wszystkich $9$ krawędzi graniastosłupa (dwie podstawy oraz trzy krawędzie boczne):\n$S_k = 2 \\cdot (6 + 8 + 10) + 3 \\cdot 9 = 2 \\cdot 24 + 27 = 48 + 27 = 75\\text{ cm}$.\n\nOdpowiedź: Suma długości wszystkich krawędzi tego graniastosłupa jest równa $75\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "75",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}
