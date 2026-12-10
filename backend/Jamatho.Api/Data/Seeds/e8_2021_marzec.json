@@ -1,0 +1,498 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Marzec 2021 (Test diagnostyczny)",
+  "quizType": "QUESTION_BANK",
+  "year": 2021,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W szkole Adama w gazetce szkolnej ukazał się artykuł, dotyczący wyboru przez ósmoklasistów szkoły ponadpodstawowej.\n\nPoniżej zapisano trzy prawdziwe informacje.\n\nI. Ankietę oddało łącznie $150$ uczniów.\nII. W ankiecie wzięli udział wszyscy uczniowie klas ósmych.\nIII. Łącznie mniej niż połowa uczniów biorących udział w ankiecie zamierza kontynuować naukę w technikum lub w branżowej szkole.\n\nKtóre z informacji I, II, III wynikają z analizy danych zamieszczonych w treści artykułu? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2021_marzec_q01.png",
+      "points": 1,
+      "explanation": "Sprawdzamy każdą z trzech informacji na podstawie artykułu i diagramu kołowego:\n- Odpowiedź *jeszcze nie wiem* stanowi $100\\% - (56\\% + 24\\% + 16\\%) = 100\\% - 96\\% = 4\\%$ ankietowanych i odpowiada $6$ uczniom. Stąd łączna liczba ankietowanych wynosi $6 : 0,04 = 150$ uczniów — informacja I wynika z danych.\n- W treści artykułu nie podano, czy ankietę wypełnili wszyscy uczniowie klas ósmych — informacja II nie wynika z danych.\n- Naukę w technikum ($24\\%$) lub w branżowej szkole I stopnia ($16\\%$) zamierza kontynuować łącznie $24\\% + 16\\% = 40\\%$ ankietowanych, czyli mniej niż połowa ($50\\%$) — informacja III wynika z danych.",
+      "answers": [
+        {
+          "answerText": "Tylko I i II.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko I i III.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko II i III.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Wszystkie I, II i III.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Piłki tenisowe zapakowano do $186$ jednakowych pudełek. Do każdego z tych pudełek włożono po $6$ piłek.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Liczba wszystkich piłek wynosi $186 \\cdot 6 = (2 \\cdot 93) \\cdot (2 \\cdot 3) = 4 \\cdot 279$ (czyli $1116$, a dwie ostatnie cyfry tworzą liczbę $16$ podzielną przez $4$), zatem liczba piłek jest podzielna przez $4$. Zdanie prawdziwe.\n2) Ponieważ suma cyfr liczby $186$ wynosi $1 + 8 + 6 = 15$, liczba $186$ dzieli się przez $3$ ($186 = 3 \\cdot 62$). Liczba $6$ również dzieli się przez $3$ ($6 = 3 \\cdot 2$), więc ich iloczyn $186 \\cdot 6 = 9 \\cdot 124$ dzieli się przez $9$. Piłki można więc spakować po $9$ w każdym pudełku. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Liczba wszystkich spakowanych piłek jest podzielna przez $4$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wszystkie te piłki można byłoby spakować do większych pudełek – po $9$ piłek w każdym.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Która z poniższych nierówności jest prawdziwa? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Sprawdzamy kolejno wszystkie nierówności:\n- $\\frac{25}{9} < \\frac{23}{9}$ — fałsz (przy jednakowych mianownikach większy jest ułamek o większym liczniku).\n- $\\frac{5}{4} + \\frac{5}{2} = \\frac{5}{4} + \\frac{10}{4} = \\frac{15}{4} = 3\\frac{3}{4} < 4$ — fałsz.\n- $\\frac{13}{17} \\cdot 3 = \\frac{39}{17}$ — fałsz (obie strony są sobie równe).\n- $\\frac{11}{12} > \\frac{11}{13}$ — prawda (spośród dwóch ułamków dodatnich o jednakowych licznikach większy jest ten, który ma mniejszy mianownik).",
+      "answers": [
+        {
+          "answerText": "$\\frac{25}{9} < \\frac{23}{9}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{5}{4} + \\frac{5}{2} > 4$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{13}{17} \\cdot 3 > \\frac{39}{17}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{11}{12} > \\frac{11}{13}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są trzy wyrażenia:\n\nI. $6 \\cdot 1\\frac{2}{3}$\nII. $6 : 1,2$\nIII. $7,25 - 2\\frac{1}{4}$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczbami całkowitymi są wartości wyrażeń",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartości wszystkich trzech wyrażeń:\n- I. $6 \\cdot 1\\frac{2}{3} = 6 \\cdot \\frac{5}{3} = 10$ (liczba całkowita),\n- II. $6 : 1,2 = 60 : 12 = 5$ (liczba całkowita),\n- III. $7,25 - 2\\frac{1}{4} = 7,25 - 2,25 = 5$ (liczba całkowita).\nWszystkie trzy wartości są liczbami całkowitymi.",
+      "answers": [
+        {
+          "answerText": "I, II i III.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko I i II.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko II i III.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Tylko I i III.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Obliczenia praktyczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Asia wzięła udział w zajęciach teatralnych. Zajęcia składały się z $2$ części. Każda część trwała tyle samo minut. Pomiędzy pierwszą a drugą częścią była $10$-minutowa przerwa. Zajęcia rozpoczęły się o godzinie $17:45$, a zakończyły o godzinie $19:05$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDruga część zajęć rozpoczęła się o godzinie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Od godziny $17:45$ do godziny $19:05$ upłynęło $1\\text{ godzina i }20\\text{ minut} = 80\\text{ minut}$.\nOdejmujemy $10\\text{ minut}$ przerwy: $80\\text{ min} - 10\\text{ min} = 70\\text{ min}$, zatem każda z dwóch części trwała $70 : 2 = 35\\text{ minut}$.\nPierwsza część zakończyła się o $17:45 + 35\\text{ min} = 18:20$, a po $10$-minutowej przerwie druga część rozpoczęła się o godzinie $18:30$.",
+      "answers": [
+        {
+          "answerText": "$18:20$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$18:25$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$18:30$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$18:35$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Procenty",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Cenę laptopa obniżono najpierw o $15\\%$, a później o $150\\text{ zł}$. Po obu obniżkach laptop kosztuje $2400\\text{ zł}$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Przed drugą obniżką (o $150\\text{ zł}$) laptop kosztował $2400\\text{ zł} + 150\\text{ zł} = 2550\\text{ zł}$. Kwota ta stanowi $100\\% - 15\\% = 85\\% = 0,85$ ceny początkowej $x$, więc $0,85x = 2550\\text{ zł} \\Rightarrow x = 2550\\text{ zł} : 0,85 = 3000\\text{ zł}$. Zdanie prawdziwe.\n2) Po obu obniżkach cena laptopa wynosi $2400\\text{ zł}$, co stanowi $\\frac{2400}{3000} \\cdot 100\\% = 80\\%$ (a nie $85\\%$) ceny początkowej. Zdanie fałszywe.",
+      "answers": [
+        {
+          "answerText": "Przed tymi dwoma obniżkami laptop kosztował $3000\\text{ zł}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Po obu obniżkach cena laptopa stanowi $85\\%$ ceny początkowej.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Potęgi",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $\\frac{6^8}{2^4}$ jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Rozkładamy podstawę $6$ na iloczyn czynników $2 \\cdot 3$ i korzystamy z własności działań na potęgach:\n$\\frac{6^8}{2^4} = \\frac{(2 \\cdot 3)^8}{2^4} = \\frac{2^8 \\cdot 3^8}{2^4} = 2^{8 - 4} \\cdot 3^8 = 2^4 \\cdot 3^8$.",
+      "answers": [
+        {
+          "answerText": "$3^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3^4$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2^2 \\cdot 3^8$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2^4 \\cdot 3^8$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Pierwiastki",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Zamieniamy wyrażenie pod pierwiastkiem na jeden ułamek niewłaściwy: $\\sqrt{1 + \\frac{25}{144}} = \\sqrt{\\frac{169}{144}} = \\frac{13}{12} = 1\\frac{1}{12}$.\n2) Zamieniamy wyrażenie pod pierwiastkiem sześciennym na jeden ułamek niewłaściwy: $\\sqrt[3]{3 + \\frac{3}{8}} = \\sqrt[3]{\\frac{27}{8}} = \\frac{3}{2} = 1\\frac{1}{2}$.",
+      "answers": [
+        {
+          "answerText": "Wartość wyrażenia $\\sqrt{1 + \\frac{25}{144}}$ jest równa $1\\frac{5}{12}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\sqrt{1 + \\frac{25}{144}}$ jest równa $1\\frac{1}{12}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\sqrt[3]{3 + \\frac{3}{8}}$ jest równa $1\\frac{1}{2}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\sqrt[3]{3 + \\frac{3}{8}}$ jest równa $1\\frac{1}{8}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Na festyn przygotowano loterię, w której było $120$ losów, w tym $80$ wygrywających. Przed rozpoczęciem festynu dołożono jeszcze $20$ losów wygrywających i $20$ przegrywających.\n\nCzy prawdopodobieństwo wyciągnięcia losu wygrywającego w tej loterii zmieniło się po dołożeniu losów? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Początkowo prawdopodobieństwo wyciągnięcia losu wygrywającego wynosiło $P_1 = \\frac{80}{120} = \\frac{2}{3}$.\nPo dołożeniu $20$ losów wygrywających i $20$ przegrywających w loterii było $80 + 20 = 100$ losów wygrywających spośród wszystkich $120 + 40 = 160$ losów, więc nowe prawdopodobieństwo wyniosło $P_2 = \\frac{100}{160} = \\frac{5}{8}$.\nPonieważ $\\frac{5}{8} \\ne \\frac{2}{3}$, prawdopodobieństwo zmieniło się, gdyż zmienił się stosunek liczby losów wygrywających do liczby wszystkich losów.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ różnica liczby losów wygrywających i przegrywających po dołożeniu losów jest taka sama jak na początku.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ dołożono tyle samo losów wygrywających co przegrywających.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ zmienił się stosunek liczby losów wygrywających do liczby wszystkich losów.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Zależność między liczbą przekątnych ($k$) a liczbą boków ($n$) wielokąta wypukłego określa wzór $k = \\frac{n(n - 3)}{2}$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Dla dwunastokąta ($n = 12$): $k = \\frac{12 \\cdot (12 - 3)}{2} = \\frac{12 \\cdot 9}{2} = 54$. Dla czworokąta ($n = 4$): $k = \\frac{4 \\cdot (4 - 3)}{2} = 2$. Liczba przekątnych w dwunastokącie jest $54 : 2 = 27$ razy (a nie $3$ razy) większa. Zdanie fałszywe.\n2) Dla ośmiokąta ($n = 8$): $k = \\frac{8 \\cdot (8 - 3)}{2} = \\frac{8 \\cdot 5}{2} = 20$. Dla sześciokąta ($n = 6$): $k = \\frac{6 \\cdot (6 - 3)}{2} = \\frac{6 \\cdot 3}{2} = 9$. Różnica wynosi $20 - 9 = 11$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Liczba przekątnych w dwunastokącie wypukłym jest trzy razy większa od liczby przekątnych w czworokącie wypukłym.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Liczba przekątnych w ośmiokącie wypukłym jest o $11$ większa od liczby przekątnych w sześciokącie wypukłym.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "TRUE_FALSE",
+      "questionText": "W zeszycie w linie narysowano dwa równoległoboki i trójkąt w sposób pokazany na rysunku. Odległości między sąsiednimi liniami są jednakowe. Podstawy wszystkich tych figur mają taką samą długość. Pole równoległoboku $P$ jest równe $4$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2021_marzec_q11.png",
+      "points": 1,
+      "explanation": "Oznaczmy wspólną długość podstawy jako $a$, a odległość między sąsiednimi liniami jako $h$. Pole równoległoboku $P$ wynosi $P_P = a \\cdot h = 4$.\n1) Równoległobok $R$ ma podstawę $a$ i wysokość $2h$, więc jego pole wynosi $P_R = a \\cdot 2h = 2 \\cdot 4 = 8$. Zdanie prawdziwe.\n2) Trójkąt $S$ ma podstawę $a$ i wysokość $2h$, więc jego pole wynosi $P_S = \\frac{1}{2} \\cdot a \\cdot 2h = a \\cdot h = 4$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Pole równoległoboku $R$ jest równe $8$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Pole trójkąta $S$ jest równe $4$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W trójkącie stosunek miar kątów jest równy $2 : 3 : 7$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTrójkąt o podanych własnościach jest",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Oznaczmy miary kątów trójkąta jako $2x$, $3x$ oraz $7x$. Suma miar kątów wewnętrznych trójkąta wynosi $180^\\circ$:\n$2x + 3x + 7x = 180^\\circ \\Rightarrow 12x = 180^\\circ \\Rightarrow x = 15^\\circ$.\nKąty tego trójkąta mają miary $30^\\circ$, $45^\\circ$ oraz $105^\\circ$. Ponieważ jeden z kątów jest rozwarty ($105^\\circ > 90^\\circ$), trójkąt jest rozwartokątny.",
+      "answers": [
+        {
+          "answerText": "rozwartokątny.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "prostokątny.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "ostrokątny.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "równoramienny.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Prostokąt $ABCD$ podzielono odcinkiem $EF$ na dwa prostokąty. Odcinek $EF$ ma długość $11\\text{ cm}$, a odcinek $ED$ ma długość $2\\text{ cm}$. Pole prostokąta $EFCD$ stanowi $\\frac{2}{7}$ pola prostokąta $ABCD$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2021_marzec_q13.png",
+      "points": 1,
+      "explanation": "1) Obliczamy pole prostokąta $EFCD$: $P_{EFCD} = 11\\text{ cm} \\cdot 2\\text{ cm} = 22\\text{ cm}^2$. Ponieważ stanowi ono $\\frac{2}{7}$ pola prostokąta $ABCD$, mamy $\\frac{2}{7} P_{ABCD} = 22\\text{ cm}^2 \\Rightarrow P_{ABCD} = 22\\text{ cm}^2 \\cdot \\frac{7}{2} = 77\\text{ cm}^2$. Zdanie prawdziwe.\n2) Długość boku $AD$ prostokąta $ABCD$ wynosi $77\\text{ cm}^2 : 11\\text{ cm} = 7\\text{ cm}$, zatem $|AE| = |AD| - |ED| = 7\\text{ cm} - 2\\text{ cm} = 5\\text{ cm} \\ne 7\\text{ cm}$. Zdanie fałszywe.",
+      "answers": [
+        {
+          "answerText": "Pole prostokąta $ABCD$ jest równe $77\\text{ cm}^2$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Odcinek $AE$ ma długość $7\\text{ cm}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Bok rombu ma długość $17\\text{ cm}$, a jedna z jego przekątnych ma długość $30\\text{ cm}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole tego rombu jest równe",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Przekątne rombu przecinają się pod kątem prostym i dzielą się na połowy. Połowa danej przekątnej ma długość $30\\text{ cm} : 2 = 15\\text{ cm}$.\nZ twierdzenia Pitagorasa obliczamy połowę $x$ drugiej przekątnej:\n$x^2 + 15^2 = 17^2 \\Rightarrow x^2 = 289 - 225 = 64 \\Rightarrow x = 8\\text{ cm}$.\nDruga przekątna ma długość $2 \\cdot 8\\text{ cm} = 16\\text{ cm}$, a pole rombu wynosi $P = \\frac{30\\text{ cm} \\cdot 16\\text{ cm}}{2} = 240\\text{ cm}^2$.",
+      "answers": [
+        {
+          "answerText": "$120\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$240\\text{ cm}^2$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$255\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$480\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dwa sześciany – jeden o krawędzi $2$ i drugi o krawędzi $3$ – pocięto na sześciany o krawędzi $1$. Z otrzymanych sześcianów zbudowano prostopadłościan. Żadna ściana tego prostopadłościanu nie jest kwadratem.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole powierzchni zbudowanego prostopadłościanu jest równe",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Łączna liczba otrzymanych sześcianów jednostkowych o krawędzi $1$ jest równa sumie objętości obu sześcianów: $2^3 + 3^3 = 8 + 27 = 35$.\nPonieważ żadna ściana zbudowanego prostopadłościanu nie jest kwadratem, jego trzy wymiary $a, b, c$ muszą być parami różnymi liczbami naturalnymi, których iloczyn wynosi $35$. Jedynym takim rozkładem liczby $35$ jest $1 \\cdot 5 \\cdot 7$.\nPole powierzchni prostopadłościanu o wymiarach $1 \\times 5 \\times 7$ wynosi:\n$P_c = 2 \\cdot (1 \\cdot 5 + 1 \\cdot 7 + 5 \\cdot 7) = 2 \\cdot (5 + 7 + 35) = 2 \\cdot 47 = 94$.",
+      "answers": [
+        {
+          "answerText": "$35$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$47$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$94$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$142$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "GAP_FILL",
+      "questionText": "Pewną kwotę rozdzielono na trzy nagrody pieniężne. Marcin dostał $2$ razy więcej pieniędzy niż Jędrek, a Kamil $2$ razy mniej niż Jędrek. Uzasadnij, że Kamil otrzymał $\\frac{1}{7}$ tej kwoty.\n\nOdpowiedź: Jeśli kwotę otrzymaną przez Kamila oznaczymy przez $x$, to Jędrek otrzymał $2x$, a Marcin – {{1}}$x$, więc łącznie rozdzielono {{2}}$x$ (co stanowi $7$-krotność nagrody Kamila).",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy kwotę, którą otrzymał Kamil, jako $x$ ($x > 0$).\n- Ponieważ Kamil dostał $2$ razy mniej pieniędzy niż Jędrek, to Jędrek otrzymał $2$ razy więcej od Kamila, czyli $2x$.\n- Ponieważ Marcin dostał $2$ razy więcej pieniędzy niż Jędrek, to Marcin otrzymał $2 \\cdot 2x = 4x$.\n\nŁącznie rozdzielona kwota wynosi:\n$x + 2x + 4x = 7x$.\n\nStosunek kwoty otrzymanej przez Kamila do całej rozdzielonej kwoty jest równy:\n$\\frac{x}{7x} = \\frac{1}{7}$, co należało uzasadnić.",
+      "answers": [
+        {
+          "answerText": "4",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "7",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "Na rysunku pokazano plan dwóch dróg, którymi Ula chodzi do szkoły.\n\nPrzyjmij, że Ula porusza się ze stałą prędkością $4\\ \\frac{\\text{km}}{\\text{h}}$. Oblicz, o ile minut krócej Ula idzie do szkoły drogą $B$ niż drogą $A$.\n\nOdpowiedź: Ula idzie do szkoły drogą $B$ o {{1}} minut krócej niż drogą $A$.",
+      "imageUrl": "e8_2021_marzec_q17.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość drogi $A$:\n$s_A = 800\\text{ m} + 600\\text{ m} = 1400\\text{ m} = 1,4\\text{ km}$.\n\n2) Obliczamy długość drogi $B$, korzystając z twierdzenia Pitagorasa dla trójkąta prostokątnego o przyprostokątnych $800\\text{ m}$ i $600\\text{ m}$:\n$s_B^2 = 800^2 + 600^2 = 640\\,000 + 360\\,000 = 1\\,000\\,000 \\Rightarrow s_B = 1000\\text{ m} = 1\\text{ km}$.\n\n3) Obliczamy czas przejścia każdą z dróg przy prędkości $v = 4\\ \\frac{\\text{km}}{\\text{h}}$ ($1\\text{ km}$ Ula pokonuje w czasie $60\\text{ min} : 4 = 15\\text{ min}$):\n- czas przejścia drogą $A$: $t_A = 1,4 \\cdot 15\\text{ min} = 21\\text{ min}$,\n- czas przejścia drogą $B$: $t_B = 1 \\cdot 15\\text{ min} = 15\\text{ min}$.\n\n4) Obliczamy różnicę czasu:\n$21\\text{ min} - 15\\text{ min} = 6\\text{ min}$.\n\nOdpowiedź: Ula idzie do szkoły drogą $B$ o $6$ minut krócej niż drogą $A$.",
+      "answers": [
+        {
+          "answerText": "6",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "W kwiaciarni było trzy razy więcej czerwonych róż niż białych. Pan Nowak kupił $40$ czerwonych róż i wtedy w kwiaciarni zostało dwa razy więcej białych róż niż czerwonych.\n\nIle białych róż było w kwiaciarni?\n\nOdpowiedź: W kwiaciarni było {{1}} białych róż.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy początkową liczbę białych róż jako $x$, a początkową liczbę czerwonych róż jako $3x$.\nPo zakupie $40$ czerwonych róż w kwiaciarni pozostało $(3x - 40)$ czerwonych róż oraz $x$ białych róż.\n\nPonieważ białych róż było wówczas dwa razy więcej niż czerwonych, układamy równanie:\n$x = 2(3x - 40)$\n$x = 6x - 80$\n$5x = 80 \\Rightarrow x = 16$.\n\nOdpowiedź: W kwiaciarni było $16$ białych róż.",
+      "answers": [
+        {
+          "answerText": "16",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "Na rysunku przedstawiono kwadrat $ABCD$ o polu $400\\text{ cm}^2$. Figurę tę podzielono na kwadrat $K_1$ o polu $49\\text{ cm}^2$ i kwadrat $K_2$ oraz figurę $F$ (patrz rysunek).\n\nOblicz obwód figury $F$.\n\nOdpowiedź: Obwód figury $F$ jest równy {{1}} $\\text{cm}$.",
+      "imageUrl": "e8_2021_marzec_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długości boków kwadratów $ABCD$, $K_1$ oraz $K_2$:\n- bok kwadratu $ABCD$: $\\sqrt{400} = 20\\text{ cm}$,\n- bok kwadratu $K_1$: $\\sqrt{49} = 7\\text{ cm}$,\n- bok kwadratu $K_2$: $20\\text{ cm} - 7\\text{ cm} = 13\\text{ cm}$.\n\n2) Wyznaczamy długości wszystkich sześciu boków wielokąta $F$:\n- lewy bok ($AD$): $20\\text{ cm}$,\n- dolny bok: $20\\text{ cm} - 13\\text{ cm} = 7\\text{ cm}$,\n- pionowy bok przy kwadracie $K_2$: $13\\text{ cm}$,\n- poziomy odcinek między kwadratami $K_1$ i $K_2$: $13\\text{ cm} - 7\\text{ cm} = 6\\text{ cm}$,\n- pionowy bok przy kwadracie $K_1$: $7\\text{ cm}$,\n- górny bok: $20\\text{ cm} - 7\\text{ cm} = 13\\text{ cm}$.\n\n3) Obliczamy obwód figury $F$:\n$\\text{Obw}_F = 20 + 7 + 13 + 6 + 7 + 13 = 66\\text{ cm}$.\n\nOdpowiedź: Obwód figury $F$ jest równy $66\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "66",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}
