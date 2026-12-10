@@ -1,0 +1,538 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Maj 2021 (Termin główny)",
+  "quizType": "QUESTION_BANK",
+  "year": 2021,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Na diagramie słupkowym przedstawiono liczby medali zdobytych na czterech letnich igrzyskach olimpijskich przez reprezentację Polski.\n\nOceń prawdziwość podanych zdań, dotyczących medali zdobytych przez reprezentację Polski podczas letnich igrzysk olimpijskich w latach $2004$–$2016$. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2021_maj_q01.png",
+      "points": 1,
+      "explanation": "Odczytujemy z diagramu liczbę medali w poszczególnych latach:\n- $2004$: $3$ złote, $2$ srebrne, $5$ brązowych (razem $10$),\n- $2008$: $4$ złote, $5$ srebrnych, $2$ brązowe (razem $11$),\n- $2012$: $3$ złote, $1$ srebrny, $7$ brązowych (razem $11$),\n- $2016$: $2$ złote, $3$ srebrne, $6$ brązowych (razem $11$).\nŁącznie zdobyto $3 + 4 + 3 + 2 = 12$ złotych medali oraz $10 + 11 + 11 + 11 = 43$ wszystkich medali.\n1) Jedna trzecia z $43$ to $14\\frac{1}{3}$, a $12 < 14\\frac{1}{3}$ (czyli $\\frac{12}{43} < \\frac{1}{3}$). Zdanie fałszywe.\n2) Średnia liczba złotych medali na czterech igrzyskach wynosi $\\frac{12}{4} = 3$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Liczba zdobytych złotych medali stanowi więcej niż jedną trzecią liczby wszystkich zdobytych medali.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Podczas letnich igrzysk olimpijskich średnio zdobywano $3$ złote medale.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są cztery liczby $x$, $y$, $t$, $u$ zapisane za pomocą wyrażeń arytmetycznych:\n$$x = -62,5 + 30$$\n$$y = -14,4 - 12,6$$\n$$t = -12 : 0,3$$\n$$u = -8,02 \\cdot 6$$\n\nKtóra z tych liczb jest największa? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartości wszystkich czterech wyrażeń:\n- $x = -62,5 + 30 = -32,5$,\n- $y = -14,4 - 12,6 = -27$,\n- $t = -12 : 0,3 = -120 : 3 = -40$,\n- $u = -8,02 \\cdot 6 = -48,12$.\nSpośród liczb ujemnych $-32,5$; $-27$; $-40$; $-48,12$ najbliżej zera leży liczba $-27$, więc największa jest liczba $y$.",
+      "answers": [
+        {
+          "answerText": "$x$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$y$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$t$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$u$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Sprowadzamy ułamki do wspólnego mianownika $35$:\n1) $\\frac{3}{7} + \\frac{3}{5} = \\frac{15}{35} + \\frac{21}{35} = \\frac{36}{35} = 1\\frac{1}{35} > 1$, czyli wynik jest liczbą większą od $1$.\n2) $\\frac{3}{7} - \\frac{3}{5} = \\frac{15}{35} - \\frac{21}{35} = -\\frac{6}{35} < 0$, czyli wynik jest liczbą ujemną.",
+      "answers": [
+        {
+          "answerText": "Wartość wyrażenia $\\frac{3}{7} + \\frac{3}{5}$ jest liczbą mniejszą od $1$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{3}{7} + \\frac{3}{5}$ jest liczbą większą od $1$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{3}{7} - \\frac{3}{5}$ jest liczbą ujemną.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{3}{7} - \\frac{3}{5}$ jest liczbą dodatnią.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Potęgi",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Z reguł działań na potęgach wynika, że:\n$$(200\\,000)^3 = (2 \\cdot 100\\,000)^3 = (2 \\cdot 10^5)^3 = 2^3 \\cdot 10^{15}$$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZ tych samych reguł wynika, że liczba $(60\\,000\\,000)^3$ jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Zapisujemy liczbę $60\\,000\\,000$ w postaci iloczynu $6 \\cdot 10^7$, a następnie podnosimy iloczyn i potęgę do potęgi trzeciej:\n$(60\\,000\\,000)^3 = (6 \\cdot 10\\,000\\,000)^3 = (6 \\cdot 10^7)^3 = 6^3 \\cdot (10^7)^3 = 6^3 \\cdot 10^{21}$.",
+      "answers": [
+        {
+          "answerText": "$6^3 \\cdot 10^{21}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6 \\cdot 10^{21}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6^3 \\cdot 10^{10}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6 \\cdot 10^{10}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Czy iloczyn dowolnych pięciu kolejnych liczb całkowitych jest podzielny przez $10$? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Wśród dowolnych pięciu kolejnych liczb całkowitych zawsze znajduje się dokładnie jedna liczba podzielna przez $5$ oraz co najmniej dwie liczby parzyste (podzielne przez $2$). Iloczyn liczby podzielnej przez $5$ i liczby podzielnej przez $2$ jest zawsze podzielny przez $5 \\cdot 2 = 10$.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ wśród dowolnych pięciu kolejnych liczb całkowitych nie musi znajdować się liczba podzielna przez $10$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ wśród dowolnych pięciu kolejnych liczb całkowitych jest co najmniej jedna liczba nieparzysta i co najmniej jedna liczba parzysta.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ wśród dowolnych pięciu kolejnych liczb całkowitych jest co najmniej jedna liczba podzielna przez $5$ i co najmniej jedna liczba parzysta.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Procenty",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Podatek od dochodów za rok 2016 w Polsce był obliczany według sposobów przedstawionych w poniższej tabeli.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": "e8_2021_maj_q06.png",
+      "points": 1,
+      "explanation": "1) Podstawa obliczenia podatku pana Jana ($84\\,500\\text{ zł}$) jest mniejsza niż $85\\,528\\text{ zł}$, więc obliczamy $18\\%$ tej kwoty ($0,18 \\cdot 84\\,500$) i odejmujemy $556,02\\text{ zł}$: $0,18 \\cdot 84\\,500 - 556,02$.\n2) Podstawa obliczenia podatku pani Zofii ($97\\,300\\text{ zł}$) jest większa niż $85\\,528\\text{ zł}$. Nadwyżka ponad $85\\,528\\text{ zł}$ wynosi $(97\\,300 - 85\\,528)\\text{ zł}$, więc podatek opisuje wyrażenie $14\\,839,02 + 0,32 \\cdot (97\\,300 - 85\\,528)$.",
+      "answers": [
+        {
+          "answerText": "W 2016 roku podstawa obliczenia podatku dla pana Jana wyniosła $84\\,500\\text{ zł}$. Wysokość podatku (w zł) od dochodu pana Jana opisuje wyrażenie $0,18 \\cdot 84\\,500 - 556,02$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "W 2016 roku podstawa obliczenia podatku dla pana Jana wyniosła $84\\,500\\text{ zł}$. Wysokość podatku (w zł) od dochodu pana Jana opisuje wyrażenie $0,18 \\cdot (84\\,500 - 556,02)$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "W 2016 roku podstawa obliczenia podatku dla pani Zofii wyniosła $97\\,300\\text{ zł}$. Wysokość podatku (w zł) od dochodu pani Zofii opisuje wyrażenie $14\\,839,02 + 0,32 \\cdot 85\\,528$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "W 2016 roku podstawa obliczenia podatku dla pani Zofii wyniosła $97\\,300\\text{ zł}$. Wysokość podatku (w zł) od dochodu pani Zofii opisuje wyrażenie $14\\,839,02 + 0,32 \\cdot (97\\,300 - 85\\,528)$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Pierwiastki",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Do liczby $(-\\sqrt{10})$ dodajemy $5$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOtrzymany wynik jest liczbą",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Szacujemy wartość pierwiastka $\\sqrt{10}$: ponieważ $\\sqrt{9} < \\sqrt{10} < \\sqrt{16}$, to $3 < \\sqrt{10} < 4$.\nWynika stąd, że $-4 < -\\sqrt{10} < -3$. Po dodaniu $5$ otrzymujemy:\n$5 - 4 < -\\sqrt{10} + 5 < 5 - 3 \\Rightarrow 1 < -\\sqrt{10} + 5 < 2$, więc otrzymany wynik jest liczbą większą od $1$.",
+      "answers": [
+        {
+          "answerText": "większą od $1$.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "dodatnią mniejszą od $1$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "mniejszą od $(-8)$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "ujemną większą od $(-8)$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Trójki liczb naturalnych $a$, $b$ i $c$, które spełniają warunek $a^2 + b^2 = c^2$, nazywamy trójkami pitagorejskimi. Niektóre z nich znajdujemy z wykorzystaniem wzorów:\n$$a = 2n + 1$$\n$$b = 2n(n + 1)$$\n$$c = 2n^2 + 2n + 1$$\ngdzie $n$ oznacza dowolną liczbę naturalną ($n \\ge 1$). Liczby $a$, $b$ i $c$ są wyznaczone za pomocą tych wzorów.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Dla każdej liczby naturalnej $n$ wyrażenie $2n$ oznacza liczbę parzystą, więc $a = 2n + 1$ jest zawsze liczbą nieparzystą.\n2) Wymnażamy wyrażenie opisujące liczbę $b$: $b = 2n(n + 1) = 2n^2 + 2n$. Porównując z $c = 2n^2 + 2n + 1$, otrzymujemy $c - b = 1$, więc liczby $b$ i $c$ różnią się o $1$.",
+      "answers": [
+        {
+          "answerText": "Liczba $a$ zawsze będzie parzysta.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Liczba $a$ zawsze będzie nieparzysta.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Liczby $b$ i $c$ różnią się o $1$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Liczby $b$ i $c$ różnią się o $n$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Trójki liczb naturalnych $a$, $b$ i $c$, które spełniają warunek $a^2 + b^2 = c^2$, nazywamy trójkami pitagorejskimi. Niektóre z nich znajdujemy z wykorzystaniem wzorów:\n$$a = 2n + 1$$\n$$b = 2n(n + 1)$$\n$$c = 2n^2 + 2n + 1$$\ngdzie $n$ oznacza dowolną liczbę naturalną ($n \\ge 1$). Liczby $a$, $b$ i $c$ są wyznaczone za pomocą tych wzorów.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nJeżeli najmniejsza z liczb $a$, $b$ i $c$ jest równa $9$, to największa z tych liczb jest równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Dla $n \\ge 1$ najmniejszą z liczb jest $a = 2n + 1$, a największą $c = 2n^2 + 2n + 1$. Wyznaczamy $n$ z warunku $a = 9$:\n$2n + 1 = 9 \\Rightarrow 2n = 8 \\Rightarrow n = 4$.\nPodstawiamy $n = 4$ do wzoru na liczbę $c$:\n$c = 2 \\cdot 4^2 + 2 \\cdot 4 + 1 = 32 + 8 + 1 = 41$.",
+      "answers": [
+        {
+          "answerText": "$41$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$73$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$145$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$181$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Ala kupiła trzy zeszyty i blok rysunkowy. Średnia arytmetyczna cen tych czterech artykułów była równa $6\\text{ zł}$. Zeszyty kosztowały łącznie $15\\text{ zł}$.\n\nIle kosztował blok rysunkowy? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Skoro średnia arytmetyczna cen czterech artykułów wynosiła $6\\text{ zł}$, to wszystkie cztery artykuły kosztowały łącznie $4 \\cdot 6\\text{ zł} = 24\\text{ zł}$.\nOdejmujemy łączną cenę trzech zeszytów: $24\\text{ zł} - 15\\text{ zł} = 9\\text{ zł}$.",
+      "answers": [
+        {
+          "answerText": "$4\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$5\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$8\\text{ zł}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$9\\text{ zł}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "W pewnej loterii wśród $150$ losów co szósty był wygrywający, a pozostałe losy były puste. Wyciągnięto $30$ losów i żaden z nich nie był wygrywający.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Co szósty los spośród $150$ był wygrywający, więc przygotowano $150 : 6 = 25$ losów wygrywających.\n2) Po wyciągnięciu $30$ pustych losów w loterii pozostało $150 - 30 = 120$ losów, wśród których nadal znajduje się wszystkie $25$ losów wygrywających. Prawdopodobieństwo wylosowania losu wygrywającego wynosi więc $\\frac{25}{120}$.",
+      "answers": [
+        {
+          "answerText": "Na loterię przygotowano $120$ losów wygrywających.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Na loterię przygotowano $25$ losów wygrywających.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wyciągnięto jeszcze jeden los. Prawdopodobieństwo tego, że będzie to los wygrywający, wynosi $\\frac{25}{120}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wyciągnięto jeszcze jeden los. Prawdopodobieństwo tego, że będzie to los wygrywający, wynosi $\\frac{25}{125}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W trójkącie $ABC$ narysowano dwie wysokości: $CD$ i $AE$, jak na rysunku. Kąt rozwarty pomiędzy tymi wysokościami jest równy $138^\\circ$.\n\nJaką miarę ma kąt $\\alpha$ zaznaczony na rysunku? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2021_maj_q12.png",
+      "points": 1,
+      "explanation": "Oznaczmy punkt przecięcia wysokości $CD$ i $AE$ jako $P$. Kąt $\\angle APD$ jest przyległy do kąta rozwartego $138^\\circ$, więc jego miara wynosi $180^\\circ - 138^\\circ = 42^\\circ$.\nW trójkącie prostokątnym $ADP$ (gdzie $\\angle ADP = 90^\\circ$) suma miar kątów ostrych wynosi $90^\\circ$, zatem:\n$\\alpha = 90^\\circ - 42^\\circ = 48^\\circ$.",
+      "answers": [
+        {
+          "answerText": "$38^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$42^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$45^\\circ$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$48^\\circ$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Listewkę o długości $50\\text{ cm}$ planowano pociąć na równe części. Iwona zaproponowała podział na kawałki po $5\\text{ cm}$ i zaznaczyła na listewce czerwonym kolorem linie cięcia. Agata chciała podzielić tę samą listewkę na części po $2\\text{ cm}$ i linie cięcia zaznaczyła na zielono.\n\nIle razy linia czerwona pokrywała się z linią zieloną? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Linie cięcia znajdują się wyłącznie wewnątrz listewki (nie na jej końcach). Czerwone linie znajdują się w odległościach będących wielokrotnościami $5\\text{ cm}$ ($5, 10, 15, \\dots, 45\\text{ cm}$), a zielone – w odległościach będących wielokrotnościami $2\\text{ cm}$ ($2, 4, 6, \\dots, 48\\text{ cm}$).\nObie linie pokrywają się w punktach będących wielokrotnościami $\\text{NWW}(5, 2) = 10\\text{ cm}$ mniejszymi od $50\\text{ cm}$, czyli w $4$ miejscach: $10\\text{ cm}$, $20\\text{ cm}$, $30\\text{ cm}$ oraz $40\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "$5$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Skrzynia ma kształt prostopadłościanu. Podłoga skrzyni ma wymiary $1,5\\text{ m}$ i $1,2\\text{ m}$, a wysokość skrzyni jest równa $1\\text{ m}$. Piasek wsypany do skrzyni zajmuje $\\frac{3}{4}$ jej pojemności.\n\nIle metrów sześciennych piasku wsypano do skrzyni? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy pojemność całej skrzyni: $V = 1,5\\text{ m} \\cdot 1,2\\text{ m} \\cdot 1\\text{ m} = 1,8\\text{ m}^3$.\nPiasek zajmuje $\\frac{3}{4}$ pojemności skrzyni, czyli $\\frac{3}{4} \\cdot 1,8\\text{ m}^3 = 0,75 \\cdot 1,8\\text{ m}^3 = 1,35\\text{ m}^3$.",
+      "answers": [
+        {
+          "answerText": "$1,8\\text{ m}^3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$0,45\\text{ m}^3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$1,35\\text{ m}^3$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$2,4\\text{ m}^3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Staś ma dwa jednakowe klocki w kształcie ostrosłupa prawidłowego czworokątnego, każdy o polu powierzchni całkowitej $80\\text{ cm}^2$. Podstawa i ściana boczna klocka mają równe pola. Staś skleił oba klocki podstawami tak, jak na rysunku.\n\nJakie pole powierzchni ma bryła otrzymana przez Stasia? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2021_maj_q15.png",
+      "points": 1,
+      "explanation": "Ostrosłup prawidłowy czworokątny składa się z $1$ podstawy i $4$ przystających ścian bocznych, czyli łącznie z $5$ ścian o równym polu.\nPole jednej ściany (zarówno podstawy, jak i ściany bocznej) wynosi $80\\text{ cm}^2 : 5 = 16\\text{ cm}^2$.\nPo sklejeniu dwóch klocków podstawami powierzchnię nowej bryły tworzy $4 + 4 = 8$ ścian bocznych, więc jej pole powierzchni całkowitej wynosi $8 \\cdot 16\\text{ cm}^2 = 128\\text{ cm}^2$.",
+      "answers": [
+        {
+          "answerText": "$112\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$128\\text{ cm}^2$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$144\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$160\\text{ cm}^2$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "GAP_FILL",
+      "questionText": "Paweł powiedział, że podzieli tabliczkę czekolady w taki sposób, że bratu przypadnie $\\frac{1}{2}$ całej tabliczki, siostrze $\\frac{5}{12}$ całej tabliczki, a jemu $\\frac{1}{6}$ całej tabliczki. Czy taki podział tabliczki czekolady jest możliwy? Uzasadnij swoją odpowiedź.\n\nOdpowiedź: {{1}}, ponieważ suma tych części wynosi $\\frac{{{2}}}{12}$ całej tabliczki (czyli więcej niż $1$).",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nSprowadzamy ułamki opisujące części czekolady dla poszczególnych osób do wspólnego mianownika $12$:\n- dla brata: $\\frac{1}{2} = \\frac{6}{12}$,\n- dla siostry: $\\frac{5}{12}$,\n- dla Pawła: $\\frac{1}{6} = \\frac{2}{12}$.\n\nObliczamy sumę tych części:\n$\\frac{6}{12} + \\frac{5}{12} + \\frac{2}{12} = \\frac{13}{12} = 1\\frac{1}{12} > 1$.\n\nOdpowiedź: Taki podział tabliczki czekolady nie jest możliwy, ponieważ suma tych części wynosi $\\frac{13}{12}$, czyli przekracza całą tabliczkę czekolady.",
+      "answers": [
+        {
+          "answerText": "Nie",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "13",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "Adam mieszka w miejscowości Bocianowo, a jego kolega Bartek w miejscowości Żabno. Adam umówił się z Bartkiem w Żabnie na godzinę $18:00$. Wyjechał z Bocianowa na skuterze o godzinie $17:20$. Średnia prędkość jazdy Adama była równa $25\\ \\frac{\\text{km}}{\\text{h}}$. Na kwadratowej siatce Adam przedstawił schemat trasy, którą jechał.\n\nO której godzinie Adam dotarł na spotkanie z Bartkiem?\n\nOdpowiedź: Adam dotarł na spotkanie z Bartkiem o godzinie {{1}}.",
+      "imageUrl": "e8_2021_maj_q17.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Odczytujemy długości kolejnych odcinków trasy z siatki kwadratowej (bok kratki odpowiada $1\\text{ km}$):\n- Bocianowo – Stawisko: $3\\text{ km}$,\n- Stawisko – Bajorko: z twierdzenia Pitagorasa dla trójkąta prostokątnego o przyprostokątnych $3\\text{ km}$ i $4\\text{ km}$ obliczamy $x^2 = 3^2 + 4^2 = 9 + 16 = 25 \\Rightarrow x = 5\\text{ km}$,\n- Bajorko – Żabno: $7\\text{ km}$.\n\n2) Obliczamy całkowitą długość trasy:\n$s = 3\\text{ km} + 5\\text{ km} + 7\\text{ km} = 15\\text{ km}$.\n\n3) Obliczamy czas przejazdu przy prędkości $v = 25\\ \\frac{\\text{km}}{\\text{h}}$:\n$t = \\frac{15\\text{ km}}{25\\ \\frac{\\text{km}}{\\text{h}}} = \\frac{3}{5}\\text{ h} = 36\\text{ min}$.\n\n4) Adam wyjechał o $17:20$, więc dotarł na miejsce o godzinie $17:20 + 36\\text{ min} = 17:56$.\n\nOdpowiedź: Adam dotarł na spotkanie z Bartkiem o godzinie $17:56$.",
+      "answers": [
+        {
+          "answerText": "17:56",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "Ania chciała kupić $10$ jednakowych puszek karmy dla psa, ale zabrakło jej $11$ złotych. Kupiła $6$ takich puszek karmy i zostało jej $3,40$ złotych.\n\nIle kosztuje jedna puszka karmy?\n\nOdpowiedź: Jedna puszka karmy kosztuje {{1}} $\\text{zł}$.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę jednej puszki karmy (w zł) przez $x$.\nKwotę pieniędzy, którą miała Ania, możemy zapisać na dwa sposoby:\n- z pierwszego warunku: $10x - 11$,\n- z drugiego warunku: $6x + 3,40$.\n\nUkładamy i rozwiązujemy równanie:\n$10x - 11 = 6x + 3,40$\n$4x = 14,40 \\Rightarrow x = 3,60$.\n\nOdpowiedź: Jedna puszka karmy kosztuje $3,60\\text{ zł}$.",
+      "answers": [
+        {
+          "answerText": "3,60",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "GAP_FILL",
+      "questionText": "Dany jest prostokąt $ABCD$ o wymiarach $12\\text{ cm}$ i $16\\text{ cm}$. Odcinek $AC$ jest przekątną tego prostokąta. Odcinek $DS$ jest wysokością trójkąta $ACD$ (patrz rysunek).\n\nOblicz długość odcinka $DS$.\n\nOdpowiedź: Długość odcinka $DS$ jest równa {{1}} $\\text{cm}$.",
+      "imageUrl": "e8_2021_maj_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Z twierdzenia Pitagorasa dla trójkąta prostokątnego $ACD$ o przyprostokątnych $12\\text{ cm}$ i $16\\text{ cm}$ obliczamy długość przekątnej $AC$:\n$|AC|^2 = 12^2 + 16^2 = 144 + 256 = 400 \\Rightarrow |AC| = 20\\text{ cm}$.\n\n2) Obliczamy pole trójkąta prostokątnego $ACD$ za pomocą przyprostokątnych:\n$P_{ACD} = \\frac{1}{2} \\cdot 12\\text{ cm} \\cdot 16\\text{ cm} = 96\\text{ cm}^2$.\n\n3) Zapisujemy pole trójkąta $ACD$ za pomocą przeciwprostokątnej $AC$ i opuszczonej na nią wysokości $DS$:\n$P_{ACD} = \\frac{1}{2} \\cdot |AC| \\cdot |DS| = \\frac{1}{2} \\cdot 20 \\cdot |DS| = 10 \\cdot |DS|$.\n\n4) Porównujemy oba wyrażenia na pole trójkąta:\n$10 \\cdot |DS| = 96 \\Rightarrow |DS| = 9,6\\text{ cm}$.\n\nOdpowiedź: Długość odcinka $DS$ jest równa $9,6\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "9,6",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}

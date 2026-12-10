@@ -1,0 +1,523 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Czerwiec 2021 (Termin dodatkowy)",
+  "quizType": "QUESTION_BANK",
+  "year": 2021,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na diagramie przedstawiono wyniki ankiety, w której uczniowie pewnej szkoły odpowiadali na pytanie „Jakie jest twoje ulubione zwierzę domowe?”. Każdy ankietowany uczeń podawał tylko jedno zwierzę. Chomik był ulubieńcem $16$ uczniów.\n\nKtóre z podanych zdań jest fałszywe? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2021_czerwiec_q01.png",
+      "points": 1,
+      "explanation": "Chomik otrzymał $20\\%$ głosów i wskazało go $16$ uczniów, więc w całej ankiecie wzięło udział $16 : 0,2 = 80$ uczniów (zdanie D jest prawdziwe). Pies otrzymał $100\\% - (20\\% + 5\\% + 25\\% + 5\\%) = 45\\%$ głosów (zdanie A jest prawdziwe). Królika wybrało $5\\%$ uczniów, czyli $4$ razy mniej niż chomika (zdanie B jest prawdziwe). Kota wskazało $25\\%$ z $80$ uczniów, czyli $0,25 \\cdot 80 = 20$ uczniów, a nie $24$ — zatem zdanie C jest fałszywe.",
+      "answers": [
+        {
+          "answerText": "Pies był ulubieńcem $45\\%$ uczniów biorących udział w ankiecie.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Królika wskazało $4$ razy mniej uczniów niż chomika.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Kota wskazało $24$ ankietowanych uczniów.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "W ankiecie wzięło udział $80$ uczniów.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Poniżej zapisano trzy liczby:\n$$p = \\frac{27 \\cdot 9}{27 + 9} \\qquad r = \\frac{27 + 9}{27 - 9} \\qquad s = \\frac{27 - 9}{27 : 9}$$\n\nKtóry zapis przedstawia poprawnie uporządkowane liczby $p$, $r$, $s$ od najmniejszej do największej? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartości wszystkich trzech liczb:\n- $p = \\frac{27 \\cdot 9}{36} = \\frac{27}{4} = 6\\frac{3}{4} = 6,75$,\n- $r = \\frac{36}{18} = 2$,\n- $s = \\frac{18}{3} = 6$.\nPorządkując te liczby od najmniejszej do największej, otrzymujemy: $r, s, p$.",
+      "answers": [
+        {
+          "answerText": "$s, r, p$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$r, s, p$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$s, p, r$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$r, p, s$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Dane są liczby: $3321$, $1764$, $6114$, $2936$, $1452$, $1627$.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Liczba jest podzielna przez $3$, gdy suma jej cyfr dzieli się przez $3$. Sprawdzamy kolejne liczby: $3321$ (suma cyfr $9$), $1764$ (suma $18$), $6114$ (suma $12$), $2936$ (suma $20$ – nie), $1452$ (suma $12$), $1627$ (suma $16$ – nie). Podzielne przez $3$ są więc dokładnie cztery liczby.\n2) Liczba jest podzielna przez $4$, gdy jej dwie ostatnie cyfry tworzą liczbę podzielną przez $4$. Warunek ten spełniają trzy liczby: $1764$ ($64 : 4 = 16$), $2936$ ($36 : 4 = 9$) oraz $1452$ ($52 : 4 = 13$).",
+      "answers": [
+        {
+          "answerText": "Wśród danych liczb są dokładnie trzy liczby podzielne przez $3$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wśród danych liczb są dokładnie cztery liczby podzielne przez $3$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wśród danych liczb są dokładnie dwie liczby podzielne przez $4$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wśród danych liczb są dokładnie trzy liczby podzielne przez $4$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są cztery wyrażenia:\n\nI. $-16,55 + 6,05$\nII. $-5\\frac{3}{4} - 4,75$\nIII. $\\frac{2}{3} \\cdot \\left(-15\\frac{1}{4}\\right)$\nIV. $(-1,5) : \\frac{1}{7}$\n\nWartość którego wyrażenia nie jest równa $\\left(-10\\frac{1}{2}\\right)$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartości wszystkich czterech wyrażeń:\n- I. $-16,55 + 6,05 = -10,5 = -10\\frac{1}{2}$,\n- II. $-5\\frac{3}{4} - 4,75 = -5,75 - 4,75 = -10,5 = -10\\frac{1}{2}$,\n- III. $\\frac{2}{3} \\cdot \\left(-15\\frac{1}{4}\\right) = \\frac{2}{3} \\cdot \\left(-\\frac{61}{4}\\right) = -\\frac{61}{6} = -10\\frac{1}{6} \\ne -10\\frac{1}{2}$,\n- IV. $(-1,5) : \\frac{1}{7} = -1,5 \\cdot 7 = -10,5 = -10\\frac{1}{2}$.\nWartość wyrażenia III nie jest równa $-10\\frac{1}{2}$.",
+      "answers": [
+        {
+          "answerText": "I",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "II",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "III",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "IV",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Potęgi",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Zapisujemy licznik jako potęgę o podstawie $3$ i odejmujemy wykładniki: $\\frac{27^6}{3^6} = \\frac{(3^3)^6}{3^6} = \\frac{3^{18}}{3^6} = 3^{18 - 6} = 3^{12}$.\n2) Zapisujemy licznik jako potęgę o podstawie $5$ i odejmujemy wykładniki: $\\frac{25^8}{5^4} = \\frac{(5^2)^8}{5^4} = \\frac{5^{16}}{5^4} = 5^{16 - 4} = 5^{12}$.",
+      "answers": [
+        {
+          "answerText": "Wartość wyrażenia $\\frac{27^6}{3^6}$ jest równa $3^2$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{27^6}{3^6}$ jest równa $3^{12}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{25^8}{5^4}$ jest równa $5^4$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wartość wyrażenia $\\frac{25^8}{5^4}$ jest równa $5^{12}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Pierwiastki",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są cztery liczby:\n$$a = (-2)^2 \\qquad b = \\sqrt{9 + 16} \\qquad c = \\frac{1}{2}(3 - 5)^2 \\qquad d = \\sqrt{\\frac{25}{4}}$$\n\nKtóre zdanie jest fałszywe? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy wartości wszystkich czterech liczb:\n- $a = (-2)^2 = 4$,\n- $b = \\sqrt{9 + 16} = \\sqrt{25} = 5$,\n- $c = \\frac{1}{2} \\cdot (-2)^2 = \\frac{1}{2} \\cdot 4 = 2$,\n- $d = \\sqrt{\\frac{25}{4}} = \\frac{5}{2} = 2,5$.\nPonieważ $c = 2$ oraz $d = 2,5$, liczba $c$ jest mniejsza (a nie większa) niż liczba $d$, więc fałszywe jest zdanie E.",
+      "answers": [
+        {
+          "answerText": "Wszystkie liczby są dodatnie.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Liczba $b$ jest większa niż liczba $c$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Liczba $c$ jest dwa razy mniejsza niż liczba $a$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Liczba $d$ jest $2$ razy mniejsza niż liczba $b$.",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "Liczba $c$ jest większa niż liczba $d$.",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Suma dwóch dodatnich liczb $a$ i $b$ jest równa $46$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Po zmniejszeniu każdej z liczb o $6$ ich suma zmniejszy się o $2 \\cdot 6 = 12$ i będzie równa $(a - 6) + (b - 6) = (a + b) - 12 = 46 - 12 = 34$. Zdanie prawdziwe.\n2) Zwiększenie liczby o jej połowę oznacza pomnożenie tej liczby przez $1,5$, więc nowa suma wyniesie $1,5a + 1,5b = 1,5(a + b) = 1,5 \\cdot 46 = 69$. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Po zmniejszeniu każdej z tych liczb o $6$ suma otrzymanych liczb będzie równa $34$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Po zwiększeniu każdej z tych liczb o połowę suma otrzymanych liczb będzie równa $69$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Procenty",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Czekolada o masie $20\\text{ dag}$ przed promocją kosztowała $9,60\\text{ zł}$. Producent czekolady przygotował dwie promocje.\n\nCzy dla klienta kupującego $120\\text{ dag}$ czekolady bardziej opłacalna jest promocja II niż I? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Obliczamy koszt $1\\text{ dag}$ czekolady (lub koszt zakupu $120\\text{ dag}$) w obu promocjach:\n- W promocji I czekolada ma masę $1,2 \\cdot 20\\text{ dag} = 24\\text{ dag}$ i kosztuje $9,60\\text{ zł}$, więc $1\\text{ dag}$ kosztuje $9,60\\text{ zł} : 24 = 0,40\\text{ zł}$ (zakup $120\\text{ dag}$ to $5$ czekolad za $48,00\\text{ zł}$).\n- W promocji II czekolada ma masę $20\\text{ dag}$ i kosztuje $0,8 \\cdot 9,60\\text{ zł} = 7,68\\text{ zł}$, więc $1\\text{ dag}$ kosztuje $7,68\\text{ zł} : 20 = 0,384\\text{ zł}$ (zakup $120\\text{ dag}$ to $6$ czekolad za $46,08\\text{ zł}$).\nBardziej opłacalna jest więc promocja II, ponieważ w niej $1\\text{ dag}$ czekolady kosztuje mniej niż w promocji I.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ w promocji I masa czekolady wzrośnie o $4\\text{ dag}$, natomiast w promocji II masa się nie zmieni.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ w promocji II $1\\text{ dag}$ czekolady kosztuje mniej niż w promocji I.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ w promocji II trzeba kupić $6$ czekolad, natomiast w promocji I – tylko $5$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Dane są trzy liczby $a$, $b$ i $c$.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Z równości $a + b + c = -1$ wyznaczamy $b + c = -1 - a$. Skoro $a < -1$, to $-a > 1$, zatem $b + c = -1 - a > 0$, czyli suma $(b + c)$ jest dodatnia.\n2) Z równości $a \\cdot b \\cdot c = 1$ wyznaczamy $b \\cdot c = \\frac{1}{a}$. Skoro $a > 0$, to odwrotność $\\frac{1}{a}$ również jest większa od zera, czyli iloczyn $(b \\cdot c)$ jest dodatni.",
+      "answers": [
+        {
+          "answerText": "Gdy $a + b + c = -1$ oraz $a$ jest liczbą mniejszą od $(-1)$, to suma $(b + c)$ jest dodatnia.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Gdy $a + b + c = -1$ oraz $a$ jest liczbą mniejszą od $(-1)$, to suma $(b + c)$ jest ujemna.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Gdy $a \\cdot b \\cdot c = 1$ oraz $a$ jest liczbą większą od zera, to iloczyn $(b \\cdot c)$ jest dodatni.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Gdy $a \\cdot b \\cdot c = 1$ oraz $a$ jest liczbą większą od zera, to iloczyn $(b \\cdot c)$ jest ujemny.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Równania",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Długości boków trójkąta równoramiennego przedstawionego na rysunku opisano wyrażeniami algebraicznymi.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObwód tego trójkąta jest równy",
+      "imageUrl": "e8_2021_czerwiec_q10.png",
+      "points": 1,
+      "explanation": "Naprzeciwko równych kątów $\\alpha$ przy podstawie trójkąta leżą równe ramiona, więc:\n$3x + 1 = 2x + 4 \\Rightarrow x = 3$.\nPodstawiamy $x = 3$ do wyrażeń opisujących długości boków: oba ramiona mają długość $3 \\cdot 3 + 1 = 10$, a podstawa ma długość $2 \\cdot 3 + 1 = 7$. Obwód trójkąta wynosi $10 + 10 + 7 = 27$.",
+      "answers": [
+        {
+          "answerText": "$13$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$21$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$27$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$30$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W pudełku znajdowały się piłeczki białe i czarne – łącznie $72$. Wśród wszystkich piłeczek $\\frac{1}{4}$ stanowiły piłeczki czarne. Wyciągnięto $12$ piłeczek, wśród których żadna nie była czarna. Bartek – jako trzynasty – losuje jedną piłeczkę.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo wylosowania przez Bartka piłeczki czarnej wynosi",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Liczba piłeczek czarnych w pudełku wynosi $\\frac{1}{4} \\cdot 72 = 18$. Po wyciągnięciu $12$ białych piłeczek w pudełku pozostało $72 - 12 = 60$ piłeczek, w tym wszystkie $18$ czarnych. Prawdopodobieństwo wylosowania piłeczki czarnej wynosi więc $\\frac{18}{60} = \\frac{3}{10}$.",
+      "answers": [
+        {
+          "answerText": "$\\frac{1}{4}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{1}{3}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{3}{10}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$\\frac{3}{7}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Na krótszym boku prostokąta zbudowano trójkąt równoboczny o obwodzie $18\\text{ cm}$, a na dłuższym boku prostokąta zbudowano kwadrat o polu równym $64\\text{ cm}^2$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Krótszy bok prostokąta ma długość równą bokowi trójkąta równobocznego, czyli $18\\text{ cm} : 3 = 6\\text{ cm}$. Dłuższy bok prostokąta ma długość równą bokowi kwadratu, czyli $\\sqrt{64} = 8\\text{ cm}$.\n1) Pole prostokąta wynosi $6\\text{ cm} \\cdot 8\\text{ cm} = 48\\text{ cm}^2$, czyli jest o $64\\text{ cm}^2 - 48\\text{ cm}^2 = 16\\text{ cm}^2$ mniejsze od pola kwadratu. Zdanie prawdziwe.\n2) Obwód prostokąta wynosi $2 \\cdot (6\\text{ cm} + 8\\text{ cm}) = 28\\text{ cm}$, czyli jest o $28\\text{ cm} - 18\\text{ cm} = 10\\text{ cm}$ dłuższy od obwodu trójkąta równobocznego. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Pole prostokąta jest o $16\\text{ cm}^2$ mniejsze od pola kwadratu powstałego na dłuższym boku prostokąta.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Obwód prostokąta jest o $10\\text{ cm}$ dłuższy od obwodu trójkąta równobocznego zbudowanego na krótszym boku prostokąta.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W trójkącie $ABC$ o obwodzie $34\\text{ cm}$ poprowadzono odcinek $DE$. Obwód trójkąta $AED$ jest równy $16\\text{ cm}$, a obwód czworokąta $EBCD$ – $30\\text{ cm}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość odcinka $DE$ jest równa",
+      "imageUrl": "e8_2021_czerwiec_q13.png",
+      "points": 1,
+      "explanation": "Suma obwodów trójkąta $AED$ i czworokąta $EBCD$ jest równa obwodowi trójkąta $ABC$ powiększonemu o dwukrotność długości odcinka $DE$:\n$16\\text{ cm} + 30\\text{ cm} = 34\\text{ cm} + 2|DE|$\n$46\\text{ cm} = 34\\text{ cm} + 2|DE| \\Rightarrow 2|DE| = 12\\text{ cm} \\Rightarrow |DE| = 6\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "$4\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$6\\text{ cm}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$7\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$12\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Suma długości wszystkich krawędzi ostrosłupa prawidłowego sześciokątnego jest równa $450$. Krawędź boczna jest w tym ostrosłupie czterokrotnie dłuższa od krawędzi podstawy.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość krawędzi podstawy tego ostrosłupa jest równa",
+      "imageUrl": "e8_2021_czerwiec_q14.png",
+      "points": 1,
+      "explanation": "Ostrosłup prawidłowy sześciokątny ma $6$ krawędzi podstawy (każda długości $a$) oraz $6$ krawędzi bocznych (każda długości $4a$). Układamy równanie:\n$6a + 6 \\cdot 4a = 450 \\Rightarrow 30a = 450 \\Rightarrow a = 15$.",
+      "answers": [
+        {
+          "answerText": "$15$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$25$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$50$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$60$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria przestrzenna",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Na rysunku przedstawiono siatkę graniastosłupa prostego oraz podano długości niektórych jego krawędzi.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2021_czerwiec_q15.png",
+      "points": 1,
+      "explanation": "Podstawą graniastosłupa jest trójkąt prostokątny o jednej przyprostokątnej równej $3$ i przeciwprostokątnej równej $5$. Z twierdzenia Pitagorasa druga przyprostokątna ma długość $\\sqrt{5^2 - 3^2} = \\sqrt{16} = 4$. Wysokość graniastosłupa wynosi $7$.\n1) Największa ściana boczna jest prostokątem o wymiarach $5 \\times 7$, więc jej pole wynosi $5 \\cdot 7 = 35$. Zdanie prawdziwe.\n2) Pole podstawy (trójkąta prostokątnego o przyprostokątnych $3$ i $4$) wynosi $\\frac{1}{2} \\cdot 3 \\cdot 4 = 6 \\ne 12$. Zdanie fałszywe.",
+      "answers": [
+        {
+          "answerText": "Pole największej ściany bocznej tego graniastosłupa jest równe $35$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Pole podstawy tego graniastosłupa jest równe $12$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "W jednej szklance o pojemności $250$ mililitrów mieści się maksymalnie $150$ gramów mąki. Babcia Kasi przechowuje mąkę w dwulitrowym pojemniku. Czy w takim pojemniku zmieści się $1,5$ kilograma mąki? Odpowiedź uzasadnij.\n\nOdpowiedź: {{1}}, ponieważ w dwulitrowym pojemniku mieści się maksymalnie {{2}} $\\text{g}$ mąki (czyli mniej niż $1500\\text{ g}$).",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Zamieniamy jednostki pojemności i masy:\n$2\\text{ l} = 2000\\text{ ml}$,\n$1,5\\text{ kg} = 1500\\text{ g}$.\n\n2) Obliczamy, ile szklanek o pojemności $250\\text{ ml}$ odpowiada objętości pojemnika:\n$2000\\text{ ml} : 250\\text{ ml} = 8$ szklanek.\n\n3) Obliczamy maksymalną masę mąki mieszczącą się w $8$ szklankach (czyli w dwulitrowym pojemniku):\n$8 \\cdot 150\\text{ g} = 1200\\text{ g} = 1,2\\text{ kg}$.\n\nPonieważ $1200\\text{ g} < 1500\\text{ g}$ (czyli $1,2\\text{ kg} < 1,5\\text{ kg}$), mąka nie zmieści się w tym pojemniku.\n\nOdpowiedź: Nie, mąka nie zmieści się w tym pojemniku.",
+      "answers": [
+        {
+          "answerText": "Nie",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "1200",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "W zespole tańca nowoczesnego liczba dziewcząt jest dwa razy większa od liczby chłopców. Gdy na próbie nieobecnych było $2$ chłopców i $1$ dziewczyna, to liczba obecnych chłopców stanowiła $\\frac{2}{5}$ liczby obecnych dziewcząt.\n\nZ ilu osób składa się zespół?\n\nOdpowiedź: Zespół składa się z {{1}} osób.",
+      "imageUrl": null,
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę chłopców w zespole jako $x$, a liczbę dziewcząt jako $2x$.\nNa próbie obecnych było $(x - 2)$ chłopców oraz $(2x - 1)$ dziewcząt.\n\nUkładamy i rozwiązujemy równanie:\n$x - 2 = \\frac{2}{5}(2x - 1)$\n$x - 2 = 0,8x - 0,4$\n$0,2x = 1,6 \\Rightarrow x = 8$.\n\nW zespole jest $8$ chłopców oraz $2 \\cdot 8 = 16$ dziewcząt, czyli łącznie $8 + 16 = 24$ osoby.\n\nOdpowiedź: Zespół składa się z $24$ osób.",
+      "answers": [
+        {
+          "answerText": "24",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "Pan Piotr odczytał na nawigacji samochodowej, że na pokonanie trasy długości $38\\text{ km}$ potrzebuje $40$ minut. Jaką prędkość jazdy wyrażoną w $\\frac{\\text{km}}{\\text{h}}$ przyjęła nawigacja samochodowa w celu wyznaczenia czasu potrzebnego na pokonanie tej trasy?\n\nOdpowiedź: Nawigacja samochodowa przyjęła prędkość jazdy równą {{1}} $\\frac{\\text{km}}{\\text{h}}$.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nZamieniamy czas przejazdu na godziny: $t = 40\\text{ min} = \\frac{40}{60}\\text{ h} = \\frac{2}{3}\\text{ h}$.\n\nObliczamy średnią prędkość ze wzoru $v = \\frac{s}{t}$:\n$v = \\frac{38\\text{ km}}{\\frac{2}{3}\\text{ h}} = 38 \\cdot \\frac{3}{2}\\ \\frac{\\text{km}}{\\text{h}} = 19 \\cdot 3\\ \\frac{\\text{km}}{\\text{h}} = 57\\ \\frac{\\text{km}}{\\text{h}}$.\n\nOdpowiedź: Nawigacja samochodowa przyjęła prędkość jazdy równą $57\\ \\frac{\\text{km}}{\\text{h}}$.",
+      "answers": [
+        {
+          "answerText": "57",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "Równoległobok $ABCD$ zbudowano z czterech przystających trójkątów prostokątnych (patrz rysunek). Boki równoległoboku mają długości $|AB| = 24\\text{ cm}$ i $|AD| = 13\\text{ cm}$.\n\nOblicz pole równoległoboku $ABCD$.\n\nOdpowiedź: Pole równoległoboku $ABCD$ jest równe {{1}} $\\text{cm}^2$.",
+      "imageUrl": "e8_2021_czerwiec_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Ponieważ równoległobok $ABCD$ składa się z czterech przystających trójkątów prostokątnych (lub ponieważ punkt $E$ dzieli bok $AB$ na połowy), długość przyprostokątnej $AE$ wynosi:\n$|AE| = 24\\text{ cm} : 2 = 12\\text{ cm}$.\n\n2) Z twierdzenia Pitagorasa dla trójkąta prostokątnego $AED$ obliczamy wysokość $DE$ równoległoboku:\n$|DE|^2 + 12^2 = 13^2$\n$|DE|^2 = 169 - 144 = 25 \\Rightarrow |DE| = 5\\text{ cm}$.\n\n3) Obliczamy pole równoległoboku $ABCD$:\n$P_{ABCD} = |AB| \\cdot |DE| = 24\\text{ cm} \\cdot 5\\text{ cm} = 120\\text{ cm}^2$.\n\nOdpowiedź: Pole równoległoboku $ABCD$ jest równe $120\\text{ cm}^2$.",
+      "answers": [
+        {
+          "answerText": "120",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}
