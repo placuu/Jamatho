@@ -23,12 +23,15 @@ namespace Jamatho.Api.Controllers
         private readonly IConfiguration _configuration; 
         private readonly IEmailService _emailService;
 
-        public AuthController(JamathoDbContext context, ITokenService tokenService, IPasswordService passwordService, StudentProgressService progressService)
+        public AuthController(JamathoDbContext context, ITokenService tokenService, IPasswordService passwordService, 
+                StudentProgressService progressService, IConfiguration configuration, IEmailService emailService)
         {
             _context = context;
             _tokenService = tokenService;
             _passwordService = passwordService;
             _progressService = progressService;
+            _configuration = configuration;
+            _emailService = emailService;
         }
 
         [HttpPost("register/student")]
