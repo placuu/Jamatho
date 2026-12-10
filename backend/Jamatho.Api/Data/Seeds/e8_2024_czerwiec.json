@@ -1,0 +1,298 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Czerwiec 2024 (Termin dodatkowy)",
+  "quizType": "QUESTION_BANK",
+  "year": 2024,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Adam zapisał, w przypadkowej kolejności, podane w programie radiowym wartości temperatury odnotowane pewnego zimowego dnia o godzinie $20:30$ w Zakopanem, w Wiśle, w Karpaczu i w Szklarskiej Porębie (zobacz rysunek).\n\nTemperatura w Karpaczu była o $6^\\circ\\text{C}$ wyższa niż w Szklarskiej Porębie, a w Wiśle była niższa niż w Zakopanem.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTemperaturę $-5^\\circ\\text{C}$ zanotowano w",
+      "imageUrl": "e8_2024_czerwiec_q01.png",
+      "points": 1,
+      "explanation": "Spośród zapisanych temperatur ($-8^\\circ\\text{C}$, $-5^\\circ\\text{C}$, $-3^\\circ\\text{C}$, $-2^\\circ\\text{C}$) różnica $6^\\circ\\text{C}$ występuje tylko między $-2^\\circ\\text{C}$ a $-8^\\circ\\text{C}$ ($-2 - (-8) = 6$). Oznacza to, że w Karpaczu było $-2^\\circ\\text{C}$, a w Szklarskiej Porębie $-8^\\circ\\text{C}$.\nPozostałe dwie temperatury to $-5^\\circ\\text{C}$ oraz $-3^\\circ\\text{C}$. Ponieważ w Wiśle temperatura była niższa niż w Zakopanem ($-5^\\circ\\text{C} < -3^\\circ\\text{C}$), temperaturę $-5^\\circ\\text{C}$ zanotowano w Wiśle.",
+      "answers": [
+        { "answerText": "Szklarskiej Porębie.", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "Zakopanem.", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "Karpaczu.", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "Wiśle.", "isCorrect": true, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są cztery liczby:\n\nI. $-9,25$\nII. $-1,25$\nIII. $1,25$\nIV. $9,25$\n\nDo której z liczb I–IV należy dodać liczbę $(-4)$, aby otrzymać liczbę $(-5,25)$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Szukamy liczby $x$, dla której $x + (-4) = -5,25$.\nStąd $x = -5,25 - (-4) = -5,25 + 4 = -1,25$, co odpowiada liczbie oznaczonej numerem II.",
+      "answers": [
+        { "answerText": "I", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "II", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "III", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "IV", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Potęgi",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Podstawa potęgi $\\frac{1}{5}$ jest liczbą dodatnią mniejszą od $1$, więc wraz ze wzrostem wykładnika wartość potęgi maleje: $\\left(\\frac{1}{5}\\right)^8 < \\left(\\frac{1}{5}\\right)^6$. Zdanie fałszywe.\n2) Lewa strona: $2^2 \\cdot \\left(\\frac{1}{2}\\right)^2 = \\left(2 \\cdot \\frac{1}{2}\\right)^2 = 1^2 = 1$. Prawa strona: $(-2)^3 \\cdot \\left(-\\frac{1}{2}\\right)^3 = \\left((-2) \\cdot \\left(-\\frac{1}{2}\\right)\\right)^3 = 1^3 = 1$. Obie strony są równe $1$. Zdanie prawdziwe.",
+      "answers": [
+        { "answerText": "$\\left(\\frac{1}{5}\\right)^8 > \\left(\\frac{1}{5}\\right)^6$", "isCorrect": false, "subQuestionGroup": 1 },
+        { "answerText": "$2^2 \\cdot \\left(\\frac{1}{2}\\right)^2 = (-2)^3 \\cdot \\left(-\\frac{1}{2}\\right)^3$", "isCorrect": true, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "W pudełku są kulki czerwone, zielone i niebieskie. Kulek czerwonych jest trzy razy więcej niż zielonych i o dwie mniej niż niebieskich.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Oznaczmy liczbę kulek zielonych jako $x$ ($x \\ge 1$). Wówczas:\n- kulki zielone: $x$,\n- kulki czerwone ($3$ razy więcej niż zielonych): $3x$,\n- kulki niebieskie (czerwonych jest o $2$ mniej niż niebieskich, więc niebieskich jest o $2$ więcej niż czerwonych): $3x + 2$.\n1) Ponieważ $x < 3x < 3x + 2$, najmniej jest kulek zielonych.\n2) Łączna liczba wszystkich kulek w pudełku wynosi: $x + 3x + (3x + 2) = 7x + 2$.",
+      "answers": [
+        { "answerText": "W pudełku najmniej jest kulek niebieskich.", "isCorrect": false, "subQuestionGroup": 1 },
+        { "answerText": "W pudełku najmniej jest kulek zielonych.", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "Jeśli liczbę kulek zielonych oznaczymy przez $x$, to liczbę wszystkich kulek w pudełku opisuje wyrażenie $7x - 2$.", "isCorrect": false, "subQuestionGroup": 2 },
+        { "answerText": "Jeśli liczbę kulek zielonych oznaczymy przez $x$, to liczbę wszystkich kulek w pudełku opisuje wyrażenie $7x + 2$.", "isCorrect": true, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na osi liczbowej zaznaczono sześć liczb całkowitych. Cztery z tych liczb oznaczono literami: $k, m, t, p$ (zobacz rysunek).\n\nKtóre z poniższych wyrażeń ma wartość równą $1$? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2024_czerwiec_q05.png",
+      "points": 1,
+      "explanation": "Z rysunku odczytujemy, że sąsiednie zaznaczone podziałki różnią się o $2$ jednostki (między $1$ a $3$ znajduje się jeden odcinek jednostkowy osi). Wyznaczamy współrzędne liter: $k = -5$, $m = -1$, $t = 5$, $p = 7$.\nSprawdzamy wartości podanych wyrażeń:\n- $k + p = -5 + 7 = 2$\n- $k + m + t = -5 + (-1) + 5 = -1$\n- $k + t = -5 + 5 = 0$\n- $k + m + p = -5 + (-1) + 7 = 1$.",
+      "answers": [
+        { "answerText": "$k + p$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$k + m + t$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$k + t$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$k + m + p$", "isCorrect": true, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Czy liczba $27\\,733$ jest podzielna przez $3$? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Liczba całkowita dzieli się przez $3$ wtedy i tylko wtedy, gdy suma jej cyfr jest podzielna przez $3$.\nObliczamy sumę cyfr liczby $27\\,733$: $2 + 7 + 7 + 3 + 3 = 22$. Ponieważ $22$ nie dzieli się przez $3$, liczba $27\\,733$ nie jest podzielna przez $3$.",
+      "answers": [
+        { "answerText": "Tak", "isCorrect": false, "subQuestionGroup": 1 },
+        { "answerText": "Nie", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "...ponieważ cyfrą jedności tej liczby jest $3$.", "isCorrect": false, "subQuestionGroup": 2 },
+        { "answerText": "...ponieważ suma cyfr tej liczby nie jest podzielna przez $3$.", "isCorrect": true, "subQuestionGroup": 2 },
+        { "answerText": "...ponieważ dwie ostatnie cyfry tej liczby tworzą liczbę podzielną przez $3$.", "isCorrect": false, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Kąty $\\alpha, \\beta, \\gamma$ pewnego trójkąta spełniają dwa warunki: $\\alpha + \\beta = 130^\\circ$ oraz $\\alpha + \\gamma = 120^\\circ$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Suma miar kątów wewnętrznych trójkąta wynosi $180^\\circ$ ($\\alpha + \\beta + \\gamma = 180^\\circ$).\n1) Skoro $\\alpha + \\beta = 130^\\circ$, to $\\gamma = 180^\\circ - 130^\\circ = 50^\\circ$. Z drugiego warunku $\\alpha + 50^\\circ = 120^\\circ \\Rightarrow \\alpha = 70^\\circ$. Zdanie prawdziwe.\n2) Miara trzeciego kąta wynosi $\\beta = 130^\\circ - 70^\\circ = 60^\\circ$. Różnica między kątem największym ($70^\\circ$) a najmniejszym ($50^\\circ$) jest równa $70^\\circ - 50^\\circ = 20^\\circ$. Zdanie prawdziwe.",
+      "answers": [
+        { "answerText": "Kąt $\\alpha$ ma miarę $70^\\circ$.", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "Różnica miar między kątem największym a kątem najmniejszym w tym trójkącie jest równa $20^\\circ$.", "isCorrect": true, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Procenty",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "W pewnym opakowaniu są płatki owsiane z rodzynkami. Masa zawartości tego opakowania jest równa $320\\text{ g}$, przy czym $15\\%$ tej masy stanowią rodzynki. Ola zmieszała całą zawartość tego opakowania z $80\\text{ g}$ orzechów.\n\nUzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Obliczamy masę rodzynek: $15\\% \\cdot 320\\text{ g} = 0,15 \\cdot 320\\text{ g} = 48\\text{ g}$. Masa orzechów ($80\\text{ g}$) jest większa od masy rodzynek o $80\\text{ g} - 48\\text{ g} = 32\\text{ g}$.\n2) Masa całej mieszanki wynosi $320\\text{ g} + 80\\text{ g} = 400\\text{ g}$. Procentowa zawartość orzechów w mieszance: $\\frac{80\\text{ g}}{400\\text{ g}} \\cdot 100\\% = \\frac{1}{5} \\cdot 100\\% = 20\\%$.",
+      "answers": [
+        { "answerText": "W mieszance przygotowanej przez Olę masa orzechów jest większa o $32\\text{ g}$ od masy rodzynek.", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "W mieszance przygotowanej przez Olę masa orzechów jest większa o $48\\text{ g}$ od masy rodzynek.", "isCorrect": false, "subQuestionGroup": 1 },
+        { "answerText": "Mieszanka przygotowana przez Olę zawiera $20\\%$ orzechów.", "isCorrect": true, "subQuestionGroup": 2 },
+        { "answerText": "Mieszanka przygotowana przez Olę zawiera $25\\%$ orzechów.", "isCorrect": false, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Antek jest zawodnikiem szkolnej drużyny koszykówki. Od początku sezonu jego drużyna zagrała w sześciu meczach. Antek w tych sześciu meczach zdobył łącznie $84$ punkty.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Średnia liczba punktów w sześciu meczach: $84 : 6 = 14$. Zdanie prawdziwe.\n2) Jeśli w siódmym meczu Antek zdobędzie $21$ punktów, to łącznie w $7$ meczach będzie miał $84 + 21 = 105$ punktów, a jego średnia wyniesie $105 : 7 = 15$. Zdanie prawdziwe.",
+      "answers": [
+        { "answerText": "Średnia liczby punktów zdobytych przez Antka w jednym meczu jest równa $14$.", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "Średnia liczby punktów zdobytych przez Antka w jednym meczu będzie równa $15$, jeśli w siódmym meczu zdobędzie on $21$ punktów.", "isCorrect": true, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Pierwiastki",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Zamieniamy liczbę mieszaną na ułamek niewłaściwy: $\\sqrt{6\\frac{1}{4}} = \\sqrt{\\frac{25}{4}} = \\frac{5}{2} = 2\\frac{1}{2}$.\n2) Ponieważ $0,4^3 = 0,064$, to $\\sqrt[3]{0,064} = 0,4$.",
+      "answers": [
+        { "answerText": "Liczba $\\sqrt{6\\frac{1}{4}}$ jest równa $2\\frac{1}{2}$.", "isCorrect": true, "subQuestionGroup": 1 },
+        { "answerText": "Liczba $\\sqrt{6\\frac{1}{4}}$ jest równa $3\\frac{1}{2}$.", "isCorrect": false, "subQuestionGroup": 1 },
+        { "answerText": "Liczba $\\sqrt[3]{0,064}$ jest równa $0,4$.", "isCorrect": true, "subQuestionGroup": 2 },
+        { "answerText": "Liczba $\\sqrt[3]{0,064}$ jest równa $0,8$.", "isCorrect": false, "subQuestionGroup": 2 }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Układ współrzędnych i symetrie",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W układzie współrzędnych $(x, y)$ narysowano trapez $EFGH$. Wszystkie współrzędne wierzchołków $E, F, G$ i $H$ są liczbami całkowitymi (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPunkty o współrzędnych $(1, 4)$ i $(2, 0)$ to wierzchołki",
+      "imageUrl": "e8_2024_czerwiec_q11.png",
+      "points": 1,
+      "explanation": "Odczytujemy z rysunku współrzędne wszystkich wierzchołków trapezu: $E = (2, 0)$, $F = (4, 1)$, $G = (1, 4)$, $H = (0, 2)$.\nPunkt $(1, 4)$ to wierzchołek $G$, natomiast punkt $(2, 0)$ to wierzchołek $E$.",
+      "answers": [
+        { "answerText": "$G$ i $H$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$G$ i $E$", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "$F$ i $H$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$F$ i $E$", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Obliczenia praktyczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na planie miasta wykonanym w skali $1 : 5000$ odległość w linii prostej między punktem oznaczającym wejście do papugarni a punktem oznaczającym wejście do muzeum zabawek jest równa $8,4\\text{ cm}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nW terenie odległość między wejściami do tych obiektów jest w linii prostej równa",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Skala $1 : 5000$ oznacza, że $1\\text{ cm}$ na planie odpowiada $5000\\text{ cm} = 50\\text{ m}$ w terenie.\nObliczamy rzeczywistą odległość: $8,4 \\cdot 50\\text{ m} = 420\\text{ m}$.",
+      "answers": [
+        { "answerText": "$4,2\\text{ m}$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$42\\text{ m}$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$420\\text{ m}$", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "$4200\\text{ m}$", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na rysunku przedstawiono kwadrat podzielony na $6$ jednakowych prostokątów. Obwód każdego z tych prostokątów jest równy $28$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObwód kwadratu jest równy",
+      "imageUrl": "e8_2024_czerwiec_q13.png",
+      "points": 1,
+      "explanation": "Oznaczmy krótszy bok każdego prostokąta jako $x$. Ponieważ kwadrat podzielono na $6$ jednakowych prostokątów wzdłuż jednego boku, bok kwadratu ma długość $6x$.\nKażdy prostokąt ma wymiary $x$ oraz $6x$, więc jego obwód wynosi $2(x + 6x) = 14x$.\nZ równania $14x = 28$ otrzymujemy $x = 2$.\nBok kwadratu ma długość $6 \\cdot 2 = 12$, a jego obwód jest równy $4 \\cdot 12 = 48$.",
+      "answers": [
+        { "answerText": "$48$", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "$84$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$96$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$144$", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Ułamki zwykłe i dziesiętne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Działka ma powierzchnię $200$ arów. Warzywa zajmują $130$ arów, jabłonie rosną na $\\frac{1}{5}$ pozostałej części działki, a resztę działki zajmują śliwy.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nŚliwy zajmują powierzchnię",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Pozostała część działki po odjęciu warzyw ma powierzchnię: $200\\text{ arów} - 130\\text{ arów} = 70\\text{ arów}$.\nJabłonie zajmują $\\frac{1}{5} \\cdot 70\\text{ arów} = 14\\text{ arów}$.\nŚliwy zajmują pozostałą część: $70\\text{ arów} - 14\\text{ arów} = 56\\text{ arów}$.",
+      "answers": [
+        { "answerText": "$14$ arów.", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$30$ arów.", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$56$ arów.", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "$70$ arów.", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W pudełku są klocki w kształcie ostrosłupów trójkątnych i sześcianów. Klocków w kształcie ostrosłupów trójkątnych jest trzy razy więcej niż klocków sześciennych. Wszystkie klocki mają łącznie $720$ krawędzi.\n\nIle klocków w kształcie sześcianu jest w tym pudełku? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Oznaczmy liczbę sześcianów jako $x$ (każdy sześcian ma $12$ krawędzi). Liczba ostrosłupów trójkątnych wynosi $3x$ (każdy ostrosłup trójkątny ma $6$ krawędzi).\nUkładamy równanie na łączną liczbę krawędzi:\n$12x + 6 \\cdot 3x = 720$\n$12x + 18x = 720$\n$30x = 720 \\Rightarrow x = 24$.",
+      "answers": [
+        { "answerText": "$24$", "isCorrect": true, "subQuestionGroup": 0 },
+        { "answerText": "$30$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$39$", "isCorrect": false, "subQuestionGroup": 0 },
+        { "answerText": "$40$", "isCorrect": false, "subQuestionGroup": 0 }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "GAP_FILL",
+      "questionText": "Na diagramie przedstawiono rozkład liczby punktów zdobytych przez zawodników biorących udział w grze *Kulki* (zobacz rysunek).\n\nOblicz prawdopodobieństwo, że losowo wybrany zawodnik zdobył w tej grze więcej niż $20$ punktów.\n\nOdpowiedź: Prawdopodobieństwo, że losowo wybrany zawodnik zdobył więcej niż $20$ punktów, jest równe {{1}}/{{2}} (zapisz w postaci ułamka zwykłego nieskracalnego).",
+      "imageUrl": "e8_2024_czerwiec_q16.png",
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Z diagramu odczytujemy liczbę wszystkich zawodników biorących udział w grze:\n$1 + 2 + 4 + 3 + 1 = 11$.\n\n2) Obliczamy liczbę zawodników, którzy zdobyli więcej niż $20$ punktów (czyli $30$ lub $40$ punktów):\n$3 + 1 = 4$.\n\n3) Obliczamy prawdopodobieństwo tego zdarzenia:\n$P = \\frac{4}{11}$.\n\nOdpowiedź: Prawdopodobieństwo, że losowo wybrany zawodnik zdobył więcej niż $20$ punktów, jest równe $\\frac{4}{11}$.",
+      "answers": [
+        {
+          "answerText": "4",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "11",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "Jednakowe kubki sprzedawane są w dwóch rodzajach opakowań – małych i dużych. W małym opakowaniu jest dwa razy mniej kubków niż w dużym. W dwóch dużych opakowaniach i sześciu małych znajduje się łącznie $140$ kubków.\n\nOblicz, ile kubków jest w sześciu dużych opakowaniach.\n\nOdpowiedź: W sześciu dużych opakowaniach jest {{1}} kubków.",
+      "imageUrl": null,
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy liczbę kubków w dużym opakowaniu jako $d$, a w małym jako $m$.\n1) Ponieważ w dużym opakowaniu jest dwa razy więcej kubków niż w małym ($d = 2m$), to w sześciu małych opakowaniach jest tyle samo kubków, co w trzech dużych ($6m = 3d$).\n\n2) Układamy równanie na łączną liczbę kubków:\n$2d + 6m = 140$\n$2d + 3d = 140$\n$5d = 140 \\Rightarrow d = 28$.\n\n3) Obliczamy liczbę kubków w sześciu dużych opakowaniach:\n$6 \\cdot 28 = 168$.\n\nOdpowiedź: W sześciu dużych opakowaniach jest $168$ kubków.",
+      "answers": [
+        {
+          "answerText": "168",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "Na trawniku w kształcie kwadratu o boku długości $9$ metrów wytyczono kwietnik w kształcie prostokąta tak, że jego boki są równoległe do boków trawnika. Do kwietnika prowadzą cztery ścieżki. Dwie krótsze ścieżki mają po $1,5\\text{ m}$ długości każda, a dwie dłuższe mają po $2,5\\text{ m}$ długości każda (zobacz rysunek).\n\nOblicz pole powierzchni wytyczonego kwietnika.\n\nOdpowiedź: Pole powierzchni wytyczonego kwietnika jest równe {{1}} $\\text{m}^2$.",
+      "imageUrl": "e8_2024_czerwiec_q18.png",
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy długość krótszego boku kwietnika (odejmując od boku trawnika długości dwóch dłuższych ścieżek):\n$9\\text{ m} - 2 \\cdot 2,5\\text{ m} = 9\\text{ m} - 5\\text{ m} = 4\\text{ m}$.\n\n2) Obliczamy długość dłuższego boku kwietnika (odejmując od boku trawnika długości dwóch krótszych ścieżek):\n$9\\text{ m} - 2 \\cdot 1,5\\text{ m} = 9\\text{ m} - 3\\text{ m} = 6\\text{ m}$.\n\n3) Obliczamy pole powierzchni prostokątnego kwietnika:\n$P = 4\\text{ m} \\cdot 6\\text{ m} = 24\\text{ m}^2$.\n\nOdpowiedź: Pole powierzchni wytyczonego kwietnika jest równe $24\\text{ m}^2$.",
+      "answers": [
+        {
+          "answerText": "24",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria przestrzenna",
+      "questionType": "GAP_FILL",
+      "questionText": "Dany jest graniastosłup prawidłowy czworokątny, w którym zielone ściany są kwadratami. Suma długości jego krawędzi zaznaczonych pogrubioną linią na rysunku $1.$ jest równa $27\\text{ cm}$. Suma długości jego krawędzi zaznaczonych pogrubioną linią na rysunku $2.$ jest równa $30\\text{ cm}$ (zobacz rysunek).\n\nOblicz objętość tego graniastosłupa.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa {{1}} $\\text{cm}^3$.",
+      "imageUrl": "e8_2024_czerwiec_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Oznaczmy długość krawędzi podstawy (boku zielonego kwadratu) jako $a$, a długość krawędzi bocznej jako $b$.\nZ rysunków układamy dwa równania:\n- rysunek $1.$: $2a + 3b = 27$\n- rysunek $2.$: $3a + 3b = 30$\n\n2) Odejmujemy stronami pierwsze równanie od drugiego, aby wyznaczyć $a$:\n$(3a + 3b) - (2a + 3b) = 30 - 27 \\Rightarrow a = 3\\text{ cm}$.\n\n3) Obliczamy długość krawędzi bocznej $b$:\n$2 \\cdot 3 + 3b = 27 \\Rightarrow 6 + 3b = 27 \\Rightarrow 3b = 21 \\Rightarrow b = 7\\text{ cm}$.\n\n4) Obliczamy objętość graniastosłupa:\n$V = a^2 \\cdot b = 3^2 \\cdot 7 = 9 \\cdot 7 = 63\\text{ cm}^3$.\n\nOdpowiedź: Objętość tego graniastosłupa jest równa $63\\text{ cm}^3$.",
+      "answers": [
+        {
+          "answerText": "63",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}
