@@ -1,0 +1,503 @@
+{
+  "quizTitle": "Egzamin Ósmoklasisty CKE - Maj 2023 (Termin główny)",
+  "quizType": "QUESTION_BANK",
+  "year": 2023,
+  "timeLimitMinutes": null,
+  "passingScore": 0,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "category": "Obliczenia praktyczne",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Poniżej przedstawiono składniki potrzebne do przygotowania ciasta na $8$ gofrów (zobacz rysunek).\n\n- $1\\frac{1}{2}$ szklanki mąki\n- $1\\frac{1}{3}$ szklanki mleka\n- $2$ jajka\n- $1\\frac{1}{2}$ łyżeczki proszku do pieczenia\n- $2$ łyżeczki cukru pudru\n- $\\frac{1}{2}$ szklanki oleju\n- szczypta soli\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2023_maj_q01.png",
+      "points": 1,
+      "explanation": "1) Liczba gofrów zwiększa się z $8$ do $40$, czyli $40 : 8 = 5$ razy. Potrzeba więc $5 \\cdot 2 = 10$ jajek. Zdanie prawdziwe.\n2) Liczba gofrów zwiększa się z $8$ do $72$, czyli $72 : 8 = 9$ razy. Potrzeba więc $9 \\cdot 1\\frac{1}{3} = 9 \\cdot \\frac{4}{3} = 12$ szklanek mleka. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Do przygotowania ciasta na $40$ gofrów, przy zachowaniu właściwych proporcji odpowiednich składników, potrzeba $10$ jajek.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Do przygotowania ciasta na $72$ gofry, przy zachowaniu właściwych proporcji odpowiednich składników, potrzeba $12$ szklanek mleka.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "category": "Potęgi",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dostęp do pliku jest chroniony hasłem złożonym z dwóch liczb dwucyfrowych oddzielonych literą T. Pierwsza liczba hasła to sześcian liczby $4$, a druga to najmniejszy wspólny mianownik ułamków $\\frac{1}{15}$ i $\\frac{1}{25}$.\n\nJakie jest hasło do pliku? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Pierwsza liczba to sześcian liczby $4$: $4^3 = 4 \\cdot 4 \\cdot 4 = 64$.\nDruga liczba to najmniejszy wspólny mianownik ułamków $\\frac{1}{15}$ i $\\frac{1}{25}$, czyli $\\text{NWW}(15, 25) = 75$.\nSzukane hasło to $64\\text{T}75$.",
+      "answers": [
+        {
+          "answerText": "24T45",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "24T75",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "64T45",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "64T75",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Dane są cztery wyrażenia:\n$$G = 2x^2 + 2 \\qquad H = 2x^2 + 2x \\qquad J = 2x^2 - 2 \\qquad K = 2x^2 - 2x$$\n\nJedno z tych wyrażeń przyjmuje wartość $0$ dla $x = 1$ oraz dla $x = -1$.\n\nKtóre to wyrażenie? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Podstawiamy $x = 1$ oraz $x = -1$ do wyrażenia $J = 2x^2 - 2$:\n- dla $x = 1$: $J = 2 \\cdot 1^2 - 2 = 2 - 2 = 0$,\n- dla $x = -1$: $J = 2 \\cdot (-1)^2 - 2 = 2 \\cdot 1 - 2 = 0$.\n(Dla porównania: $H$ zeruje się tylko dla $x = -1$, $K$ tylko dla $x = 1$, a $G$ jest zawsze dodatnie).",
+      "answers": [
+        {
+          "answerText": "$G$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$H$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$J$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$K$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "category": "Obliczenia praktyczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Marta układała książki na dwóch półkach o tych samych wymiarach wewnętrznych. Wszystkie książki były jednakowych rozmiarów. Pierwszą półkę (I) całkowicie wypełniła $12$ książkami. Na drugiej półce (II) postanowiła ustawić książki jedna przy drugiej na całej szerokości półki tak, aby zostało nad nimi wolne miejsce, w sposób pokazany na rysunku.\n\nUwaga: na rysunku przedstawiono całkowite wypełnienie książkami pierwszej półki (I) oraz częściowe wypełnienie książkami drugiej półki (II).\n\nIle najwięcej książek Marta mogła zmieścić na drugiej półce (II) przy wskazanym sposobie ustawienia? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": "e8_2023_maj_q04.png",
+      "points": 1,
+      "explanation": "Na pierwszej półce o szerokości $28\\text{ cm}$ i wysokości $21\\text{ cm}$ ułożono w dwóch stosach po $6$ książek leżących na płasko. Wyznaczamy wymiary pojedynczej książki:\n- długość (szerokość) książki: $28\\text{ cm} : 2 = 14\\text{ cm}$,\n- grubość książki: $21\\text{ cm} : 6 = 3,5\\text{ cm}$.\nNa drugiej półce książki stoją pionowo obok siebie (ich wysokość $14\\text{ cm}$ mieści się w wysokości półki $21\\text{ cm}$), zajmując łącznie szerokość $28\\text{ cm}$:\n$28\\text{ cm} : 3,5\\text{ cm} = 8$ książek.",
+      "answers": [
+        {
+          "answerText": "$7$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$8$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$10$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$11$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "category": "Pierwiastki",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij poniższe zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Obliczamy wartość każdego pierwiastka osobno (nie wolno odejmować liczb pod pierwiastkami): $\\sqrt{81} - \\sqrt{49} = 9 - 7 = 2$.\n2) Obliczamy wartość każdego pierwiastka osobno: $\\sqrt{144} + \\sqrt{25} = 12 + 5 = 17$.",
+      "answers": [
+        {
+          "answerText": "Wyrażenie $\\sqrt{81} - \\sqrt{49}$ jest równe $2$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wyrażenie $\\sqrt{81} - \\sqrt{49}$ jest równe $\\sqrt{32}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Wyrażenie $\\sqrt{144} + \\sqrt{25}$ jest równe $13$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Wyrażenie $\\sqrt{144} + \\sqrt{25}$ jest równe $17$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 6,
+      "category": "Procenty",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W sadzie rosną drzewa owocowe: grusze i jabłonie. Liczba grusz jest o $40\\%$ większa od liczby jabłoni. Jabłoni jest o $50$ mniej niż grusz.\n\nIle jabłoni rośnie w tym sadzie? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Oznaczmy liczbę jabłoni jako $x$. Wówczas liczba grusz wynosi $x + 0,4x = 1,4x$.\nPonieważ jabłoni jest o $50$ mniej niż grusz, zapisujemy równanie:\n$1,4x - x = 50$\n$0,4x = 50 \\Rightarrow x = 50 : 0,4 = 125$.",
+      "answers": [
+        {
+          "answerText": "$20$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$30$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$70$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$125$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 7,
+      "category": "Potęgi",
+      "questionType": "DOUBLE_CHOICE",
+      "questionText": "Uzupełnij poniższe zdania. Wybierz poprawne odpowiedzi:",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "1) Korzystamy ze wzoru na iloraz potęg o tym samym wykładniku: $\\frac{10^8}{5^8} = \\left(\\frac{10}{5}\\right)^8 = 2^8$.\n2) Zapisujemy $25^3$ jako potęgę o podstawie $5$: $2^6 \\cdot 25^3 = 2^6 \\cdot (5^2)^3 = 2^6 \\cdot 5^6 = (2 \\cdot 5)^6 = 10^6$.",
+      "answers": [
+        {
+          "answerText": "Iloraz $\\frac{10^8}{5^8}$ jest równy $5^8$.",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Iloraz $\\frac{10^8}{5^8}$ jest równy $2^8$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Iloczyn $2^6 \\cdot 25^3$ jest równy $50^9$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "Iloczyn $2^6 \\cdot 25^3$ jest równy $10^6$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 8,
+      "category": "Wyrażenia algebraiczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Liczbę $x$ powiększono o $7$, a następnie otrzymany wynik zwiększono $4$-krotnie. Liczbę $y$ zwiększono $5$-krotnie, a otrzymany wynik powiększono o $3$.\n\nKtóra para wyrażeń algebraicznych poprawnie opisuje wykonane działania? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "- Liczbę $x$ powiększoną o $7$ zapisujemy jako sumę $x + 7$, a jej $4$-krotność to $4(x + 7)$.\n- Liczbę $y$ zwiększoną $5$-krotnie zapisujemy jako iloczyn $5y$, a po powiększeniu wyniku o $3$ otrzymujemy $5y + 3$.",
+      "answers": [
+        {
+          "answerText": "$4(x + 7)$ oraz $5y + 3$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4x + 7$ oraz $5y + 3$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4(x + 7)$ oraz $5(y + 3)$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$4x + 7$ oraz $5(y + 3)$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 9,
+      "category": "Geometria przestrzenna",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Pewien ostrosłup ma $16$ wierzchołków.\n\nIle wierzchołków ma graniastosłup o takiej samej podstawie, jaką ma ten ostrosłup? Wybierz właściwą odpowiedź spośród podanych.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Ostrosłup mający w podstawie $n$-kąt posiada $n + 1$ wierzchołków ($n$ w podstawie oraz $1$ wierzchołek górny). Skoro $n + 1 = 16$, to $n = 15$, czyli podstawą bryły jest piętnastokąt.\nGraniastosłup o podstawie piętnastokąta ma dwie takie podstawy, więc liczba jego wierzchołków wynosi $2 \\cdot 15 = 30$.",
+      "answers": [
+        {
+          "answerText": "$17$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$30$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$32$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$45$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 10,
+      "category": "Obliczenia praktyczne",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "Na planie miasta odległość w linii prostej od punktu oznaczającego przystanek autobusowy *Dworzec* do punktu oznaczającego przystanek autobusowy *Galeria* jest równa $8\\text{ cm}$. Plan miasta został wykonany w skali $1 : 4000$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOdległość w linii prostej w terenie między tymi przystankami jest równa",
+      "imageUrl": "e8_2023_maj_q10.png",
+      "points": 1,
+      "explanation": "Skala $1 : 4000$ oznacza, że $1\\text{ cm}$ na planie odpowiada $4000\\text{ cm} = 40\\text{ m}$ w rzeczywistości.\nObliczamy rzeczywistą odległość między przystankami: $8 \\cdot 40\\text{ m} = 320\\text{ m}$.",
+      "answers": [
+        {
+          "answerText": "$320\\text{ m}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$500\\text{ m}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$3\\,200\\text{ m}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$5\\,000\\text{ m}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 11,
+      "category": "Statystyka i prawdopodobieństwo",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Z urny, w której jest wyłącznie $18$ kul białych i $12$ kul czarnych, losujemy $1$ kulę.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": null,
+      "points": 1,
+      "explanation": "Łączna liczba kul w urnie wynosi $18 + 12 = 30$.\n1) Prawdopodobieństwo wylosowania kuli białej: $P(\\text{biała}) = \\frac{18}{30} = \\frac{3}{5}$. Zdanie prawdziwe.\n2) Prawdopodobieństwo wylosowania kuli czarnej: $P(\\text{czarna}) = \\frac{12}{30} = \\frac{2}{5} = \\frac{6}{15}$. Ponieważ $\\frac{1}{3} = \\frac{5}{15}$, mamy $\\frac{6}{15} > \\frac{5}{15}$, więc prawdopodobieństwo to jest większe od $\\frac{1}{3}$. Zdanie fałszywe.",
+      "answers": [
+        {
+          "answerText": "Prawdopodobieństwo wylosowania kuli białej jest równe $\\frac{3}{5}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Prawdopodobieństwo wylosowania kuli czarnej jest mniejsze od $\\frac{1}{3}$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 12,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "SINGLE_CHOICE",
+      "questionText": "W prostokącie $ABCD$ punkty $E$ i $F$ są środkami boków $BC$ i $CD$ (zobacz rysunek). Długość odcinka $EC$ jest równa $6\\text{ cm}$, a długość odcinka $EF$ jest równa $10\\text{ cm}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObwód prostokąta $ABCD$ jest równy",
+      "imageUrl": "e8_2023_maj_q12.png",
+      "points": 1,
+      "explanation": "Trójkąt $ECF$ jest prostokątny (kąt przy wierzchołku $C$ prostokąta ma miarę $90^\\circ$). Z twierdzenia Pitagorasa obliczamy długość odcinka $CF$:\n$|CF|^2 + 6^2 = 10^2 \\Rightarrow |CF|^2 = 100 - 36 = 64 \\Rightarrow |CF| = 8\\text{ cm}$.\nPonieważ punkty $E$ i $F$ są środkami boków prostokąta, boki prostokąta $ABCD$ mają długości:\n$|BC| = 2 \\cdot |EC| = 2 \\cdot 6\\text{ cm} = 12\\text{ cm}$,\n$|CD| = 2 \\cdot |CF| = 2 \\cdot 8\\text{ cm} = 16\\text{ cm}$.\nObwód prostokąta $ABCD$ wynosi: $2 \\cdot (12\\text{ cm} + 16\\text{ cm}) = 2 \\cdot 28\\text{ cm} = 56\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "$64\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$56\\text{ cm}$",
+          "isCorrect": true,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$40\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        },
+        {
+          "answerText": "$28\\text{ cm}$",
+          "isCorrect": false,
+          "subQuestionGroup": 0
+        }
+      ]
+    },
+    {
+      "questionNumber": 13,
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
+      "questionType": "TRUE_FALSE",
+      "questionText": "Agata na dużej kartce w kratkę narysowała figurę złożoną z $40$ połączonych odcinków, które kolejno ponumerowała liczbami naturalnymi od $1$ do $40$. Na rysunku przedstawiono fragment tej figury, złożony z ośmiu początkowych odcinków. Kolejne odcinki tej figury Agata narysowała według tej samej reguły, którą zastosowała do narysowania odcinków $1$–$8$.\n\nUwaga: wszystkie komórki kratki są takimi samymi kwadratami.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2023_maj_q13.png",
+      "points": 1,
+      "explanation": "1) Odcinek $1$ biegnie wzdłuż przekątnej kwadratu $2 \\times 2$ ukośnie w górę w prawo (tworzy kąt $45^\\circ$ z poziomem), a odcinek $7$ biegnie wzdłuż przekątnej kwadratu $2 \\times 2$ ukośnie w dół w prawo (tworzy kąt $45^\\circ$ z poziomem w drugą stronę). Kąt między prostymi zawierającymi te odcinki wynosi $45^\\circ + 45^\\circ = 90^\\circ$, więc proste te są prostopadłe. Zdanie prawdziwe.\n2) Reguła rysowania powtarza się cyklicznie co $4$ odcinki (odcinek $5$ jest przesunięciem odcinka $1$, odcinek $9$ również itd.). Ponieważ $33 = 8 \\cdot 4 + 1$ oraz $5 = 1 \\cdot 4 + 1$, oba odcinki odpowiadają pierwszemu krokowi cyklu i biegną ukośnie w górę po przekątnych kratek $2 \\times 2$. Proste je zawierające są więc równoległe. Zdanie prawdziwe.",
+      "answers": [
+        {
+          "answerText": "Proste zawierające odcinki o numerach $1$ oraz $7$ są wzajemnie prostopadłe.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Proste zawierające odcinki o numerach $5$ oraz $33$ są wzajemnie równoległe.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 14,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "YES_NO_REASON",
+      "questionText": "Na rysunku przedstawiono trzy figury: kwadrat $F_1$, kwadrat $F_2$ i prostokąt $F_3$ oraz podano ich wymiary.\n\nCzy z figur $F_1, F_2, F_3$ można ułożyć, bez rozcinania tych figur, kwadrat $K$ o polu $49\\text{ cm}^2$? Wybierz odpowiedź i jej uzasadnienie",
+      "imageUrl": "e8_2023_maj_q14.png",
+      "points": 1,
+      "explanation": "Kwadrat $K$ o polu $49\\text{ cm}^2$ musiałby mieć bok długości $\\sqrt{49} = 7\\text{ cm}$.\nDostępne figury mają boki o długościach wyłącznie $3\\text{ cm}$ oraz $5\\text{ cm}$. Z odcinków o długościach $3\\text{ cm}$ i $5\\text{ cm}$ nie można ułożyć odcinka długości $7\\text{ cm}$ (ponieważ $3 + 3 = 6 < 7$, a $3 + 5 = 8 > 7$), zatem ułożenie kwadratu $K$ bez rozcinania figur jest niemożliwe.",
+      "answers": [
+        {
+          "answerText": "Tak",
+          "isCorrect": false,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Nie",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "...ponieważ suma obwodów figur $F_2$ i $F_3$ jest równa obwodowi kwadratu $K$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ suma pól figur $F_1$, $F_2$ i $F_3$ jest równa $49\\text{ cm}^2$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        },
+        {
+          "answerText": "...ponieważ suma długości dowolnych boków figur $F_1$, $F_2$ i $F_3$ nie jest równa $7\\text{ cm}$.",
+          "isCorrect": true,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 15,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "TRUE_FALSE",
+      "questionText": "W czworokącie $ABCD$ boki $AB$, $CD$ i $DA$ mają równe długości, a kąt $BCD$ ma miarę $131^\\circ$. Przekątna $AC$ dzieli ten czworokąt na trójkąt równoboczny i na trójkąt równoramienny (zobacz rysunek).\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+      "imageUrl": "e8_2023_maj_q15.png",
+      "points": 1,
+      "explanation": "1) Z warunków zadania i oznaczeń kątów na rysunku wynika, że trójkąt $ABC$ jest równoboczny ($|AB| = |BC| = |AC|$), zatem każdy jego kąt wewnętrzny ma miarę $60^\\circ$, w tym $|\\angle ABC| = 60^\\circ$. Zdanie prawdziwe.\n2) Ponieważ $|\\angle BCA| = 60^\\circ$ oraz $|\\angle BCD| = 131^\\circ$, kąt $ACD$ ma miarę $131^\\circ - 60^\\circ = 71^\\circ$. Trójkąt $ACD$ jest równoramienny o ramionach $|AD| = |CD|$, więc kąty przy podstawie $AC$ są równe: $|\\angle DAC| = |\\angle ACD| = 71^\\circ$. Kąt $DAB$ ma miarę $|\\angle DAC| + |\\angle CAB| = 71^\\circ + 60^\\circ = 131^\\circ \\ne 98^\\circ$. Zdanie fałszywe.",
+      "answers": [
+        {
+          "answerText": "Kąt $ABC$ ma miarę $60^\\circ$.",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        },
+        {
+          "answerText": "Kąt $DAB$ ma miarę $98^\\circ$.",
+          "isCorrect": false,
+          "subQuestionGroup": 2
+        }
+      ]
+    },
+    {
+      "questionNumber": 16,
+      "category": "Równania",
+      "questionType": "GAP_FILL",
+      "questionText": "Cena biletu do teatru jest o $64\\text{ zł}$ większa od ceny biletu do kina. Za $4$ bilety do teatru i $5$ biletów do kina zapłacono łącznie $400\\text{ zł}$.\n\nOblicz cenę jednego biletu do teatru.\n\nOdpowiedź: Cena jednego biletu do teatru jest równa {{1}} zł.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\nOznaczmy cenę jednego biletu do teatru jako $x$. Wówczas cena jednego biletu do kina jest równa $x - 64$.\nUkładamy i rozwiązujemy równanie:\n$4x + 5(x - 64) = 400$\n$4x + 5x - 320 = 400$\n$9x = 720 \\Rightarrow x = 80$.\n\nOdpowiedź: Cena jednego biletu do teatru jest równa $80\\text{ zł}$.",
+      "answers": [
+        {
+          "answerText": "80",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 17,
+      "category": "Obliczenia praktyczne",
+      "questionType": "GAP_FILL",
+      "questionText": "Pociąg przebył ze stałą prędkością drogę $700$ metrów w czasie $50$ sekund. Przy zachowaniu tej samej, stałej prędkości ten sam pociąg drogę równą jego długości przebył w czasie $15$ sekund.\n\nOblicz długość tego pociągu.\n\nOdpowiedź: Długość tego pociągu jest równa {{1}} m.",
+      "imageUrl": null,
+      "points": 2,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy stałą prędkość pociągu ze wzoru $v = \\frac{s}{t}$:\n$v = \\frac{700\\text{ m}}{50\\text{ s}} = 14\\text{ m/s}$.\n\n2) Obliczamy drogę przebytą przez pociąg w czasie $15\\text{ s}$ (równą jego długości):\n$s = 14\\text{ m/s} \\cdot 15\\text{ s} = 210\\text{ m}$.\n\nOdpowiedź: Pociąg ma długość $210\\text{ m}$.",
+      "answers": [
+        {
+          "answerText": "210",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 18,
+      "category": "Geometria płaska: czworokąty, wielokąty i koło",
+      "questionType": "GAP_FILL",
+      "questionText": "W czworokącie $ABCD$ o polu $48\\text{ cm}^2$ przekątna $AC$ ma długość $8\\text{ cm}$ i dzieli ten czworokąt na dwa trójkąty: $ABC$ i $ACD$ (zobacz rysunek). Wysokość trójkąta $ACD$ poprowadzona z wierzchołka $D$ do prostej $AC$ jest równa $2\\text{ cm}$.\n\nOblicz wysokość trójkąta $ABC$ poprowadzoną z wierzchołka $B$ do prostej $AC$.\n\nOdpowiedź: Wysokość trójkąta $ABC$ poprowadzona z wierzchołka $B$ do prostej $AC$ jest równa {{1}} cm.",
+      "imageUrl": "e8_2023_maj_q18.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Obliczamy pole trójkąta $ACD$:\n$P_{ACD} = \\frac{1}{2} \\cdot |AC| \\cdot h_D = \\frac{1}{2} \\cdot 8\\text{ cm} \\cdot 2\\text{ cm} = 8\\text{ cm}^2$.\n\n2) Obliczamy pole trójkąta $ABC$:\n$P_{ABC} = P_{ABCD} - P_{ACD} = 48\\text{ cm}^2 - 8\\text{ cm}^2 = 40\\text{ cm}^2$.\n\n3) Wyznaczamy wysokość $h_B$ trójkąta $ABC$ opuszczoną na bok $AC$:\n$\\frac{1}{2} \\cdot 8\\text{ cm} \\cdot h_B = 40\\text{ cm}^2 \\Rightarrow 4h_B = 40 \\Rightarrow h_B = 10\\text{ cm}$.\n\nOdpowiedź: Wysokość trójkąta $ABC$ poprowadzona z wierzchołka $B$ jest równa $10\\text{ cm}$.",
+      "answers": [
+        {
+          "answerText": "10",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    },
+    {
+      "questionNumber": 19,
+      "category": "Geometria przestrzenna",
+      "questionType": "GAP_FILL",
+      "questionText": "Z pięciu prostopadłościennych klocków o jednakowych wymiarach ułożono figurę. Kształt i wybrane wymiary tej figury przedstawiono na rysunku.\n\nOblicz objętość jednego klocka.\n\nOdpowiedź: Objętość jednego klocka jest równa {{1}} $\\text{cm}^3$.",
+      "imageUrl": "e8_2023_maj_q19.png",
+      "points": 3,
+      "explanation": "Przykładowe rozwiązanie:\n1) Z rysunku odczytujemy, że wysokość klocka wynosi $5\\text{ cm}$, a różnica między wymiarami $23\\text{ cm}$ i $20,5\\text{ cm}$ jest równa szerokości jednego klocka:\n$23\\text{ cm} - 20,5\\text{ cm} = 2,5\\text{ cm}$.\n\n2) Długość klocka obliczamy, odejmując jego szerokość od wymiaru $20,5\\text{ cm}$:\n$20,5\\text{ cm} - 2,5\\text{ cm} = 18\\text{ cm}$.\n\n3) Obliczamy objętość jednego prostopadłościennego klocka:\n$V = 5\\text{ cm} \\cdot 2,5\\text{ cm} \\cdot 18\\text{ cm} = 225\\text{ cm}^3$.\n\nOdpowiedź: Objętość prostopadłościennego klocka jest równa $225\\text{ cm}^3$.",
+      "answers": [
+        {
+          "answerText": "225",
+          "isCorrect": true,
+          "subQuestionGroup": 1
+        }
+      ]
+    }
+  ]
+}
