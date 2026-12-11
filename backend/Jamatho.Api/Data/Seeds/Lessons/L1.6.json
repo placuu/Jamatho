@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Liczby naturalne, całkowite i oś liczbowa",
+    "description": "System rzymski, podzielność, liczby ujemne i działania na osi liczbowej."
+  },
+  "lesson": {
+    "orderIndex": 6,
+    "title": "Liczby pierwsze, złożone i rozkład na czynniki",
+    "content": "### Liczby pierwsze i liczby złożone\nLiczby naturalne większe od $1$ dzielimy ze względu na liczbę ich dzielników na dwie grupy:\n* **Liczba pierwsza** to liczba naturalna większa od $1$, która ma **dokładnie dwa** dzielniki naturalne: jedynkę oraz samą siebie.\n  * Początkowe liczby pierwsze: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47\\dots$\n* **Liczba złożona** to liczba naturalna większa od $1$, która ma **więcej niż dwa** dzielniki (np. $4, 6, 8, 9, 10, 12, 14, 15\\dots$).\n\n**ZAPAMIĘTAJ (Częste pułapki na egzaminie):**\n* **Liczby $0$ i $1$ nie są ani pierwsze, ani złożone!** (Liczba $1$ ma tylko jeden dzielnik, a $0$ ma nieskończenie wiele dzielników).\n* **Liczba $2$ jest jedyną parzystą liczbą pierwszą** (i jednocześnie najmniejszą liczbą pierwszą). Każda inna liczba parzysta dzieli się przez $2$, więc jest liczbą złożoną.\n\n---\n\n### Rozkład liczby na czynniki pierwsze\nRozłożyć liczbę złożoną na czynniki pierwsze to zapisać ją w postaci iloczynu wyłącznie liczb pierwszych (np. $12 = 2 \\cdot 2 \\cdot 3 = 2^2 \\cdot 3$).\n\n**Jak rozkładać liczby „na kresce”?**\n1. Zapisz liczbę po lewej stronie pionowej kreski.\n2. Dziel ją kolejno przez najmniejsze możliwe liczby pierwsze ($2, 3, 5, 7, 11\\dots$), zapisując dzielnik po prawej stronie kreski, a wynik dzielenia pod spodem po lewej.\n3. Powtarzaj ten krok, aż po lewej stronie otrzymasz **$1$**.\n4. Wynikiem rozkładu jest iloczyn wszystkich liczb pierwszych zapisanych po prawej stronie kreski.",
+    "workedExample": "### Przykład 1: Rozpoznawanie liczby pierwszej\nRozstrzygnij, czy liczba **$91$** jest liczbą pierwszą, czy złożoną.\n\n**Krok 1: Sprawdź podstawowe cechy podzielności**\n* Ostatnia cyfra to $1$, więc $91$ nie dzieli się przez $2$ ani przez $5$.\n* Suma cyfr wynosi $9 + 1 = 10$, więc $91$ nie dzieli się przez $3$.\n\n**Krok 2: Sprawdź podzielność przez kolejne liczby pierwsze ($7, 11\\dots$)**\nDzielimy $91$ przez $7$:\n$$91 : 7 = (70 + 21) : 7 = 10 + 3 = 13$$\n\n**Wniosek:** Liczba $91$ dzieli się bez reszty przez $7$ i $13$ (oprócz $1$ i $91$), więc ma aż cztery dzielniki. Oznacza to, że **$91$ jest liczbą złożoną**.\n\n---\n\n### Przykład 2: Rozkład liczby $180$ na czynniki pierwsze\nRozłóż liczbę **$180$** na czynniki pierwsze i zapisz wynik z użyciem potęg.\n\n**Krok 1: Dzielimy kolejno przez najmniejsze liczby pierwsze**\n* $180 : \\mathbf{2} = 90$\n* $90 : \\mathbf{2} = 45$ *(dalej nie dzieli się przez $2$, sprawdzamy $3$)*\n* $45 : \\mathbf{3} = 15$\n* $15 : \\mathbf{3} = 5$ *(dalej nie dzieli się przez $3$, sprawdzamy $5$)*\n* $5 : \\mathbf{5} = 1$ *(koniec rozkładu)*\n\n**Krok 2: Zapisz wynik w postaci iloczynu (oraz za pomocą potęg)**\n$$180 = 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 = 2^2 \\cdot 3^2 \\cdot 5$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Ile jest wszystkich liczb pierwszych większych od $10$ i mniejszych od $30$?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Odrzuć wszystkie liczby parzyste oraz liczby kończące się na $5$ (czyli $15$ i $25$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprawdź pozostałe liczby nieparzyste: $11, 13, 17, 19, 21$ (dzieli się przez $3$), $23, 27$ (dzieli się przez $3$), $29$. Liczby pierwsze z tego przedziału to: $11, 13, 17, 19, 23, 29$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Jaka jest najmniejsza dwucyfrowa liczba złożona?",
+        "correctAnswere": "10",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najmniejszą liczbą dwucyfrową jest $10$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprawdź, czy $10$ ma więcej niż dwa dzielniki: dzieli się przez $1, 2, 5, 10$, więc jest liczbą złożoną."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Rozłóż liczbę $84$ na czynniki pierwsze. Ile wynosi suma wszystkich czynników pierwszych występujących w tym rozkładzie (licząc każdy tyle razy, ile występuje)?",
+        "correctAnswere": "14",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozłóż liczbę $84$ na czynniki pierwsze: $84 : 2 = 42$, $42 : 2 = 21$, $21 : 3 = 7$, $7 : 7 = 1$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozkład to $84 = 2 \\cdot 2 \\cdot 3 \\cdot 7$. Dodaj te cztery czynniki: $2 + 2 + 3 + 7$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Liczba $a$ jest zapisana w postaci rozkładu na czynniki pierwsze: $a = 2^3 \\cdot 3 \\cdot 5$. Jaka to liczba?",
+        "correctAnswere": "120",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz najpierw wartość potęgi: $2^3 = 2 \\cdot 2 \\cdot 2 = 8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż otrzymane liczby: $8 \\cdot 3 \\cdot 5$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Jaka jest największa liczba pierwsza mniejsza od $60$?",
+        "correctAnswere": "59",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprawdź pierwszą liczbę nieparzystą mniejszą od $60$, czyli $59$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Liczba $59$ nie dzieli się przez $2, 3, 5$ ani przez $7$ ($7 \\cdot 8 = 56$), więc ma tylko dwa dzielniki ($1$ i $59$)."
+          }
+        ]
+      }
+    ]
+  }
+}

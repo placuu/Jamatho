@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Liczby naturalne, całkowite i oś liczbowa",
+    "description": "System rzymski, podzielność, liczby ujemne i działania na osi liczbowej."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Cechy podzielności liczb",
+    "content": "### Dzielniki i wielokrotności\n* **Dzielnik** liczby naturalnej $a$ to taka liczba naturalna, która dzieli liczbę $a$ bez reszty (np. dzielnikami liczby $12$ są: $1, 2, 3, 4, 6, 12$).\n* **Wielokrotność** liczby $a$ powstaje przez pomnożenie jej przez kolejną liczbę naturalną (np. wielokrotnościami liczby $6$ są: $0, 6, 12, 18, 24, \\dots$).\n\n---\n\n### Cechy podzielności liczb naturalnych\nCechy podzielności pozwalają błyskawicznie sprawdzić bez pisemnego dzielenia, czy dana liczba dzieli się bez reszty przez inną:\n\n**1. Patrzymy wyłącznie na ostatnią cyfrę (cyfrę jedności):**\n* **Przez $2$:** ostatnia cyfra jest parzysta ($0, 2, 4, 6$ lub $8$).\n* **Przez $5$:** ostatnia cyfra to $0$ lub $5$.\n* **Przez $10$:** ostatnia cyfra to $0$.\n\n**2. Patrzymy na dwie ostatnie cyfry:**\n* **Przez $4$:** liczba utworzona z dwóch ostatnich cyfr dzieli się przez $4$ (lub na końcu stoją dwa zera, np. $3\\mathbf{16}$ dzieli się przez $4$, bo $16 : 4 = 4$).\n* **Przez $100$:** dwie ostatnie cyfry to zera ($00$).\n\n**3. Liczymy sumę wszystkich cyfr:**\n* **Przez $3$:** suma wszystkich cyfr tej liczby dzieli się przez $3$.\n* **Przez $9$:** suma wszystkich cyfr tej liczby dzieli się przez $9$.\n\n**ZAPAMIĘTAJ:**\nKażda liczba podzielna przez $9$ jest również podzielna przez $3$ (ale nie odwrotnie – np. $15$ dzieli się przez $3$, ale nie dzieli się przez $9$). Podobnie każda liczba podzielna przez $4$ dzieli się też przez $2$.",
+    "workedExample": "### Przykład 1: Sprawdzanie podzielności dużej liczby\nSprawdź, przez które z liczb: $2, 3, 4, 5, 9, 10$ dzieli się liczba **$4320$**.\n\n**Krok 1: Sprawdź podzielność przez $2, 5$ i $10$ (ostatnia cyfra)**\nOstatnią cyfrą liczby $432\\mathbf{0}$ jest **$0$**, więc liczba dzieli się przez **$2$**, przez **$5$** oraz przez **$10$**.\n\n**Krok 2: Sprawdź podzielność przez $4$ (dwie ostatnie cyfry)**\nDwie ostatnie cyfry tworzą liczbę **$20$**. Ponieważ $20 : 4 = 5$ (bez reszty), cała liczba $4320$ dzieli się przez **$4$**.\n\n**Krok 3: Sprawdź podzielność przez $3$ i $9$ (suma cyfr)**\nObliczamy sumę cyfr: $4 + 3 + 2 + 0 = 9$.\n* $9$ dzieli się przez $3$, więc $4320$ dzieli się przez **$3$**.\n* $9$ dzieli się przez $9$, więc $4320$ dzieli się również przez **$9$**.\n\n**Wniosek:** Liczba $4320$ dzieli się przez wszystkie wymienione dzielniki ($2, 3, 4, 5, 9, 10$).\n\n---\n\n### Przykład 2: Uzupełnianie brakującej cyfry\nJaką cyfrę należy wpisać w miejsce gwiazdki w zapisie **$52*4$**, aby powstała liczba czterocyfrowa podzielna przez $9$?\n\n**Krok 1: Oblicz sumę znanych cyfr**\n$5 + 2 + 4 = 11$\n\n**Krok 2: Dobierz cyfrę od $0$ do $9$, aby łączna suma dzieliła się przez $9$**\nNajbliższa wielokrotność liczby $9$ większa od $11$ to **$18$** (kolejna to $27$, ale wtedy musielibyśmy dodać $16$, co nie jest pojedynczą cyfrą).\n$$18 - 11 = 7$$\n\n**Wynik:** W miejsce gwiazdki należy wpisać cyfrę **$7$** (powstanie liczba $5274$).",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Ile jest wszystkich dzielników naturalnych liczby $18$?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wypisz parami liczby naturalne, których iloczyn wynosi $18$ (np. $1 \\cdot 18 = 18$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dzielniki liczby $18$ to: $1, 2, 3, 6, 9, 18$. Policz, ile ich jest."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Jaką najmniejszą cyfrę należy wpisać w miejsce znaku zapytania, aby liczba czterocyfrowa $341?$ była podzielna przez $4$?",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Liczba dzieli się przez $4$, jeśli jej dwie ostatnie cyfry tworzą liczbę podzielną przez $4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprawdź liczby dwucyfrowe zaczynające się od $1$: $10, 11, 12, 13\\dots$ Najmniejsza z nich podzielna przez $4$ to $12$, więc szukana cyfra to $2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Jaką cyfrę trzeba wstawić w miejsce gwiazdki, aby liczba $7*42$ była podzielna przez $9$?",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dodaj znane cyfry: $7 + 4 + 2 = 13$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Najbliższa wielokrotność liczby $9$ większa od $13$ to $18$. Oblicz $18 - 13$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Jaka jest największa liczba trzycyfrowa podzielna jednocześnie przez $5$ oraz przez $3$?",
+        "correctAnswere": "990",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Największa liczba trzycyfrowa podzielna przez $5$ to $995$. Sprawdź sumę jej cyfr: $9 + 9 + 5 = 23$ (nie dzieli się przez $3$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Cofnij się o $5$ w dół do kolejnej liczby podzielnej przez $5$, czyli $990$. Suma jej cyfr wynosi $9 + 9 + 0 = 18$, co dzieli się przez $3$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "W koszu znajduje się od $50$ do $65$ jabłek. Można je rozdzielić po równo zarówno między $3$ dzieci, jak i między $4$ dzieci. Ile jabłek jest w koszu?",
+        "correctAnswere": "60",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Szukana liczba musi być jednocześnie wielokrotnością liczby $3$ i liczby $4$, czyli musi dzielić się przez $12$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wypisz wielokrotności liczby $12$: $12, 24, 36, 48, 60, 72\\dots$ Jedyną liczbą z przedziału od $50$ do $65$ jest $60$."
+          }
+        ]
+      }
+    ]
+  }
+}
