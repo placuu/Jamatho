@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   FileText,
   ArrowBigRight,
+  ArrowBigLeft,
   Check,
   CheckCircle2,
   Info,
@@ -11,6 +12,7 @@ import {
 import { MathView } from '../components/MathView';
 import { LessonText } from '../components/LessonText';
 import { QuestionCategoryList } from '../components/QuestionCategoryList';
+import { TopicCategories } from '../components/TopicCategories';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { QuizDetailsPage } from './QuizDetailsPage';
 import { ProfilePage } from './ProfilePage';
@@ -69,9 +71,15 @@ const getQuizIdFromUrl = () =>
 const getQuestionCategoryIdFromUrl = () =>
   new URLSearchParams(window.location.search).get('categoryId') || null;
 
+const getTopicIdFromUrl = () =>
+  new URLSearchParams(window.location.search).get('topicId') || null;
+
 const getActiveNavFromUrl = (): DashboardNavItem => {
   const searchParams = new URLSearchParams(window.location.search);
   const section = searchParams.get('section');
+  if (searchParams.get('topicId')) {
+    return isDashboardNavItem(section) ? section : 'tematy';
+  }
   if (searchParams.get('quizId') || searchParams.get('categoryId')) {
     return section === 'baza' ? 'baza' : 'arkusze';
   }
@@ -87,11 +95,12 @@ const setDashboardUrl = (
   section: DashboardNavItem,
   quizId: string | null,
   historyAction: 'push' | 'replace' = 'push',
-  categoryId: string | null = null
+  categoryId: string | null = null,
+  topicId: string | null = null
 ) => {
   const url = new URL(window.location.href);
 
-  if (section === 'pulpit') {
+  if (section === 'pulpit' && !topicId) {
     url.searchParams.delete('section');
   } else {
     url.searchParams.set('section', section);
@@ -107,6 +116,12 @@ const setDashboardUrl = (
     url.searchParams.set('categoryId', categoryId);
   } else {
     url.searchParams.delete('categoryId');
+  }
+
+  if (topicId) {
+    url.searchParams.set('topicId', topicId);
+  } else {
+    url.searchParams.delete('topicId');
   }
 
   const historyUrl = `${url.pathname}${url.search}${url.hash}`;
@@ -132,18 +147,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     selectedQuizId,
     selectedQuestionCategoryId,
   });
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setSelectedQuizId(getQuizIdFromUrl());
-      setSelectedQuestionCategoryId(getQuestionCategoryIdFromUrl());
-      setActiveNav(getActiveNavFromUrl());
-      setShowProfile(false);
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
 
   useEffect(() => {
     if (
@@ -283,7 +286,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     };
   }, []);
 
-  const visibleCategories = categories.slice(0, 3);
   const activeQuizType =
     activeNav === 'baza' ? 'QUESTION_BANK' : 'FULL_EXAM';
   const quizzesForSection = quizzes.filter(
@@ -401,40 +403,92 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     setSelectedQuestionCategoryId(null);
   };
 
-  const handleOpenCategory = async (category: Category) => {
-    const requestId = ++categoryLessonsRequest.current;
-    ++lessonRequest.current;
-    setSelectedCategory(category);
-    setSelectedLessonId(null);
-    setSelectedLesson(null);
-    setLessonDetailsError(null);
-    setLessonCompletion(null);
-    setLessonCompletionError(null);
-    setPracticeAnswers({});
-    setCheckedPractice({});
-    setRevealedHintCounts({});
+  const handleOpenCategory = useCallback(
+    async (category: Category, updateHistory = true) => {
+      if (updateHistory) {
+        setDashboardUrl(activeNav, null, 'push', null, category.id);
+      }
+
+      const requestId = ++categoryLessonsRequest.current;
+      ++lessonRequest.current;
+      setSelectedCategory(category);
+      setSelectedLessonId(null);
+      setSelectedLesson(null);
+      setLessonDetailsError(null);
+      setLessonCompletion(null);
+      setLessonCompletionError(null);
+      setPracticeAnswers({});
+      setCheckedPractice({});
+      setRevealedHintCounts({});
+      setCategoryLessons([]);
+      setCategoryLessonsError(null);
+      setIsLoadingCategoryLessons(true);
+
+      try {
+        const lessons = await categoriesService.getLessonsByCategory(category.id);
+        if (requestId === categoryLessonsRequest.current) {
+          setCategoryLessons(lessons);
+        }
+      } catch (err) {
+        if (requestId === categoryLessonsRequest.current) {
+          setCategoryLessonsError(
+            err instanceof Error
+              ? err.message
+              : 'Nie udało się pobrać lekcji dla wybranego tematu.'
+          );
+        }
+      } finally {
+        if (requestId === categoryLessonsRequest.current) {
+          setIsLoadingCategoryLessons(false);
+        }
+      }
+    },
+    [activeNav]
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setSelectedQuizId(getQuizIdFromUrl());
+      setSelectedQuestionCategoryId(getQuestionCategoryIdFromUrl());
+      setActiveNav(getActiveNavFromUrl());
+      setShowProfile(false);
+
+      const topicId = getTopicIdFromUrl();
+      const category = categories.find((item) => item.id === topicId);
+      if (category) {
+        void handleOpenCategory(category, false);
+        return;
+      }
+
+      ++categoryLessonsRequest.current;
+      ++lessonRequest.current;
+      setSelectedCategory(null);
+      setCategoryLessons([]);
+      setCategoryLessonsError(null);
+      setIsLoadingCategoryLessons(false);
+      setSelectedLessonId(null);
+      setSelectedLesson(null);
+      setLessonDetailsError(null);
+      setLessonCompletion(null);
+      setLessonCompletionError(null);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [categories, handleOpenCategory]);
+
+  const handleBackToTopicList = () => {
+    if (getTopicIdFromUrl()) {
+      window.history.back();
+      return;
+    }
+
+    ++categoryLessonsRequest.current;
+    setSelectedCategory(null);
     setCategoryLessons([]);
     setCategoryLessonsError(null);
-    setIsLoadingCategoryLessons(true);
-
-    try {
-      const lessons = await categoriesService.getLessonsByCategory(category.id);
-      if (requestId === categoryLessonsRequest.current) {
-        setCategoryLessons(lessons);
-      }
-    } catch (err) {
-      if (requestId === categoryLessonsRequest.current) {
-        setCategoryLessonsError(
-          err instanceof Error
-            ? err.message
-            : 'Nie udało się pobrać lekcji dla wybranego tematu.'
-        );
-      }
-    } finally {
-      if (requestId === categoryLessonsRequest.current) {
-        setIsLoadingCategoryLessons(false);
-      }
-    }
+    setIsLoadingCategoryLessons(false);
+    setDashboardUrl(activeNav, null, 'replace');
   };
 
   const handleOpenLesson = async (lesson: LessonCard) => {
@@ -576,38 +630,36 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       ) : (
       <div>
           {selectedCategory ? (
-            <div className="mb-6 flex flex-col justify-between gap-4 rounded-3xl border-[3px] border-ink bg-brand p-6 text-white shadow-pop-lg sm:flex-row sm:items-center">
-              <div>
-                <h1 className="font-display text-2xl font-extrabold text-white">
-                  {selectedLesson?.title ??
-                    (selectedLessonId
-                      ? 'Ładowanie lekcji…'
-                      : `Lekcje: ${selectedCategory.name}`)}
-                </h1>
-                {selectedCategory.description && (
-                  <p className="mt-2 text-sm font-bold text-blue-100">
-                    {selectedCategory.description}
-                  </p>
-                )}
-              </div>
+            <div className="mb-6 space-y-4">
               <button
                 type="button"
                 onClick={() => {
                   if (selectedLessonId) {
                     handleBackToLessons();
                   } else {
-                    ++categoryLessonsRequest.current;
-                    setSelectedCategory(null);
-                    setCategoryLessons([]);
-                    setCategoryLessonsError(null);
-                    setIsLoadingCategoryLessons(false);
+                    handleBackToTopicList();
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-ink bg-white px-4 py-2 text-sm font-extrabold text-ink shadow-pop-sm hover:bg-paper cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-2.5 text-sm font-extrabold text-ink shadow-pop-sm transition-colors hover:bg-paper"
               >
+                <ArrowBigLeft className="h-4 w-4 fill-current" />
                 {selectedLessonId ? 'Wróć do lekcji' : 'Wróć do tematów'}
-                <ArrowBigRight className="w-4 h-4 fill-current" />
               </button>
+              <div className="flex flex-col justify-between gap-4 rounded-3xl border-[3px] border-ink bg-brand p-6 text-white shadow-pop-lg sm:flex-row sm:items-center">
+                <div>
+                  <h1 className="font-display text-2xl font-extrabold text-white">
+                    {selectedLesson?.title ??
+                      (selectedLessonId
+                        ? 'Ładowanie lekcji…'
+                        : `Lekcje: ${selectedCategory.name}`)}
+                  </h1>
+                  {selectedCategory.description && (
+                    <p className="mt-2 text-sm font-bold text-blue-100">
+                      {selectedCategory.description}
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           ) : isDashboard ? (
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
@@ -961,140 +1013,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
                   onSelectCategory={handleOpenCategory}
                 />
               ) : isDashboard ? (
-              <section>
-                <div className="flex items-end justify-between mb-4">
-                  <div>
-                    <h2 className="font-display text-xl font-extrabold text-ink">
-                      Twoje tematy
-                    </h2>
-                    <p className="text-xs font-bold text-content-secondary">
-                      Wszystko, czego potrzebujesz na egzaminie. Krok po kroku.
-                    </p>
-                  </div>
-                  
-                </div>
-
-                {isLoadingCategories ? (
-                  <div
-                    className={
-                      isTopicsPage
-                        ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6'
-                        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
-                    }
-                  >
-                    {Array.from({ length: 3 }, (_, index) => index + 1).map((n) => (
-                      <div
-                        key={n}
-                        className="h-36 bg-white/70 rounded-2xl border-[2.5px] border-ink/20 animate-pulse"
-                      />
-                    ))}
-                  </div>
-                ) : categoriesError ? (
-                  <div className="p-4 rounded-2xl bg-red-50 border-2 border-red-400 text-xs font-extrabold text-red-700">
-                    {categoriesError}
-                  </div>
-                ) : categories.length === 0 ? (
-                  <div className="p-6 rounded-2xl bg-white border-[2.5px] border-ink shadow-pop-sm text-center text-xs font-bold text-content-secondary">
-                    Brak tematów do wyświetlenia.
-                  </div>
-                ) : (
-                  <div
-                    className={
-                      isTopicsPage
-                        ? 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6'
-                        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
-                    }
-                  >
-                    {visibleCategories.map((category, index) => {
-                      const percent =
-                        category.lessonsCount > 0
-                          ? Math.round(
-                              (category.completedLessons / category.lessonsCount) * 100
-                            )
-                          : 0;
-
-                      const isCompleted =
-                        category.lessonsCount > 0 &&
-                        category.completedLessons >= category.lessonsCount;
-                      const isActive =
-                        !isCompleted && category.completedLessons > 0;
-
-                      return (
-                        <div
-                          key={category.id}
-                          className={`bg-white rounded-2xl border-[2.5px] p-4 flex flex-col justify-between transition-all hover:-translate-y-1 cursor-pointer ${
-                            isActive
-                              ? 'border-brand shadow-[4px_4px_0_0_#3157D5]'
-                              : 'border-ink shadow-pop-sm'
-                          }`}
-                          onClick={() => handleOpenCategory(category)}
-                        >
-                          <div>
-                            <div className="flex items-start justify-between gap-2">
-                              <span
-                                className={`w-8 h-8 rounded-xl border-2 border-ink flex items-center justify-center font-display font-extrabold text-sm ${
-                                  isCompleted
-                                    ? 'bg-mint text-ink'
-                                    : isActive
-                                    ? 'bg-brand text-white'
-                                    : 'bg-paper text-ink'
-                                }`}
-                              >
-                                {index + 1}
-                              </span>
-
-                              {isCompleted ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold bg-mint/40 text-ink border border-ink px-2 py-0.5 rounded-full">
-                                  <Check className="w-3 h-3 stroke-3" />
-                                  Ukończono
-                                </span>
-                              ) : isActive ? (
-                                <span className="text-[11px] font-extrabold bg-brand-light text-brand border border-brand px-2.5 py-0.5 rounded-full">
-                                  W trakcie
-                                </span>
-                              ) : (
-                                <span className="text-[11px] font-extrabold bg-paper text-content-secondary border border-border-light px-2.5 py-0.5 rounded-full">
-                                 Rozpocznij
-                                </span>
-                              )}
-                            </div>
-
-                            <h3
-                              className="font-display font-extrabold text-ink mt-3.5 leading-snug text-base"
-                            >
-                              {category.name}
-                            </h3>
-                            {category.description && (
-                              <p className="text-xs font-semibold text-content-secondary mt-1 line-clamp-1">
-                                {category.description}
-                              </p>
-                            )}
-                          </div>
-
-                          <div className="mt-5">
-                            <div className="flex items-center justify-between text-xs font-extrabold mb-1.5">
-                              <span className="text-content-secondary">
-                                {category.completedLessons} z {category.lessonsCount} lekcji
-                              </span>
-                              <span className={isCompleted ? 'text-emerald-700' : 'text-ink'}>
-                                {percent}%
-                              </span>
-                            </div>
-                            <div className="w-full h-2.5 bg-paper rounded-full border border-ink overflow-hidden">
-                              <div
-                                className={`h-full rounded-full transition-all duration-300 ${
-                                  isCompleted ? 'bg-mint' : 'bg-brand'
-                                }`}
-                                style={{ width: `${percent}%` }}
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
+                <TopicCategories
+                  categories={categories.slice(0, 3)}
+                  isLoading={isLoadingCategories}
+                  error={categoriesError}
+                  variant="compact"
+                  onSelectCategory={handleOpenCategory}
+                />
               ) : null}
 {isDashboard && (
                 <section>
