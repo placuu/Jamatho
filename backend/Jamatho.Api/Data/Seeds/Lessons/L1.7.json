@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Liczby naturalne, całkowite i oś liczbowa",
+    "description": "System rzymski, podzielność, liczby ujemne i działania na osi liczbowej."
+  },
+  "lesson": {
+    "orderIndex": 7,
+    "title": "NWD i NWW w praktyce",
+    "content": "### Największy wspólny dzielnik (NWD)\n**NWD($a, b$)** to największa liczba naturalna, która dzieli bez reszty zarówno liczbę $a$, jak i liczbę $b$.\n\n**Jak obliczyć NWD za pomocą rozkładu na czynniki pierwsze?**\n1. Rozłóż obie liczby na czynniki pierwsze.\n2. Zaznacz czynniki, które **powtarzają się w obu rozkładach** (wspólne pary).\n3. Pomnóż zaznaczone wspólne czynniki z **jednego** rozkładu.\n*(Jeśli liczby nie mają żadnych wspólnych czynników pierwszych – np. $8$ i $15$ – nazywamy je **liczbami względnie pierwszymi**, a ich $\\text{NWD} = 1$).* \n\n---\n\n### Najmniejsza wspólna wielokrotność (NWW)\n**NWW($a, b$)** to najmniejsza dodatnia liczba naturalna, która dzieli się bez reszty zarówno przez $a$, jak i przez $b$.\n\n**Jak obliczyć NWW za pomocą rozkładu na czynniki pierwsze?**\n1. Rozłóż obie liczby na czynniki pierwsze i zaznacz wspólne pary (tak jak przy NWD).\n2. Weź **wszystkie** czynniki pierwszej liczby i domnóż przez te czynniki drugiej liczby, które **nie miały pary**.\n\n**ZAPAMIĘTAJ (Kiedy stosować NWD, a kiedy NWW w zadaniach tekstowych?):**\n* **Szukasz NWD**, gdy coś **dzielisz, tniesz lub pakujesz** na jak największe równe części bez reszty (np. tworzenie identycznych paczek ze słodyczy, cięcie prostokąta na największe jednakowe kwadraty).\n* **Szukasz NWW**, gdy coś **powtarza się cyklicznie** i pytasz, kiedy znowu spotka się w jednym momencie (np. odjazdy autobusów z przystanku, wspólne spotkania co kilka dni, układanie z klocków dwóch wież tej samej wysokości).",
+    "workedExample": "### Przykład 1: Wyznaczanie NWD i NWW liczb $36$ i $48$\nOblicz $\\text{NWD}(36, 48)$ oraz $\\text{NWW}(36, 48)$.\n\n**Krok 1: Rozłóż obie liczby na czynniki pierwsze**\n* $36 = \\mathbf{2} \\cdot \\mathbf{2} \\cdot \\mathbf{3} \\cdot 3$\n* $48 = \\mathbf{2} \\cdot \\mathbf{2} \\cdot 2 \\cdot 2 \\cdot \\mathbf{3}$\n\n**Krok 2: Wskaż wspólne czynniki i oblicz NWD**\nW obu rozkładach powtarzają się dwie dwójki i jedna trójka:\n$$\\text{NWD}(36, 48) = 2 \\cdot 2 \\cdot 3 = 12$$\n\n**Krok 3: Oblicz NWW**\nBierzemy cały rozkład liczby $36$ i dopisujemy brakujące czynniki z liczby $48$ (czyli dwie pozostałe dwójki):\n$$\\text{NWW}(36, 48) = (2 \\cdot 2 \\cdot 3 \\cdot 3) \\cdot 2 \\cdot 2 = 36 \\cdot 4 = 144$$\n\n---\n\n### Przykład 2: Zadanie tekstowe (spotkanie autobusów)\nZ pętli o godzinie $8:00$ jednocześnie odjechały dwa autobusy: linii A (kursuje co $15$ minut) oraz linii B (kursuje co $20$ minut). O której godzinie oba autobusy ponownie odjadą razem z pętli?\n\n**Krok 1: Rozpoznaj metodę**\nAutobusy odjeżdżają cyklicznie co pewien czas – szukamy wspólnego momentu ponownego spotkania, więc obliczamy **NWW($15, 20$)**.\n\n**Krok 2: Oblicz $\\text{NWW}(15, 20)$**\n* $15 = 3 \\cdot \\mathbf{5}$\n* $20 = 2 \\cdot 2 \\cdot \\mathbf{5}$\n* Wspólny czynnik to $5$, więc $\\text{NWW}(15, 20) = 3 \\cdot 5 \\cdot 2 \\cdot 2 = 60$ minut.\n\n**Krok 3: Podaj odpowiedź**\n$60$ minut to $1$ godzina. Skoro odjechały razem o $8:00$, ponownie spotkają się na pętli o godzinie **$9:00$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz największy wspólny dzielnik liczb $42$ i $70$, czyli $\\text{NWD}(42, 70)$.",
+        "correctAnswere": "14",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozłóż obie liczby na czynniki pierwsze: $42 = 2 \\cdot 3 \\cdot 7$ oraz $70 = 2 \\cdot 5 \\cdot 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wspólne czynniki w obu rozkładach to $2$ i $7$. Pomnóż je przez siebie."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz najmniejszą wspólną wielokrotność liczb $24$ i $36$, czyli $\\text{NWW}(24, 36)$.",
+        "correctAnswere": "72",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozłóż liczby: $24 = 2 \\cdot 2 \\cdot 2 \\cdot 3$ oraz $36 = 2 \\cdot 2 \\cdot 3 \\cdot 3$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Do całego rozkładu liczby $24$ dopisz brakującą trójkę z liczby $36$: $24 \\cdot 3$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Kwiaciarka ma $45$ czerwonych róż i $60$ białych róż. Chce z nich ułożyć jak najwięcej identycznych bukietów (wykorzystując wszystkie kwiaty). Ile bukietów powstanie?",
+        "correctAnswere": "15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dzielimy kwiaty na jak największą liczbę jednakowych zestawów – szukamy więc $\\text{NWD}(45, 60)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozłóż liczby: $45 = 3 \\cdot 3 \\cdot 5$ oraz $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$. Wspólne czynniki to $3$ i $5$, więc $3 \\cdot 5 = 15$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Marek biega co $4$ dni, a Kasia co $6$ dni. Dziś oboje byli na treningu. Za ile dni ponownie spotkają się na bieżni?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Treningi powtarzają się cyklicznie – musisz obliczyć $\\text{NWW}(4, 6)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Kolejne wielokrotności liczby $6$ to: $6, 12, 18\\dots$ Liczba $12$ dzieli się również przez $4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Prostokątny arkusz papieru ma wymiary $30\\text{ cm}$ na $42\\text{ cm}$. Chcemy go pociąć bez reszty na jak największe jednakowe kwadraty. Ile takich kwadratów otrzymamy?",
+        "correctAnswere": "35",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw znajdź długość boku największego kwadratu, obliczając $\\text{NWD}(30, 42) = 6\\text{ cm}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz, ile kwadratów zmieści się wzdłuż każdego boku: $30 : 6 = 5$ oraz $42 : 6 = 7$. Pomnóż te wartości: $5 \\cdot 7$."
+          }
+        ]
+      }
+    ]
+  }
+}

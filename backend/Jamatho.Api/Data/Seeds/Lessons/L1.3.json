@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Liczby naturalne, całkowite i oś liczbowa",
+    "description": "System rzymski, podzielność, liczby ujemne i działania na osi liczbowej."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Kolejność wykonywania działań",
+    "content": "### Hierarchia wykonywania działań\nGdy w jednym wyrażeniu występuje kilka różnych działań, wykonujemy je w ściśle ustalonej kolejności – od najważniejszych do tych o najniższym priorytecie:\n1. **Działania w nawiasach** – zaczynamy zawsze od nawiasów najbardziej wewnętrznych (zwykłych, potem kwadratowych).\n2. **Potęgowanie** – obliczamy wartości potęg przed mnożeniem i dzieleniem.\n3. **Mnożenie i dzielenie** – są równorzędne, więc wykonujemy je **od lewej do prawej** (w takiej kolejności, w jakiej są zapisane).\n4. **Dodawanie i odejmowanie** – również są równorzędne i wykonujemy je **od lewej do prawej**.\n\n**ZAPAMIĘTAJ (Pułapka kolejności od lewej do prawej):**\nMnożenie **nie ma** pierwszeństwa przed dzieleniem, a dodawanie **nie ma** pierwszeństwa przed odejmowaniem! W działaniu $24 : 6 \\cdot 2$ najpierw dzielimy ($24 : 6 = 4$), a dopiero potem mnożymy ($4 \\cdot 2 = 8$). Gdybyśmy najpierw pomnożyli, otrzymalibyśmy błędny wynik $2$.\n\n---\n\n### Szacowanie wyników działań\nSzacowanie polega na szybkim określeniu przybliżonego wyniku bez wykonywania żmudnych obliczeń pisemnych. Przydaje się na egzaminie do sprawdzania, czy otrzymany wynik ma sens:\n* Zastępujemy liczby ich bliskimi zaokrągleniami (np. do pełnych dziesiątek lub setek).\n* Przykład: $49 \\cdot 21 \\approx 50 \\cdot 20 = 1000$. Jeśli w obliczeniach wyjdzie Ci $1029$, wynik jest bardzo wiarygodny. Jeśli wyjdzie $10\\,290$ – od razu widzisz, że wkradł się błąd o jedno zero.",
+    "workedExample": "### Przykład 1: Wyrażenie z nawiasami i potęgą\nOblicz wartość wyrażenia: $40 - [3 \\cdot (2 + 4^2 : 8) - 5]$\n\n**Krok 1: Oblicz potęgę wewnątrz nawiasu okrągłego**\n$4^2 = 16$, więc wyrażenie przyjmuje postać:\n$40 - [3 \\cdot (2 + 16 : 8) - 5]$\n\n**Krok 2: Dokończ obliczenia w nawiasie okrągłym (dzielenie przed dodawaniem)**\n$16 : 8 = 2$, a następnie $2 + 2 = 4$:\n$40 - [3 \\cdot 4 - 5]$\n\n**Krok 3: Wykonaj działania w nawiasie kwadratowym (mnożenie przed odejmowaniem)**\n$3 \\cdot 4 = 12$, a następnie $12 - 5 = 7$:\n$40 - 7$\n\n**Krok 4: Wykonaj ostatnie odejmowanie**\n$40 - 7 =$ **$33$**.\n\n---\n\n### Przykład 2: Szacowanie kosztu zakupów\nKasia kupiła $4$ książki po $39\\text{ zł}$ każda oraz plecak za $118\\text{ zł}$. Oszacuj, czy na zakupy wystarczy jej banknot $300\\text{ zł}$.\n\n**Krok 1: Zaokrąglij ceny do pełnych dziesiątek**\n* $39\\text{ zł} \\approx 40\\text{ zł}$\n* $118\\text{ zł} \\approx 120\\text{ zł}$\n\n**Krok 2: Oblicz przybliżoną sumę**\n$4 \\cdot 40 + 120 = 160 + 120 = 280\\text{ zł}$\n\n**Krok 3: Wyciągnij wniosek**\nKwota $280\\text{ zł}$ jest mniejsza od $300\\text{ zł}$ (co więcej, zaokrąglaliśmy w górę, więc faktyczny rachunek jest jeszcze niższy – wynosi $274\\text{ zł}$). Banknot $300\\text{ zł}$ na pewno wystarczy.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia: $36 : 6 \\cdot 3 + 2^3$",
+        "correctAnswere": "26",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw oblicz potęgę: $2^3 = 2 \\cdot 2 \\cdot 2 = 8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dzielenie i mnożenie wykonaj od lewej do prawej: najpierw $36 : 6 = 6$, potem $6 \\cdot 3 = 18$, a na końcu dodaj $8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz: $50 - 2 \\cdot (15 - 3^2) + 4$",
+        "correctAnswere": "42",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wewnątrz nawiasu najpierw oblicz potęgę $3^2 = 9$, a potem odejmij ją od $15$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Po obliczeniu nawiasu ($6$) wykonaj mnożenie $2 \\cdot 6 = 12$. Następnie wykonaj odejmowanie i dodawanie od lewej do prawej: $50 - 12 + 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $[100 - (24 + 16) : 5] : 4$",
+        "correctAnswere": "23",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zacznij od nawiasu okrągłego: $24 + 16 = 40$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wewnątrz nawiasu kwadratowego podziel $40 : 5 = 8$, a następnie odejmij $100 - 8 = 92$. Na koniec podziel $92 : 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oszacuj iloczyn $198 \\cdot 51$, zaokrąglając pierwszy czynnik do pełnych setek, a drugi do pełnych dziesiątek.",
+        "correctAnswere": "10000",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zaokrąglij $198$ do pełnych setek ($200$) oraz $51$ do pełnych dziesiątek ($50$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż otrzymane przybliżenia: $200 \\cdot 50$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Wpisz brakującą liczbę w miejsce znaku zapytania, aby równość była prawdziwa: $5 \\cdot (? + 3) - 10 = 25$",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zastanów się, z jakiej liczby po odjęciu $10$ otrzymamy $25$. Wynik mnożenia $5 \\cdot (? + 3)$ musi wynosić $35$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skoro $5 \\cdot 7 = 35$, to wartość w nawiasie $(? + 3)$ jest równa $7$. Szukana liczba to $7 - 3$."
+          }
+        ]
+      }
+    ]
+  }
+}

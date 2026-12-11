@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Liczby naturalne, całkowite i oś liczbowa",
+    "description": "System rzymski, podzielność, liczby ujemne i działania na osi liczbowej."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Dzielenie z resztą",
+    "content": "### Na czym polega dzielenie z resztą?\nNie każdą liczbę naturalną da się podzielić bez reszty przez inną liczbę naturalną. Gdy liczba nie dzieli się dokładnie, otrzymujemy **iloraz** (część całkowitą wyniku) oraz **resztę**.\n\nZapisujemy to w następujący sposób:\n$$a : b = c \\text{ r. } r$$\ngdzie:\n* $a$ – dzielna (liczba, którą dzielimy),\n* $b$ – dzielnik (liczba, przez którą dzielimy),\n* $c$ – iloraz całkowity,\n* $r$ – reszta z dzielenia.\n\n**ZAPAMIĘTAJ (Złote zasady dzielenia z resztą):**\n1. **Reszta jest zawsze mniejsza od dzielnika:** $0 \\le r < b$. Jeśli podczas dzielenia przez $6$ wyszła Ci reszta $6$ lub $7$, oznacza to, że mieści się jeszcze jedna pełna szóstka.\n2. **Jak odtworzyć dzielną (sprawdzenie wyniku)?** Aby obliczyć liczbę $a$, pomnóż iloraz przez dzielnik i dodaj resztę:\n$$a = c \\cdot b + r$$\n\n---\n\n### Dzielenie z resztą w zadaniach tekstowych\nNa egzaminie ósmoklasisty dzielenie z resztą pojawia się bardzo często w sytuacjach praktycznych. Zwróć uwagę, czego dotyczy pytanie:\n* **Ile pełnych paczek/rzędów zapełnimy?** – odpowiedzią jest sam **iloraz** (resztę odrzucamy, np. ile pełnych pudełek po $6$ jajek zapakujemy z $38$ jajek: $38 : 6 = 6 \\text{ r. } 2 \\rightarrow$ pełnych pudełek będzie **$6$**).\n* **Ile pudełek/autobusów potrzebujemy, aby zmieścić wszystkich?** – jeśli pojawi się jakakolwiek reszta większa od zera, do ilorazu **dodajemy $1$** (np. na wycieczkę jedzie $38$ osób, a bus mieści $6$ pasażerów: $6$ busów zabierze $36$ osób, więc dla pozostałych $2$ osób potrzebny jest dodatkowy pojazd $\\rightarrow$ razem **$7$** busów).",
+    "workedExample": "### Przykład 1: Wyznaczanie dzielnej na podstawie dzielnika i reszty\nPewną liczbę naturalną podzielono przez $8$ i otrzymano iloraz równy $14$ oraz resztę $5$. Jaka to liczba?\n\n**Krok 1: Wypisz dane z treści zadania**\n* Dzielnik ($b$): $8$\n* Iloraz ($c$): $14$\n* Reszta ($r$): $5$ (sprawdzamy: $5 < 8$, więc reszta jest poprawna)\n\n**Krok 2: Zastosuj wzór na sprawdzenie dzielenia ($a = c \\cdot b + r$)**\n$$a = 14 \\cdot 8 + 5$$\n\n**Krok 3: Wykonaj obliczenia (mnożenie przed dodawaniem)**\n$14 \\cdot 8 = 112$\n$112 + 5 = 117$\nSzukana liczba to **$117$**.\n\n---\n\n### Przykład 2: Zadanie praktyczne (pakowanie książek)\nDo kartonu mieści się maksymalnie $12$ książek. Ile takich kartonów potrzeba, aby spakować wszystkie $115$ książek?\n\n**Krok 1: Wykonaj dzielenie z resztą**\nDzielimy liczbę książek przez pojemność jednego kartonu:\n$$115 : 12 = 9 \\text{ r. } 7$$\n*(ponieważ $9 \\cdot 12 = 108$, a $115 - 108 = 7$)*.\n\n**Krok 2: Zinterpretuj wynik**\n* $9$ kartonów będzie całkowicie zapełnionych ($108$ książek).\n* Zostaje jeszcze $7$ książek, które również trzeba spakować, więc potrzebujemy na nie dodatkowego kartonu.\n* Łącznie potrzeba $9 + 1 =$ **$10$ kartonów**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Jaka jest reszta z dzielenia liczby $137$ przez $9$?",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Znajdź największą wielokrotność liczby $9$, która mieści się w liczbie $137$ (np. $9 \\cdot 10 = 90$, $9 \\cdot 15 = 135$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij tę wielokrotność od dzielnej: $137 - 135$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Liczbę naturalną podzielono przez $7$, otrzymując wynik $16$ i resztę $4$. Jaka to liczba?",
+        "correctAnswere": "116",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Aby obliczyć dzielną, pomnóż wynik dzielenia (iloraz) przez dzielnik, a następnie dodaj resztę."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz wartość wyrażenia: $16 \\cdot 7 + 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "W cukierni upieczono $85$ pączków. Pakuje się je do pudełek mieszczących po $6$ sztuk. Ile pełnych pudełek można w ten sposób przygotować?",
+        "correctAnswere": "14",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel liczbę wszystkich pączków przez pojemność jednego pudełka: $85 : 6$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$85 : 6 = 14 \\text{ r. } 1$. Pytanie dotyczy wyłącznie pełnych pudełek, więc resztę pomijamy."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Na obóz sportowy wyjeżdża $142$ uczestników. Każdy domek kempingowy ma $4$ miejsca noclegowe. Ile najmniej domków trzeba zarezerwować, aby wszyscy mieli gdzie spać?",
+        "correctAnswere": "36",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wykonaj dzielenie $142 : 4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$142 : 4 = 35 \\text{ r. } 2$. Ponieważ dla $2$ osób zabraknie miejsca w $35$ domkach, trzeba doliczyć jeszcze jeden domek."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Jaka jest największa możliwa liczba naturalna, która przy dzieleniu przez $5$ daje iloraz $11$?",
+        "correctAnswere": "59",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Największa możliwa reszta przy dzieleniu przez $5$ jest o $1$ mniejsza od dzielnika, czyli wynosi $4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw największą resztę do wzoru: $11 \\cdot 5 + 4$."
+          }
+        ]
+      }
+    ]
+  }
+}
