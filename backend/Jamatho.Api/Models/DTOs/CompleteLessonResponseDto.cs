@@ -10,4 +10,9 @@
         public bool IsLevelUp { get; set; }
         public int Streak { get; set; }
     }
+
+    public class CompleteLessonRequestDto
+    {
+        public List<Guid> SolvedProblemIds { get; set; } = [];
+    }
 }

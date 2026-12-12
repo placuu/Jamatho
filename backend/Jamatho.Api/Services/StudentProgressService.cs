@@ -6,7 +6,7 @@ namespace Jamatho.Api.Services
     {
         public void UpdateStreak(Student student)
         {
-            var today = DateTime.Now;
+            var today = DateTime.UtcNow.Date;
             var lastActivity = student.LastActivityDate?.Date;
 
             if (lastActivity == today)
