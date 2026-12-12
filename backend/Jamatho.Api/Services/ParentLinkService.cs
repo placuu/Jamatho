@@ -11,6 +11,7 @@ namespace Jamatho.Api.Services
         Task<InviteCodeResponseDto> GenerateInviteCodeAsync(Guid studentId, CancellationToken cancellationToken = default);
         Task<LinkedChildDto> LinkParentWithStudentAsync(Guid parentId, string rawCode, CancellationToken cancellationToken = default);
         Task<List<LinkedChildDto>> GetLinkedChildrenAsync(Guid parentId, CancellationToken cancellationToken = default);
+        Task<List<LinkedParentDto>> GetLinkedParentsAsync(Guid studentId, CancellationToken cancellationToken = default);
     }
 
     public class ParentLinkService : IParentLinkService
@@ -172,6 +173,21 @@ namespace Jamatho.Api.Services
                     LinkedAt = ps.CreatedAt
                 })
                 .ToListAsync(cancellationToken);
+        }
+
+        public async Task<List<LinkedParentDto>> GetLinkedParentsAsync(Guid studentId, CancellationToken cancellationToken = default)
+        {
+            return await _context.ParentStudents
+                .AsNoTracking()
+                .Where(ps => ps.StudentId == studentId)
+                .OrderBy(ps => ps.CreatedAt)
+                .Select(ps => new LinkedParentDto
+                {
+                    Id = ps.Id,
+                    DisplayName = ps.Parent.DisplayName,
+                    Email = ps.Parent.Email,
+                    LinkedAt = ps.CreatedAt
+                }).ToListAsync(cancellationToken);
         }
     }
 }
