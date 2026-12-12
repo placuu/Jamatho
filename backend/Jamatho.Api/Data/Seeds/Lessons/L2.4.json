@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Ułamki zwykłe i dziesiętne",
+    "description": "Skracanie, zamiana i sprawne obliczanie działań na ułamkach oraz zadania tekstowe."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Ułamki dziesiętne – zapis i działania",
+    "content": "### Zapis, dopisywanie zer i przesuwanie przecinka\nUłamki dziesiętne mają mianowniki będące potęgami liczby $10$ ($10, 100, 1000\\dots$), zapisane bez kreski ułamkowej – za pomocą **przecinka**. Po prawej stronie przecinka znajdują się kolejno: części dziesiąte, setne, tysięczne itd.\n* **Dopisanie lub skreślenie zer na końcu ułamka dziesiętnego nie zmienia jego wartości** (np. $0{,}4 = 0{,}40 = 0{,}400$).\n* **Mnożenie przez $10, 100, 1000$:** przesuwamy przecinek w **prawo** o tyle miejsc, ile zer ma ta liczba (np. $3{,}45 \\cdot 10 = 34{,}5$; $0{,}7 \\cdot 100 = 70$).\n* **Dzielenie przez $10, 100, 1000$:** przesuwamy przecinek w **lewo** o tyle miejsc, ile zer ma ta liczba (np. $42{,}5 : 10 = 4{,}25$; $6 : 100 = 0{,}06$).\n\n---\n\n### Dodawanie i odejmowanie ułamków dziesiętnych\n* **Zasada przecinka pod przecinkiem:** przy obliczaniu pisemnym zapisujemy liczby tak, aby przecinek znajdował się dokładnie pod przecinkiem (puste miejsca na końcu po przecinku uzupełniamy zerami).\n* **Liczby ujemne:** działają te same reguły znaków co dla liczb całkowitych (np. $-2{,}4 + 1{,}9 = -0{,}5$, a $3{,}2 - (-1{,}8) = 3{,}2 + 1{,}8 = 5$).\n\n---\n\n### Mnożenie i dzielenie ułamków dziesiętnych\n* **Mnożenie:** mnożymy liczby tak, jakby nie było w nich przecinków, a w wyniku oddzielamy przecinkiem od prawej strony tyle cyfr, ile było ich łącznie po przecinku w obu czynnikach (np. $0{,}3 \\cdot 0{,}04 = 0{,}012$, bo $1 + 2 = 3$ miejsca po przecinku).\n* **ZAPAMIĘTAJ (Dzielenie przez ułamek dziesiętny):** Nie dzielimy bezpośrednio przez liczbę z przecinkiem! Najpierw **przesuwamy przecinek w prawo o tyle samo miejsc w dzielnej i w dzielniku**, aby dzielnik stał się liczbą całkowitą:\n  $$2{,}4 : 0{,}06 = 240 : 6 = 40$$\n* **Znaki:** te same znaki dają wynik dodatni ($+$), różne znaki dają wynik ujemny ($-$).",
+    "workedExample": "### Przykład 1: Dzielenie ułamków dziesiętnych (również ujemnych)\nOblicz: $-3{,}6 : 0{,}12$\n\n**Krok 1: Ustal znak wyniku**\nDzielimy liczbę ujemną przez dodatnią, więc wynik będzie **ujemny**.\n\n**Krok 2: Pozbądź się przecinka w dzielniku**\nDzielnik $0{,}12$ ma dwie cyfry po przecinku. Przesuwamy więc przecinek o **dwa miejsca w prawo** zarówno w liczbie $3{,}6$ (dopisując zero), jak i w liczbie $0{,}12$:\n$$-3{,}6 : 0{,}12 = -360 : 12$$\n\n**Krok 3: Wykonaj dzielenie liczb całkowitych**\n$$-360 : 12 = -30$$\n\n---\n\n### Przykład 2: Działania łączne na ułamkach dziesiętnych\nOblicz wartość wyrażenia: $4{,}2 - 0{,}5 \\cdot (-1{,}6) + 12{,}4 : 100$\n\n**Krok 1: Wykonaj mnożenie i dzielenie**\n* $-0{,}5 \\cdot (-1{,}6) = +0{,}8$ *(ponieważ $5 \\cdot 16 = 80$, oddzielamy dwa miejsca po przecinku: $0{,}80 = 0{,}8$, a dwa minusy dają plus)*.\n* $12{,}4 : 100 = 0{,}124$ *(przesuwamy przecinek o dwa miejsca w lewo)*.\n\n**Krok 2: Dodaj wszystkie składniki (wyrównując miejsca po przecinku)**\n$$4{,}200 + 0{,}800 + 0{,}124 = 5{,}000 + 0{,}124 = 5{,}124$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz: $12{,}4 - 3{,}75$ (wynik zapisz z przecinkiem, np. `8,65`).",
+        "correctAnswere": "8,65",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dopisz zero na końcu pierwszej liczby, aby wyrównać liczbę miejsc po przecinku: $12{,}40 - 3{,}75$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij pisemnie, pilnując przecinka pod przecinkiem: $12{,}40 - 3{,}75 = 8{,}65$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz wartość wyrażenia: $(-0{,}4) \\cdot (-0{,}08)$",
+        "correctAnswere": "0,032",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dwa minusy dają wynik dodatni. Pomnóż liczby bez przecinków: $4 \\cdot 8 = 32$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "W obu czynnikach są łącznie $1 + 2 = 3$ cyfry po przecinku. Oddziel trzy miejsca od prawej strony: $0{,}032$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz iloraz: $4{,}8 : 0{,}06$",
+        "correctAnswere": "80",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przesuń przecinek o dwa miejsca w prawo w obu liczbach, aby dzielnik stał się liczbą całkowitą: $480 : 6$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel otrzymane liczby całkowite: $480 : 6 = 80$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz: $-5{,}6 + 2{,}9 - (-1{,}7)$",
+        "correctAnswere": "-1",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zastąp odejmowanie liczby ujemnej dodawaniem: $-5{,}6 + 2{,}9 + 1{,}7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Najpierw dodaj liczby dodatnie: $2{,}9 + 1{,}7 = 4{,}6$. Następnie oblicz $-5{,}6 + 4{,}6 = -1$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Za $0{,}4\\text{ kg}$ orzechów zapłacono $14{,}40\\text{ zł}$. Ile złotych kosztuje $1\\text{ kg}$ tych orzechów?",
+        "correctAnswere": "36",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Aby obliczyć cenę za $1\\text{ kg}$, podziel kwotę przez wagę: $14{,}40 : 0{,}4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przesuń przecinek o jedno miejsce w prawo w obu liczbach: $144 : 4 = 36$."
+          }
+        ]
+      }
+    ]
+  }
+}
