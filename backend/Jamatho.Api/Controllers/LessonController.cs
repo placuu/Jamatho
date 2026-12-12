@@ -93,7 +93,7 @@ namespace Jamatho.Api.Controllers
 
         [Authorize(Roles="Student")]
         [HttpPost("{id:guid}/complete")]
-        public async Task<ActionResult<CompleteLessonResponseDto>> CompleteLesson(Guid Id, CancellationToken cancellationToken)
+        public async Task<ActionResult<CompleteLessonResponseDto>> CompleteLesson(Guid Id, [FromBody]CompleteLessonRequestDto? dto = null ,CancellationToken cancellationToken = default)
         {
             var userId = GetCurrentUserId();
 
@@ -147,8 +147,16 @@ namespace Jamatho.Api.Controllers
                 progress.CompletedAt = DateTime.UtcNow;
             }
 
-            const int lessonXp = 25;
-            bool isLevelUp = _progressService.AddXp(student, lessonXp);
+            int validSolvedCount = 0;
+
+            if(dto?.SolvedProblemIds != null && dto.SolvedProblemIds.Count > 0)
+            {
+                var validProblemIds = await _context.PracticeProblems.Where(p => p.LessonId == Id).Select(p => p.Id).ToListAsync(cancellationToken);
+                validSolvedCount = dto.SolvedProblemIds.Distinct().Count(problemId => validProblemIds.Contains(problemId));
+            }
+
+            int expEarned = 5 + (validSolvedCount * 10);
+            bool isLevelUp = _progressService.AddXp(student, expEarned);
             _progressService.UpdateStreak(student);
 
             await _context.SaveChangesAsync(cancellationToken);
@@ -157,7 +165,7 @@ namespace Jamatho.Api.Controllers
             {
                 IsCompleted = true,
                 AlreadyCompleted = false,
-                XpEarned = lessonXp,
+                XpEarned = expEarned,
                 Experience = student.Experience,
                 Level = student.Level,
                 IsLevelUp = isLevelUp,
