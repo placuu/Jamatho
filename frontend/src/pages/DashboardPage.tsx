@@ -74,6 +74,9 @@ const getQuestionCategoryIdFromUrl = () =>
 const getTopicIdFromUrl = () =>
   new URLSearchParams(window.location.search).get('topicId') || null;
 
+const isProfileFromUrl = () =>
+  new URLSearchParams(window.location.search).get('profile') === '1';
+
 const getActiveNavFromUrl = (): DashboardNavItem => {
   const searchParams = new URLSearchParams(window.location.search);
   const section = searchParams.get('section');
@@ -99,6 +102,7 @@ const setDashboardUrl = (
   topicId: string | null = null
 ) => {
   const url = new URL(window.location.href);
+  url.hash = '';
 
   if (section === 'pulpit' && !topicId) {
     url.searchParams.delete('section');
@@ -124,6 +128,8 @@ const setDashboardUrl = (
     url.searchParams.delete('topicId');
   }
 
+  url.searchParams.delete('profile');
+
   const historyUrl = `${url.pathname}${url.search}${url.hash}`;
   if (historyAction === 'replace') {
     window.history.replaceState(window.history.state, '', historyUrl);
@@ -139,7 +145,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   );
   const [selectedQuestionCategoryId, setSelectedQuestionCategoryId] =
     useState<string | null>(getQuestionCategoryIdFromUrl);
-  const [showProfile, setShowProfile] = useState(false);
+  const [showProfile, setShowProfile] = useState(isProfileFromUrl);
   const [activeNav, setActiveNav] =
     useState<DashboardNavItem>(getActiveNavFromUrl);
   const previousPage = useRef({
@@ -351,6 +357,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   };
 
   const handleOpenProfile = () => {
+    setSelectedQuizId(null);
+    setSelectedQuestionCategoryId(null);
+    setSelectedCategory(null);
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('section');
+    url.searchParams.delete('quizId');
+    url.searchParams.delete('categoryId');
+    url.searchParams.delete('topicId');
+    url.searchParams.set('profile', '1');
+    url.hash = '';
+    window.history.pushState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
     setShowProfile(true);
   };
 
@@ -375,6 +394,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   };
 
   const handleCloseProfile = () => {
+    setDashboardUrl('pulpit', null);
     setShowProfile(false);
   };
 
@@ -451,7 +471,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       setSelectedQuizId(getQuizIdFromUrl());
       setSelectedQuestionCategoryId(getQuestionCategoryIdFromUrl());
       setActiveNav(getActiveNavFromUrl());
-      setShowProfile(false);
+      setShowProfile(isProfileFromUrl());
 
       const topicId = getTopicIdFromUrl();
       const category = categories.find((item) => item.id === topicId);
