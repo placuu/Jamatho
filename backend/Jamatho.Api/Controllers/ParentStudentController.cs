@@ -76,5 +76,19 @@ namespace Jamatho.Api.Controllers
             var children = await _parentLinkService.GetLinkedChildrenAsync(parentId, cancellationToken);
             return Ok(children);
         }
+
+        [HttpGet("parents")]
+        [Authorize(Roles = "Student")]
+        public async Task<ActionResult<List<LinkedParentDto>>> GetLinkedParents(CancellationToken cancellationToken)
+        {
+            var studentId = GetCurrentUserId();
+            if(studentId == Guid.Empty)
+            {
+                return Unauthorized();
+            }
+
+            var parent = await _parentLinkService.GetLinkedParentsAsync(studentId, cancellationToken);
+            return Ok(parent);
+        }
     }
 }
