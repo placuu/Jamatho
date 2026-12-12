@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Ułamki zwykłe i dziesiętne",
+    "description": "Skracanie, zamiana i sprawne obliczanie działań na ułamkach oraz zadania tekstowe."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Mnożenie i dzielenie ułamków zwykłych",
+    "content": "### Mnożenie ułamków i skracanie „na krzyż”\nAby pomnożyć dwa ułamki zwykłe, mnożymy **licznik przez licznik** oraz **mianownik przez mianownik**:\n$$\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{a \\cdot c}{b \\cdot d}$$\n\n**Złote zasady przed mnożeniem:**\n1. **Zamień liczby mieszane na ułamki niewłaściwe** – nigdy nie mnożymy osobno całości i osobno ułamków! (np. $2\\frac{1}{3} = \\frac{7}{3}$).\n2. **Skracaj przed mnożeniem (tzw. skracanie na krzyż):** zanim pomnożysz liczby, sprawdź, czy którykolwiek licznik dzieli się przez ten sam dzielnik co którykolwiek mianownik. Dzięki temu unikniesz rachunków na ogromnych liczbach.\n3. **Obliczanie ułamka danej liczby:** aby obliczyć np. $\\frac{3}{5}$ z liczby $40$, po prostu mnożymy ułamek przez tę liczbę: $\\frac{3}{5} \\cdot 40 = \\frac{3 \\cdot 40}{5} = 3 \\cdot 8 = 24$.\n\n---\n\n### Odwrotność liczby i dzielenie ułamków\n* **Odwrotność liczby** powstaje przez zamianę licznika z mianownikiem (np. odwrotnością $\\frac{3}{4}$ jest $\\frac{4}{3}$, odwrotnością $5 = \\frac{5}{1}$ jest $\\frac{1}{5}$, a odwrotnością $-2\\frac{1}{2} = -\\frac{5}{2}$ jest $-\\frac{2}{5}$). Iloczyn liczby i jej odwrotności zawsze wynosi $1$. Liczba $0$ nie ma odwrotności!\n* **Dzielenie to mnożenie przez odwrotność dzielnika:**\n  $$\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}$$\n  *(Pamiętaj: odwracamy zawsze **drugi** ułamek – dzielnik, nigdy pierwszy!)*\n\n---\n\n### Znaki przy mnożeniu i dzieleniu ułamków\nObowiązuje identyczna zasada jak dla liczb całkowitych:\n* **Te same znaki dają wynik DODATNI:** np. $\\left(-\\frac{2}{3}\\right) \\cdot \\left(-\\frac{3}{4}\\right) = +\\frac{1}{2}$.\n* **Różne znaki dają wynik UJEMNY:** np. $\\left(-\\frac{4}{5}\\right) : \\frac{2}{5} = -\\frac{4}{5} \\cdot \\frac{5}{2} = -2$.",
+    "workedExample": "### Przykład 1: Mnożenie liczb mieszanych ze skracaniem\nOblicz: $-2\\frac{2}{5} \\cdot 1\\frac{7}{8}$\n\n**Krok 1: Ustal znak wyniku i zamień liczby mieszane na ułamki niewłaściwe**\nMnożymy liczbę ujemną przez dodatnią, więc wynik będzie **ujemny**.\n* $2\\frac{2}{5} = \\frac{2 \\cdot 5 + 2}{5} = \\frac{12}{5}$\n* $1\\frac{7}{8} = \\frac{1 \\cdot 8 + 7}{8} = \\frac{15}{8}$\nMamy więc: $-\\frac{12}{5} \\cdot \\frac{15}{8}$.\n\n**Krok 2: Skróć liczniki z mianownikami**\n* Licznik $12$ i mianownik $8$ dzielimy przez $4$ (zostaje $3$ oraz $2$).\n* Licznik $15$ i mianownik $5$ dzielimy przez $5$ (zostaje $3$ oraz $1$).\n$$-\\frac{12}{5} \\cdot \\frac{15}{8} = -\\frac{3}{1} \\cdot \\frac{3}{2}$$\n\n**Krok 3: Pomnóż i wyłącz całości**\n$$-\\frac{3 \\cdot 3}{1 \\cdot 2} = -\\frac{9}{2} = -4\\frac{1}{2}$$\n\n---\n\n### Przykład 2: Dzielenie ułamków zwykłych\nOblicz: $\\left(-1\\frac{1}{6}\\right) : \\left(-2\\frac{1}{3}\\right)$\n\n**Krok 1: Ustal znak i zamień na ułamki niewłaściwe**\nDzielimy dwie liczby ujemne, więc wynik będzie **dodatni**.\n$$\\frac{7}{6} : \\frac{7}{3}$$\n\n**Krok 2: Zamień dzielenie na mnożenie przez odwrotność drugiego ułamka**\n$$\\frac{7}{6} \\cdot \\frac{3}{7}$$\n\n**Krok 3: Skróć i oblicz wynik**\nSiódemki skracają się do $1$, a $3$ i $6$ skracają się przez $3$ (zostaje $1$ i $2$):\n$$\\frac{1}{2} \\cdot \\frac{1}{1} = \\frac{1}{2}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz i zapisz wynik w postaci ułamka nieskracalnego: $\\frac{8}{15} \\cdot \\frac{25}{12}$",
+        "correctAnswere": "10/9",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Skróć na krzyż przed mnożeniem: $8$ i $12$ podziel przez $4$ (zostanie $2$ i $3$), a $25$ i $15$ podziel przez $5$ (zostanie $5$ i $3$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż skrócone liczniki i mianowniki: $\\frac{2 \\cdot 5}{3 \\cdot 3} = \\frac{10}{9}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Jaka jest odwrotność liczby $-3\\frac{1}{4}$? Zapisz wynik jako ułamek zwykły (np. `-4/13`).",
+        "correctAnswere": "-4/13",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw zamień liczbę mieszaną na ułamek niewłaściwy: $-3\\frac{1}{4} = -\\frac{13}{4}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zamień miejscami licznik z mianownikiem, zachowując znak minus: $-\\frac{4}{13}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $\\left(-\\frac{9}{14}\\right) : \\frac{3}{7}$",
+        "correctAnswere": "-3/2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień dzielenie na mnożenie przez odwrotność drugiego ułamka: $-\\frac{9}{14} \\cdot \\frac{7}{3}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skróć $9$ z $3$ (zostanie $3$ i $1$) oraz $7$ z $14$ (zostanie $1$ i $2$). Pamiętaj o znaku minus: $-\\frac{3}{2}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "W klasie liczącej $28$ uczniów dziewczęta stanowią $\\frac{4}{7}$ wszystkich uczniów. Ilu chłopców jest w tej klasie?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz liczbę dziewcząt: $\\frac{4}{7} \\cdot 28 = 4 \\cdot 4 = 16$ (lub od razu zauważ, że chłopcy stanowią $1 - \\frac{4}{7} = \\frac{3}{7}$ klasy)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij liczbę dziewcząt od wszystkich uczniów: $28 - 16 = 12$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Wstążkę o długości $4\\frac{1}{2}\\text{ m}$ pocięto na równe kawałki po $\\frac{3}{4}\\text{ m}$ każdy. Ile takich kawałków otrzymano?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel całkowitą długość wstążki przez długość jednego kawałka: $4\\frac{1}{2} : \\frac{3}{4}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zamień $4\\frac{1}{2}$ na $\\frac{9}{2}$ i pomnóż przez odwrotność dzielnika: $\\frac{9}{2} \\cdot \\frac{4}{3} = 3 \\cdot 2 = 6$."
+          }
+        ]
+      }
+    ]
+  }
+}

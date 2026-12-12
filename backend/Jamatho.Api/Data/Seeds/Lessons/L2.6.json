@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Ułamki zwykłe i dziesiętne",
+    "description": "Skracanie, zamiana i sprawne obliczanie działań na ułamkach oraz zadania tekstowe."
+  },
+  "lesson": {
+    "orderIndex": 6,
+    "title": "Działania łączne na ułamkach i zadania tekstowe",
+    "content": "### Jak łączyć ułamki zwykłe i dziesiętne w jednym działaniu?\nGdy w jednym wyrażeniu pojawiają się jednocześnie ułamki zwykłe i dziesiętne, musisz sprowadzić je do **wspólnej postaci**:\n* **Kiedy zamieniać na ułamki dziesiętne?** Tylko wtedy, gdy ułamek zwykły ma skończone rozwinięcie dziesiętne (np. $\\frac{1}{2} = 0{,}5$, $\\frac{3}{4} = 0{,}75$, $\\frac{2}{5} = 0{,}4$, $\\frac{1}{8} = 0{,}125$). Wtedy łatwo dodać je lub odjąć w pamięci.\n* **ZAPAMIĘTAJ (Złota zasada egzaminacyjna):** Jeśli w wyrażeniu występuje ułamek o rozwinięciu nieskończonym okresowym (np. $\\frac{1}{3}$, $\\frac{2}{7}$, $\\frac{5}{6}$), **zawsze zamień ułamek dziesiętny na zwykły**! Nigdy nie zaokrąglaj ułamków w trakcie obliczeń, bo otrzymasz niedokładny wynik.\n* **Wskazówka przy mnożeniu i dzieleniu:** Nawet przy skończonych ułamkach (np. $0{,}25 \\cdot \\frac{4}{9}$) często szybciej jest zamienić ułamek dziesiętny na zwykły ($\\frac{1}{4} \\cdot \\frac{4}{9} = \\frac{1}{9}$), ponieważ ułamki ładnie się skracają.\n\n---\n\n### Kolejność działań i długa kreska ułamkowa\nObowiązuje standardowa kolejność wykonywania działań:\n1. Działania w nawiasach\n2. Potęgowanie (np. $\\left(\\frac{2}{3}\\right)^2 = \\frac{2^2}{3^2} = \\frac{4}{9}$ oraz $(0{,}3)^2 = 0{,}09$)\n3. Mnożenie i dzielenie (od lewej do prawej)\n4. Dodawanie i odejmowanie (od lewej do prawej)\n\n**Uważaj na długą kreskę ułamkową:** Długa kreska ułamkowa zastępuje znak dzielenia i działa jak nawias – najpierw obliczamy oddzielnie cały licznik oraz cały mianownik, a na samym końcu dzielimy wynik z licznika przez wynik z mianownika:\n$$\\frac{a + b}{c - d} = (a + b) : (c - d)$$",
+    "workedExample": "### Przykład 1: Wyrażenie łączące oba rodzaje ułamków\nOblicz wartość wyrażenia: $\\left(1{,}2 - \\frac{2}{3}\\right) : 0{,}8 + \\left(-\\frac{1}{2}\\right)^2$\n\n**Krok 1: Zamień ułamki dziesiętne na zwykłe (ze względu na $\\frac{2}{3}$)**\n* $1{,}2 = 1\\frac{2}{10} = 1\\frac{1}{5} = \\frac{6}{5}$\n* $0{,}8 = \\frac{8}{10} = \\frac{4}{5}$\nWyrażenie ma postać: $\\left(\\frac{6}{5} - \\frac{2}{3}\\right) : \\frac{4}{5} + \\left(-\\frac{1}{2}\\right)^2$\n\n**Krok 2: Wykonaj odejmowanie w nawiasie oraz potęgowanie**\n* W nawiasie sprowadzamy do wspólnego mianownika $15$: $\\frac{18}{15} - \\frac{10}{15} = \\frac{8}{15}$\n* Potęga (minus podniesiony do kwadratu daje plus): $\\left(-\\frac{1}{2}\\right)^2 = \\frac{1}{4}$\nOtrzymujemy: $\\frac{8}{15} : \\frac{4}{5} + \\frac{1}{4}$\n\n**Krok 3: Wykonaj dzielenie (mnożenie przez odwrotność), a na końcu dodawanie**\n* $\\frac{8}{15} \\cdot \\frac{5}{4} = \\frac{2}{3} \\cdot \\frac{1}{1} = \\frac{2}{3}$\n* $\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$\n\n---\n\n### Przykład 2: Zadanie tekstowe z ułamkami\nKasia miała $120\\text{ zł}$ oszczędności. Najpierw wydała $0{,}3$ tej kwoty na książkę, a następnie $\\frac{3}{7}$ **pozostałych** pieniędzy przeznaczyła na prezent dla brata. Ile złotych zostało Kasi?\n\n**Krok 1: Oblicz koszt książki i kwotę, która została po pierwszym zakupie**\n* Koszt książki: $0{,}3 \\cdot 120 = 36\\text{ zł}$\n* Pozostała kwota: $120 - 36 = 84\\text{ zł}$\n\n**Krok 2: Oblicz koszt prezentu z pozostałej kwoty ($84\\text{ zł}$)**\n$$\\frac{3}{7} \\cdot 84 = 3 \\cdot 12 = 36\\text{ zł}$$\n\n**Krok 3: Oblicz kwotę końcową**\n$$84 - 36 = 48\\text{ zł}$$\nKasi zostało **$48\\text{ zł}$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia i zapisz wynik w postaci ułamka zwykłego nieskracalnego: $\\frac{2}{3} \\cdot 0{,}75 + 0{,}2$",
+        "correctAnswere": "7/10",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień ułamek dziesiętny $0{,}75$ na ułamek zwykły: $0{,}75 = \\frac{3}{4}$. Pomnóż $\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{1}{2}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj wynik do $0{,}2$: $\\frac{1}{2} + \\frac{1}{5} = \\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}$ (lub dziesiętnie $0{,}5 + 0{,}2 = 0{,}7 = \\frac{7}{10}$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{1{,}8 + 0{,}6}{1{,}5 - 0{,}7}$",
+        "correctAnswere": "3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz osobno licznik oraz osobno mianownik: $1{,}8 + 0{,}6 = 2{,}4$ oraz $1{,}5 - 0{,}7 = 0{,}8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel licznik przez mianownik, przesuwając przecinek w prawo: $2{,}4 : 0{,}8 = 24 : 8 = 3$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia i zapisz wynik jako ułamek nieskracalny: $\\left(1{,}5 - 2\\frac{1}{3}\\right) : 1\\frac{1}{4}$",
+        "correctAnswere": "-2/3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień wszystkie liczby na ułamki zwykłe niewłaściwe: $1{,}5 = \\frac{3}{2}$, $2\\frac{1}{3} = \\frac{7}{3}$, $1\\frac{1}{4} = \\frac{5}{4}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "W nawiasie oblicz $\\frac{9}{6} - \\frac{14}{6} = -\\frac{5}{6}$. Następnie podziel przez $\\frac{5}{4}$, czyli pomnóż przez $\\frac{4}{5}$: $-\\frac{5}{6} \\cdot \\frac{4}{5} = -\\frac{4}{6} = -\\frac{2}{3}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Turysta zaplanował trasę o długości $36\\text{ km}$. Pierwszego dnia przeszedł $\\frac{4}{9}$ całej trasy, a drugiego dnia $0{,}4$ pozostałej części. Ile kilometrów zostało mu do przejścia trzeciego dnia?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pierwszego dnia turysta przeszedł $\\frac{4}{9} \\cdot 36 = 16\\text{ km}$, więc do przejścia pozostało mu $36 - 16 = 20\\text{ km}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Drugiego dnia przeszedł $0{,}4 \\cdot 20 = 8\\text{ km}$. Trzeciego dnia zostało mu: $20 - 8 = 12\\text{ km}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Oblicz wartość wyrażenia: $\\left(-0{,}4\\right)^2 : \\frac{2}{25} - 1{,}3$",
+        "correctAnswere": "0,7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz potęgę: $(-0{,}4)^2 = 0{,}16 = \\frac{16}{100} = \\frac{4}{25}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wykonaj dzielenie: $\\frac{4}{25} : \\frac{2}{25} = \\frac{4}{25} \\cdot \\frac{25}{2} = 2$. Na koniec odejmij: $2 - 1{,}3 = 0{,}7$."
+          }
+        ]
+      }
+    ]
+  }
+}

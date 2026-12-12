@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Ułamki zwykłe i dziesiętne",
+    "description": "Skracanie, zamiana i sprawne obliczanie działań na ułamkach oraz zadania tekstowe."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Dodawanie i odejmowanie ułamków zwykłych",
+    "content": "### Jednakowe i różne mianowniki\nAby dodać lub odjąć dwa ułamki zwykłe, muszą one mieć **taki sam mianownik**:\n* **Jednakowe mianowniki:** dodajemy lub odejmujemy tylko **liczniki**, a mianownik pozostawiamy bez zmian (np. $\\frac{2}{7} + \\frac{3}{7} = \\frac{5}{7}$).\n* **Różne mianowniki:** najpierw sprowadzamy ułamki do **wspólnego mianownika** (najlepiej ich najmniejszej wspólnej wielokrotności – NWW), rozszerzając każdy ułamek, a dopiero potem dodajemy lub odejmujemy liczniki.\n\n---\n\n### Działania na liczbach mieszanych i pożyczanie całości\nPrzy dodawaniu liczb mieszanych dodajemy osobno całości i osobno części ułamkowe (pamiętając o ewentualnym wyłączeniu całości z wyniku, np. $1\\frac{3}{4} + 2\\frac{3}{4} = 3\\frac{6}{4} = 4\\frac{2}{4} = 4\\frac{1}{2}$).\n\n**ZAPAMIĘTAJ (Pożyczanie jedynki przy odejmowaniu):**\nGdy w odjemnej część ułamkowa jest mniejsza niż w odjemniku (np. $5\\frac{1}{4} - 2\\frac{3}{4}$), **pożyczamy $1$ całość** i zamieniamy ją na ułamek o tym samym mianowniku:\n$$5\\frac{1}{4} = 4 + 1 + \\frac{1}{4} = 4 + \\frac{4}{4} + \\frac{1}{4} = 4\\frac{5}{4}$$\nTeraz możemy już swobodnie odjąć: $4\\frac{5}{4} - 2\\frac{3}{4} = 2\\frac{2}{4} = 2\\frac{1}{2}$.\n\n---\n\n### Ułamki ujemne w dodawaniu i odejmowaniu\nObowiązują dokładnie te same reguły znaków, co przy liczbach całkowitych:\n* Odjęcie liczby ujemnej zastępujemy dodawaniem liczby przeciwnej: $a - (-b) = a + b$.\n* Przy działaniach na ujemnych liczbach mieszanych najbezpieczniej zamienić je najpierw na **ułamki niewłaściwe** lub rozdzielić całości i ułamki (pamiętając, że $-2\\frac{1}{3}$ oznacza $-2 - \\frac{1}{3}$).",
+    "workedExample": "### Przykład 1: Odejmowanie liczb mieszanych o różnych mianownikach\nOblicz: $4\\frac{1}{6} - 1\\frac{3}{4}$\n\n**Krok 1: Sprowadź części ułamkowe do wspólnego mianownika**\nDla mianowników $6$ i $4$ wspólnym mianownikiem jest $\\text{NWW}(6, 4) = 12$:\n* $\\frac{1}{6} = \\frac{1 \\cdot 2}{6 \\cdot 2} = \\frac{2}{12}$\n* $\\frac{3}{4} = \\frac{3 \\cdot 3}{4 \\cdot 3} = \\frac{9}{12}$\nMamy więc: $4\\frac{2}{12} - 1\\frac{9}{12}$.\n\n**Krok 2: Pożycz jedną całość, ponieważ $\\frac{2}{12} < \\frac{9}{12}$**\n$$4\\frac{2}{12} = 3 + \\frac{12}{12} + \\frac{2}{12} = 3\\frac{14}{12}$$\n\n**Krok 3: Odejmij całości i ułamki**\n$$3\\frac{14}{12} - 1\\frac{9}{12} = 2\\frac{5}{12}$$\n\n---\n\n### Przykład 2: Działania z ułamkami ujemnymi\nOblicz wartość wyrażenia: $-\\frac{2}{3} - \\left(-1\\frac{1}{2}\\right) + \\frac{1}{6}$\n\n**Krok 1: Zastąp odejmowanie liczby ujemnej dodawaniem i sprowadź ułamki do wspólnego mianownika ($6$)**\n$$-\\frac{2}{3} + 1\\frac{1}{2} + \\frac{1}{6} = -\\frac{4}{6} + 1\\frac{3}{6} + \\frac{1}{6}$$\n\n**Krok 2: Wykonaj działania od lewej do prawej**\n* $-\\frac{4}{6} + 1\\frac{3}{6} = -\\frac{4}{6} + \\frac{9}{6} = \\frac{5}{6}$\n* $\\frac{5}{6} + \\frac{1}{6} = \\frac{6}{6} = 1$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz i zapisz wynik w postaci ułamka nieskracalnego: $\\frac{5}{12} + \\frac{3}{8}$",
+        "correctAnswere": "19/24",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Znajdź wspólny mianownik dla liczb $12$ i $8$: $\\text{NWW}(12, 8) = 24$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozszerz oba ułamki: $\\frac{5}{12} = \\frac{10}{24}$ oraz $\\frac{3}{8} = \\frac{9}{24}$. Następnie dodaj liczniki."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz: $6\\frac{1}{5} - 2\\frac{3}{5}$ (wynik zapisz jako liczbę mieszaną ze spacją, np. `2 1/5`, lub jako ułamek niewłaściwy `18/5`).",
+        "correctAnswere": "3 3/5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Ponieważ $\\frac{1}{5} < \\frac{3}{5}$, pożycz $1$ całość z liczby $6$: $6\\frac{1}{5} = 5 + \\frac{5}{5} + \\frac{1}{5} = 5\\frac{6}{5}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij całości i liczniki: $5\\frac{6}{5} - 2\\frac{3}{5} = 3\\frac{3}{5}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $-\\frac{3}{4} + \\frac{5}{6}$",
+        "correctAnswere": "1/12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprowadź oba ułamki do wspólnego mianownika $12$: $-\\frac{3}{4} = -\\frac{9}{12}$ oraz $\\frac{5}{6} = \\frac{10}{12}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj liczniki: $-9 + 10 = 1$. Mianownik pozostaje równy $12$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz: $3 - 1\\frac{4}{9}$ (wynik zapisz w postaci `całości ułamek`).",
+        "correctAnswere": "1 5/9",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień liczbę $3$ na liczbę mieszaną: $3 = 2\\frac{9}{9}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij całości i ułamki: $2\\frac{9}{9} - 1\\frac{4}{9} = 1\\frac{5}{9}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Jaka liczba jest o $1\\frac{2}{3}$ większa od liczby $-2\\frac{1}{2}$? Zapisz wynik w postaci ułamka nieskracalnego.",
+        "correctAnswere": "-5/6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz działanie: $-2\\frac{1}{2} + 1\\frac{2}{3}$. Zamień liczby mieszane na ułamki niewłaściwe: $-\\frac{5}{2} + \\frac{5}{3}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprowadź do wspólnego mianownika $6$: $-\\frac{15}{6} + \\frac{10}{6} = -\\frac{5}{6}$."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Ułamki zwykłe i dziesiętne",
+    "description": "Skracanie, zamiana i sprawne obliczanie działań na ułamkach oraz zadania tekstowe."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Ułamki zwykłe – skracanie, rozszerzanie i porównywanie",
+    "content": "### Budowa ułamka, liczby mieszane i ułamki niewłaściwe\nUłamek zwykły składa się z **licznika** (nad kreską ułamkową), **kreski ułamkowej** (która oznacza dzielenie) oraz **mianownika** (pod kreską, zawsze różnego od zera).\n* **Ułamek właściwy** ma licznik mniejszy od mianownika (jest mniejszy od $1$, np. $\\frac{3}{5}$).\n* **Ułamek niewłaściwy** ma licznik większy lub równy mianownikowi (jest większy lub równy $1$, np. $\\frac{7}{4}$, $\\frac{5}{5}$).\n* **Liczba mieszana** składa się z całości i ułamka właściwego (np. $2\\frac{1}{3}$).\n\n**Jak zamieniać te zapisy?**\n* **Wyłączanie całości z ułamka niewłaściwego:** podziel licznik przez mianownik z resztą. Iloraz to całości, a reszta trafia do nowego licznika (np. $\\frac{11}{4} = 11 : 4 = 2 \\text{ r. } 3 = 2\\frac{3}{4}$).\n* **Zamiana liczby mieszanej na ułamek niewłaściwy:** pomnóż całości przez mianownik i dodaj licznik – wynik wpisz w nowy licznik, a mianownik zostaw bez zmian (np. $3\\frac{2}{5} = \\frac{3 \\cdot 5 + 2}{5} = \\frac{17}{5}$).\n\n---\n\n### Skracanie i rozszerzanie ułamków\nWartość ułamka **nie zmieni się**, jeśli jego licznik i mianownik pomnożymy lub podzielimy przez tę samą liczbę różną od zera:\n* **Rozszerzanie** to mnożenie licznika i mianownika przez tę samą liczbę (np. $\\frac{2}{3} = \\frac{2 \\cdot 4}{3 \\cdot 4} = \\frac{8}{12}$).\n* **Skracanie** to dzielenie licznika i mianownika przez ich wspólny dzielnik. Ułamek, którego nie da się już bardziej skrócić, nazywamy **ułamkiem nieskracalnym** (np. $\\frac{12}{18} = \\frac{12 : 6}{18 : 6} = \\frac{2}{3}$).\n\n---\n\n### Porównywanie ułamków (również ujemnych)\n* **Jednakowe mianowniki:** większy jest ułamek z większym licznikiem (np. $\\frac{5}{9} > \\frac{4}{9}$).\n* **Jednakowe liczniki:** większy jest ułamek z **mniejszym** mianownikiem – im na mniej części dzielimy całość, tym większy jest jeden kawałek (np. $\\frac{1}{3} > \\frac{1}{5}$).\n* **Różne liczniki i mianowniki:** rozszerz oba ułamki tak, aby miały **wspólny mianownik** (najlepiej ich NWW), a następnie porównaj liczniki.\n\n**ZAPAMIĘTAJ (Ułamki ujemne):**\nPrzy porównywaniu dwóch ułamków ujemnych działa zasada osi liczbowej – większy jest ten ułamek, który leży bliżej zera (ma mniejszą wartość bezwzględną). Skoro $\\frac{3}{4} > \\frac{2}{3}$, to dla liczb ujemnych znak nierówności się odwraca: $$-\\frac{3}{4} < -\\frac{2}{3}$$",
+    "workedExample": "### Przykład 1: Zamiana ułamków i skracanie\nZapisz liczbę mieszaną **$4\\frac{3}{7}$** w postaci ułamka niewłaściwego, a ułamek niewłaściwy **$\\frac{42}{18}$** doprowadź do postaci nieskracalnej i wyłącz z niego całości.\n\n**Część A: Zamiana $4\\frac{3}{7}$ na ułamek niewłaściwy**\n* **Krok 1:** Pomnóż całości przez mianownik i dodaj licznik: $4 \\cdot 7 + 3 = 28 + 3 = 31$.\n* **Krok 2:** Zapisz wynik nad dotychczasowym mianownikiem: **$\\frac{31}{7}$**.\n\n**Część B: Skracanie i wyłączanie całości z $\\frac{42}{18}$**\n* **Krok 1:** Znajdź $\\text{NWD}(42, 18) = 6$ i skróć ułamek przez $6$:\n  $$\\frac{42}{18} = \\frac{42 : 6}{18 : 6} = \\frac{7}{3}$$\n* **Krok 2:** Wyłącz całości ($7 : 3 = 2 \\text{ r. } 1$):\n  $$\\frac{7}{3} = 2\\frac{1}{3}$$\n\n---\n\n### Przykład 2: Porównywanie ułamków ujemnych\nPorównaj ułamki: **$-\\frac{5}{6}$** oraz **$-\\frac{7}{9}$**.\n\n**Krok 1: Znajdź wspólny mianownik dla liczb $6$ i $9$**\nNajmniejszą wspólną wielokrotnością liczb $6$ i $9$ jest **$18$** ($\\text{NWW}(6, 9) = 18$).\n\n**Krok 2: Rozszerz oba ułamki do mianownika $18$**\n* $-\\frac{5}{6} = -\\frac{5 \\cdot 3}{6 \\cdot 3} = -\\frac{15}{18}$\n* $-\\frac{7}{9} = -\\frac{7 \\cdot 2}{9 \\cdot 2} = -\\frac{14}{18}$\n\n**Krok 3: Porównaj liczniki na osi liczbowej**\nPonieważ $-15 < -14$ (liczba $-14$ leży bliżej zera), otrzymujemy:\n$$-\\frac{15}{18} < -\\frac{14}{18}, \\quad \\text{czyli} \\quad -\\frac{5}{6} < -\\frac{7}{9}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Skróć ułamek $\\frac{36}{48}$ do postaci ułamka nieskracalnego.",
+        "correctAnswere": "3/4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Znajdź największy wspólny dzielnik licznika i mianownika: $\\text{NWD}(36, 48) = 12$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel licznik i mianownik przez $12$: $36 : 12 = 3$ oraz $48 : 12 = 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Zamień liczbę mieszaną $5\\frac{3}{8}$ na ułamek niewłaściwy.",
+        "correctAnswere": "43/8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż całości ($5$) przez mianownik ($8$) i dodaj licznik ($3$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$5 \\cdot 8 + 3 = 43$. Mianownik pozostaje równy $8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Ile całości znajduje się w ułamku niewłaściwym $\\frac{53}{7}$ po wyłączeniu całości?",
+        "correctAnswere": "7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel licznik przez mianownik z resztą: $53 : 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$7 \\cdot 7 = 49$, więc $53 : 7 = 7 \\text{ r. } 4$ (ułamek jest równy $7\\frac{4}{7}$). Liczba całości to $7$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Rozszerz ułamek $\\frac{4}{9}$ do mianownika równego $63$. Jaki będzie nowy licznik tego ułamka?",
+        "correctAnswere": "28",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprawdź, przez ile trzeba pomnożyć mianownik $9$, aby otrzymać $63$: $63 : 9 = 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż licznik $4$ przez tę samą liczbę: $4 \\cdot 7$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Który z ułamków ujemnych jest większy: $-\\frac{4}{5}$ czy $-\\frac{5}{6}$?",
+        "correctAnswere": "-4/5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprowadź oba ułamki do wspólnego mianownika $30$: $-\\frac{4}{5} = -\\frac{24}{30}$ oraz $-\\frac{5}{6} = -\\frac{25}{30}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Na osi liczbowej liczba $-24$ leży bardziej na prawo niż $-25$, więc $-\\frac{24}{30} > -\\frac{25}{30}$."
+          }
+        ]
+      }
+    ]
+  }
+}
