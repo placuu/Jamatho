@@ -14,6 +14,11 @@ export interface UpdateUserProfileDto {
   email?: string;
 }
 
+export interface ChangePasswordDto {
+  currentPassword: string;
+  newPassword: string;
+}
+
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 const getToken = () => localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -57,5 +62,24 @@ export const usersService = {
     }
 
     return response.json();
+  },
+
+  async changePassword(dto: ChangePasswordDto): Promise<string> {
+    const response = await fetch(`${API_URL}/api/auth/change-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...authHeaders(),
+      },
+      body: JSON.stringify(dto),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(data?.message || 'Nie udało się zmienić hasła.');
+    }
+
+    return data?.message || 'Hasło zostało pomyślnie zmienione!';
   },
 };

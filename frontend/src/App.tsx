@@ -13,6 +13,8 @@ export default function App() {
     const url = new URL(window.location.href);
     url.searchParams.delete('section');
     url.searchParams.delete('quizId');
+    url.searchParams.delete('profile');
+    url.hash = '';
     window.history.replaceState(
       window.history.state,
       '',
