@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Potęgi",
+    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Potęga o wykładniku naturalnym",
+    "content": "### Czym jest potęga?\nPotęgowanie to skrócony zapis mnożenia jednakowych czynników. Dla dowolnej liczby $a$ i liczby naturalnej $n > 1$ zapisujemy:\n$$a^n = \\underbrace{a \\cdot a \\cdot a \\cdot \\dots \\cdot a}_{n \\text{ czynników}}$$\ngdzie:\n* $a$ – **podstawa potęgi** (liczba, którą mnożymy przez siebie),\n* $n$ – **wykładnik potęgi** (informuje, ile razy występuje podstawa).\n\n**Wartości szczególne (warto znać na pamięć):**\n* $a^1 = a$ (każda liczba podniesiona do potęgi pierwszej jest równa samej sobie, np. $7^1 = 7$).\n* $a^0 = 1$ dla każdej liczby $a \\neq 0$ (każda niezerowa liczba podniesiona do potęgi zerowej daje $1$, np. $15^0 = 1$, $(-8)^0 = 1$). Wyrażenie $0^0$ nie istnieje!\n* $1^n = 1$ oraz $0^n = 0$ dla każdego $n \\ge 1$.\n\n---\n\n### Potęgowanie liczb ujemnych – nawias ma kluczowe znaczenie!\n**ZAPAMIĘTAJ (Pułapka egzaminacyjna z minusem):**\n* **Gdy minus jest W NAWIASIE:** potęgujemy całą liczbę ujemną wraz ze znakiem:\n  * Wykładnik **parzysty** daje wynik **dodatni** (np. $(-3)^2 = (-3) \\cdot (-3) = 9$, $(-2)^4 = 16$).\n  * Wykładnik **nieparzysty** daje wynik **ujemny** (np. $(-3)^3 = (-3) \\cdot (-3) \\cdot (-3) = -27$, $(-2)^5 = -32$).\n* **Gdy NIE MA nawiasu (np. $-3^2$):** wykładnik dotyczy wyłącznie liczby $3$, a znak minus stoi przed całą potęgą! Obliczamy to jako: $$-3^2 = -(3 \\cdot 3) = -9$$\n\n---\n\n### Potęgowanie ułamków zwykłych i dziesiętnych\n* **Ułamki zwykłe:** podnosimy do potęgi osobno licznik i osobno mianownik. Liczbę mieszaną **zawsze** zamieniamy najpierw na ułamek niewłaściwy:\n  $$\\left(\\frac{2}{3}\\right)^3 = \\frac{2^3}{3^3} = \\frac{8}{27}, \\qquad \\left(1\\frac{1}{2}\\right)^2 = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4} = 2\\frac{1}{4}$$\n* **Ułamki dziesiętne:** mnożymy liczbę bez przecinka, a w wyniku oddzielamy od prawej strony tyle cyfr po przecinku, ile wynosi iloczyn liczby cyfr po przecinku w podstawie i wykładnika potęgi (np. $(0{,}2)^3 = 0{,}008$, ponieważ $1 \\cdot 3 = 3$ miejsca po przecinku).",
+    "workedExample": "### Przykład 1: Różnica między zapisem z nawiasem i bez nawiasu\nOblicz wartość wyrażenia: $(-4)^2 - 4^2 + (-2)^3 - (-5)^0$\n\n**Krok 1: Oblicz każdą potęgę osobno, zwracając uwagę na nawiasy**\n* $(-4)^2 = (-4) \\cdot (-4) = 16$ *(minus w nawiasie, wykładnik parzysty $\\rightarrow$ wynik dodatni)*\n* $4^2 = 16$ *(przed potęgą stoi znak odejmowania)*\n* $(-2)^3 = (-2) \\cdot (-2) \\cdot (-2) = -8$ *(minus w nawiasie, wykładnik nieparzysty $\\rightarrow$ wynik ujemny)*\n* $(-5)^0 = 1$ *(każda liczba różna od zera do potęgi zerowej daje $1$)*\n\n**Krok 2: Podstaw obliczone wartości do wyrażenia**\n$$16 - 16 + (-8) - 1 = 0 - 8 - 1 = -9$$\n\n---\n\n### Przykład 2: Potęgowanie ułamków i liczb mieszanych\nOblicz wartość wyrażenia: $\\left(-1\\frac{1}{3}\\right)^2 - (0{,}3)^2 : \\frac{9}{10}$\n\n**Krok 1: Zamień liczbę mieszaną na ułamek niewłaściwy i oblicz obie potęgi**\n* $\\left(-1\\frac{1}{3}\\right)^2 = \\left(-\\frac{4}{3}\\right)^2 = \\frac{16}{9}$\n* $(0{,}3)^2 = 0{,}09 = \\frac{9}{100}$\n\n**Krok 2: Wykonaj dzielenie (mnożenie przez odwrotność), a na końcu odejmowanie**\n* $\\frac{9}{100} : \\frac{9}{10} = \\frac{9}{100} \\cdot \\frac{10}{9} = \\frac{1}{10}$\n* $\\frac{16}{9} - \\frac{1}{10} = \\frac{160}{90} - \\frac{9}{90} = \\frac{151}{90} = 1\\frac{61}{90}$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia: $(-5)^2 - 5^2 + (-1)^{17}$",
+        "correctAnswere": "-1",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz każdą potęgę osobno: $(-5)^2 = 25$, natomiast $-5^2 = -25$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Liczba $-1$ podniesiona do potęgi nieparzystej ($17$) daje $-1$. Dodaj wyniki: $25 - 25 + (-1) = -1$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz wartość wyrażenia: $2026^0 + (-1)^{100} - 0^{15}$",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Każda liczba różna od zera podniesiona do potęgi $0$ daje $1$, więc $2026^0 = 1$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$(-1)^{100} = 1$ (wykładnik parzysty), a $0^{15} = 0$. Oblicz: $1 + 1 - 0 = 2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz i zapisz wynik w postaci ułamka niewłaściwego: $\\left(-1\\frac{2}{5}\\right)^2$",
+        "correctAnswere": "49/25",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień liczbę mieszaną na ułamek niewłaściwy: $-1\\frac{2}{5} = -\\frac{7}{5}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podnieś do kwadratu licznik i mianownik (minus w nawiasie przy parzystym wykładniku daje plus): $\\frac{(-7)^2}{5^2} = \\frac{49}{25}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia: $(0{,}2)^3 \\cdot 1000$",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz potęgę $(0{,}2)^3$: $2^3 = 8$, oddzielamy $3$ miejsca po przecinku, więc $(0{,}2)^3 = 0{,}008$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż $0{,}008 \\cdot 1000$, przesuwając przecinek o trzy miejsca w prawo: $8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Oblicz wartość wyrażenia i zapisz wynik w postaci ułamka nieskracalnego: $\\left(-\\frac{2}{3}\\right)^3 + \\frac{5}{9}$",
+        "correctAnswere": "7/27",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz potęgę (wykładnik $3$ jest nieparzysty, więc wynik będzie ujemny): $\\left(-\\frac{2}{3}\\right)^3 = -\\frac{8}{27}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprowadź oba ułamki do wspólnego mianownika $27$: $-\\frac{8}{27} + \\frac{15}{27} = \\frac{7}{27}$."
+          }
+        ]
+      }
+    ]
+  }
+}

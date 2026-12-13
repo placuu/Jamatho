@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Potęgi",
+    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Mnożenie i dzielenie potęg o tych samych podstawach",
+    "content": "### Mnożenie potęg o tych samych podstawach\nGdy mnożymy potęgi o **tej samej podstawie**, podstawę przepisujemy bez zmian, a **wykładniki dodajemy**:\n$$a^m \\cdot a^n = a^{m + n}$$\n* **Przykład:** $3^4 \\cdot 3^5 = 3^{4 + 5} = 3^9$\n* **Ważna wskazówka:** Jeśli przy liczbie nie ma zapisanego wykładnika, oznacza to potęgę pierwszą: $a = a^1$ (np. $5 \\cdot 5^3 = 5^1 \\cdot 5^3 = 5^4$).\n\n---\n\n### Dzielenie potęg o tych samych podstawach\nGdy dzielimy potęgi o **tej samej podstawie** (różnej od zera), podstawę przepisujemy bez zmian, a **wykładniki odejmujemy** (od wykładnika dzielnej odejmujemy wykładnik dzielnika):\n$$a^m : a^n = \\frac{a^m}{a^n} = a^{m - n}$$\n* **Przykład:** $7^8 : 7^3 = 7^{8 - 3} = 7^5$\n* **Kiedy wykładniki są równe:** $4^5 : 4^5 = 4^{5 - 5} = 4^0 = 1$ (każda niezerowa liczba podzielona przez samą siebie daje $1$).\n\n---\n\n### Upraszczanie wyrażeń i najczęstsze pułapki\n**ZAPAMIĘTAJ (Czego NIE wolno robić!):**\n* **Nie działaj na różnych podstawach:** Wzory działają tylko wtedy, gdy podstawy są identyczne. Nie uprościsz $2^3 \\cdot 3^4$ tym wzorem!\n* **Nie myl mnożenia z dodawaniem potęg:** Wzory dotyczą wyłącznie mnożenia i dzielenia potęg. Przy dodawaniu (np. $2^3 + 2^3$) nie dodajemy wykładników – zamiast tego grupujemy jednakowe składniki:\n  $$2^3 + 2^3 = 2 \\cdot 2^3 = 2^1 \\cdot 2^3 = 2^4$$\n* **Uważaj na ujemne podstawy i nawiasy:** W wyrażeniu $(-2)^4 \\cdot (-2)^3$ podstawy są takie same i wynoszą $(-2)$, więc otrzymujemy $(-2)^{4+3} = (-2)^7$.",
+    "workedExample": "### Przykład 1: Zapisywanie w postaci jednej potęgi\nZapisz wyrażenie w postaci jednej potęgi liczby $5$: $$\\frac{5^6 \\cdot 5^4}{5^7 \\cdot 5}$$\n\n**Krok 1: Uprość licznik, dodając wykładniki**\n$$5^6 \\cdot 5^4 = 5^{6 + 4} = 5^{10}$$\n\n**Krok 2: Uprość mianownik (pamiętając, że $5 = 5^1$)**\n$$5^7 \\cdot 5^1 = 5^{7 + 1} = 5^8$$\n\n**Krok 3: Podziel licznik przez mianownik, odejmując wykładniki**\n$$\\frac{5^{10}}{5^8} = 5^{10 - 8} = 5^2$$\n\n---\n\n### Przykład 2: Sprowadzanie do wspólnej podstawy przed działaniem\nOblicz wartość wyrażenia: $$\\frac{2^9 \\cdot 8}{4^5}$$\n\n**Krok 1: Zapisz wszystkie liczby jako potęgi liczby $2$**\nWiemy, że $8 = 2^3$, a $4^5 = (2^2)^5 = 2^{10}$ (lub $4 \\cdot 4 \\cdot 4 \\cdot 4 \\cdot 4 = 2^2 \\cdot 2^2 \\cdot 2^2 \\cdot 2^2 \\cdot 2^2 = 2^{10}$).\n\n**Krok 2: Podstaw do wyrażenia i wykonaj działania na wykładnikach**\n$$\\frac{2^9 \\cdot 2^3}{2^{10}} = \\frac{2^{9 + 3}}{2^{10}} = \\frac{2^{12}}{2^{10}} = 2^{12 - 10} = 2^2 = 4$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{3^{11} \\cdot 3^4}{3^{12}}$",
+        "correctAnswere": "27",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "W liczniku dodaj wykładniki potęg o tej samej podstawie: $3^{11} \\cdot 3^4 = 3^{15}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel licznik przez mianownik, odejmując wykładniki: $3^{15 - 12} = 3^3 = 27$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Zapisz wyrażenie $7^9 : 7^4 \\cdot 7$ w postaci potęgi liczby $7$. Podaj sam wykładnik otrzymanej potęgi.",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wykonuj działania po kolei od lewej do prawej. Najpierw podziel: $7^9 : 7^4 = 7^{9 - 4} = 7^5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pamiętaj, że $7 = 7^1$. Pomnóż wynik: $7^5 \\cdot 7^1 = 7^{5 + 1} = 7^6$. Szukany wykładnik to $6$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Jaka jest połowa liczby $2^{16}$? Podaj wynik jako potęgę liczby $2$ (zapisz w formacie `2^15`).",
+        "correctAnswere": "2^15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Połowa liczby oznacza podzielenie jej przez $2$, czyli zapisujemy: $2^{16} : 2$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zastosuj wzór na dzielenie potęg ($2 = 2^1$): $2^{16} : 2^1 = 2^{16 - 1} = 2^{15}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{(-5)^7 \\cdot (-5)^2}{(-5)^8}$",
+        "correctAnswere": "-5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wszystkie potęgi mają tę samą podstawę $(-5)$. W liczniku dodaj wykładniki: $(-5)^{7 + 2} = (-5)^9$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij wykładnik z mianownika: $(-5)^{9 - 8} = (-5)^1 = -5$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Wyrażenie $3^5 + 3^5 + 3^5$ jest równe pewnej potędze liczby $3$. Jaki jest wykładnik tej potęgi?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dodawanie trzech jednakowych składników zapisz jako mnożenie przez $3$: $3^5 + 3^5 + 3^5 = 3 \\cdot 3^5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zastąp $3$ zapisem $3^1$ i dodaj wykładniki: $3^1 \\cdot 3^5 = 3^{1 + 5} = 3^6$. Wykładnik wynosi $6$."
+          }
+        ]
+      }
+    ]
+  }
+}

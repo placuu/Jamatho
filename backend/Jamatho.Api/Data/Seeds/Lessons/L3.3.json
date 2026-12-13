@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Potęgi",
+    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Potęgowanie potęgi, iloczynu i ilorazu",
+    "content": "### Potęgowanie potęgi\nGdy potęgę podnosimy do kolejnej potęgi (występuje nawias), podstawę przepisujemy bez zmian, a **wykładniki mnożymy**:\n$$(a^m)^n = a^{m \\cdot n}$$\n* **Przykład:** $(2^3)^4 = 2^{3 \\cdot 4} = 2^{12}$\n* **Uważaj na różnicę z mnożeniem potęg:** Przy mnożeniu potęg wykładniki **dodajemy** ($2^3 \\cdot 2^4 = 2^7$), natomiast przy potęgowaniu potęgi wykładniki **mnożymy** ($(2^3)^4 = 2^{12}$).\n\n---\n\n### Potęgowanie iloczynu i ilorazu\nGdy podnosimy do potęgi iloczyn lub iloraz (ułamek), wykładnik „wchodzi” do środka nawiasu i dotyczy każdego elementu osobno:\n* **Potęgowanie iloczynu:** $$(a \\cdot b)^n = a^n \\cdot b^n$$\n  * *Przykład:* $(2 \\cdot 5)^3 = 2^3 \\cdot 5^3$ oraz $(3x)^2 = 3^2 \\cdot x^2 = 9x^2$\n* **Potęgowanie ilorazu (ułamka):** $$\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n} \\quad (b \\neq 0)$$\n  * *Przykład:* $\\left(\\frac{2}{7}\\right)^3 = \\frac{2^3}{7^3} = \\frac{8}{343}$\n\n---\n\n### Działanie w drugą stronę – łączenie potęg o tym samym wykładniku\n**ZAPAMIĘTAJ (Trik na szybkie rachunki na egzaminie):**\nWzory na potęgowanie iloczynu i ilorazu działają w obie strony! Gdy mnożysz lub dzielisz potęgi o **różnych podstawach**, ale **tym samym wykładniku**, możesz połączyć podstawy we wspólnym nawiasie:\n$$a^n \\cdot b^n = (a \\cdot b)^n \\qquad \\text{oraz} \\qquad \\frac{a^n}{b^n} = \\left(\\frac{a}{b}\\right)^n$$\n* **Przykład 1:** $2^5 \\cdot 5^5 = (2 \\cdot 5)^5 = 10^5 = 100\\,000$\n* **Przykład 2:** $\\frac{18^4}{9^4} = \\left(\\frac{18}{9}\\right)^4 = 2^4 = 16$",
+    "workedExample": "### Przykład 1: Szybkie obliczanie dzięki łączeniu wykładników\nOblicz wartość wyrażenia: $$0{,}25^6 \\cdot 4^6 + \\frac{21^3}{7^3}$$\n\n**Krok 1: Zauważ identyczne wykładniki i połącz podstawy w nawiasach**\n* W pierwszym składniku mamy wspólny wykładnik $6$: $0{,}25^6 \\cdot 4^6 = (0{,}25 \\cdot 4)^6$\n* W drugim składniku mamy wspólny wykładnik $3$: $\\frac{21^3}{7^3} = \\left(\\frac{21}{7}\\right)^3$\n\n**Krok 2: Wykonaj działania wewnątrz nawiasów**\n* $0{,}25 \\cdot 4 = 1$, więc otrzymujemy $1^6 = 1$.\n* $\\frac{21}{7} = 3$, więc otrzymujemy $3^3 = 27$.\n\n**Krok 3: Dodaj oba wyniki**\n$$1 + 27 = 28$$\n\n---\n\n### Przykład 2: Upraszczanie złożonego wyrażenia potęgowego\nZapisz w postaci jednej potęgi liczby $3$: $$\\frac{(3^4)^3 \\cdot 9^2}{27^4}$$\n\n**Krok 1: Zamień wszystkie podstawy na liczbę $3$ i wymnóż wykładniki**\n* $(3^4)^3 = 3^{4 \\cdot 3} = 3^{12}$\n* $9^2 = (3^2)^2 = 3^{2 \\cdot 2} = 3^4$\n* $27^4 = (3^3)^4 = 3^{3 \\cdot 4} = 3^{12}$\n\n**Krok 2: Podstaw do ułamka i uprość**\n$$\\frac{3^{12} \\cdot 3^4}{3^{12}} = 3^4 = 81$$ *(ponieważ $3^{12}$ w liczniku i mianowniku skracają się do $1$)*.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Wyrażenie $(5^3)^4 \\cdot 5^2$ można zapisać w postaci jednej potęgi $5^k$. Ile wynosi wykładnik $k$?",
+        "correctAnswere": "14",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw zastosuj wzór na potęgowanie potęgi, mnożąc wykładniki: $(5^3)^4 = 5^{3 \\cdot 4} = 5^{12}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Teraz pomnóż potęgi o tej samej podstawie, dodając wykładniki: $5^{12} \\cdot 5^2 = 5^{12 + 2} = 5^{14}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz wartość wyrażenia: $2^4 \\cdot 5^4$",
+        "correctAnswere": "10000",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Obie potęgi mają ten sam wykładnik $4$. Zastosuj wzór $a^n \\cdot b^n = (a \\cdot b)^n$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Połącz podstawy we wspólnym nawiasie: $(2 \\cdot 5)^4 = 10^4 = 10\\,000$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{24^3}{8^3}$",
+        "correctAnswere": "27",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wspólny wykładnik $3$ w liczniku i mianowniku pozwala zapisać ułamek jako jedną potęgę: $\\left(\\frac{24}{8}\\right)^3$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel liczby w nawiasie: $24 : 8 = 3$, a następnie podnieś do sześcianu: $3^3 = 27$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{(2^5)^2 \\cdot 4^3}{8^5}$",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz każdą potęgę z podstawą $2$: $(2^5)^2 = 2^{10}$, $4^3 = (2^2)^3 = 2^6$ oraz $8^5 = (2^3)^5 = 2^{15}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz licznik: $2^{10} \\cdot 2^6 = 2^{16}$, a potem podziel przez mianownik: $2^{16} : 2^{15} = 2^1 = 2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Wyrażenie $(2x^3)^4$ po opuszczeniu nawiasu ma postać $a \\cdot x^b$. Ile wynosi suma $a + b$?",
+        "correctAnswere": "28",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podnieś do czwartej potęgi zarówno liczbę $2$, jak i wyraz $x^3$: $(2x^3)^4 = 2^4 \\cdot (x^3)^4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$2^4 = 16$ oraz $(x^3)^4 = x^{12}$, więc $a = 16$ i $b = 12$. Dodaj te dwie liczby: $16 + 12 = 28$."
+          }
+        ]
+      }
+    ]
+  }
+}

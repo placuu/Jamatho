@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Potęgi",
+    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Notacja wykładnicza",
+    "content": "### Czym jest notacja wykładnicza?\nW fizyce, chemii i astronomii często spotykamy bardzo duże liczby (np. odległość Ziemi od Słońca) oraz bardzo małe liczby (np. średnicę atomu). Aby zapisać je krótko i czytelnie, używamy **notacji wykładniczej**:\n$$a \\cdot 10^n$$\ngdzie:\n* $a$ jest liczbą z przedziału **$1 \\le a < 10$** (czyli przed przecinkiem stoi dokładnie **jedna** cyfra różna od zera, np. $3{,}45$ lub $7$),\n* $n$ jest **liczbą całkowitą** (dodatnią dla dużych liczb, ujemną dla małych ułamków).\n\n---\n\n### Jak zapisywać liczby w notacji wykładniczej?\n* **Bardzo duże liczby (większe od $10$):** przesuwamy przecinek w **lewo**, aż przed przecinkiem zostanie jedna niezerowa cyfra. Liczba przesunięć to **dodatni** wykładnik $n$:\n  * $450\\,000 = 4{,}5 \\cdot 10^5$ *(przesunęliśmy przecinek o $5$ miejsc w lewo)*\n  * $12\\,300\\,000 = 1{,}23 \\cdot 10^7$\n* **Bardzo małe liczby (mniejsze od $1$):** przesuwamy przecinek w **prawo**, aż znajdzie się tuż za pierwszą niezerową cyfrą. Liczba przesunięć (z minusem) to **ujemny** wykładnik $n$:\n  * $0{,}00072 = 7{,}2 \\cdot 10^{-4}$ *(przesunęliśmy przecinek o $4$ miejsca w prawo)*\n  * $0{,}000005 = 5 \\cdot 10^{-6}$\n\n**ZAPAMIĘTAJ (Częsta pułapka na egzaminie!):**\nZapis $34 \\cdot 10^5$ oraz $0{,}4 \\cdot 10^{-3}$ **NIE JEST** poprawną notacją wykładniczą, ponieważ czynnik $a$ musi spełniać warunek $1 \\le a < 10$!\n* $34 \\cdot 10^5 = (3{,}4 \\cdot 10^1) \\cdot 10^5 = 3{,}4 \\cdot 10^6$\n* $0{,}4 \\cdot 10^{-3} = (4 \\cdot 10^{-1}) \\cdot 10^{-3} = 4 \\cdot 10^{-4}$\n\n---\n\n### Działania na liczbach w notacji wykładniczej\n* **Mnożenie i dzielenie:** wykonujemy osobno działanie na liczbach $a$, a osobno na potęgach liczby $10$ (dodając lub odejmując wykładniki). Jeśli wynik dla liczby $a$ wyjdzie spoza przedziału $[1, 10)$, na końcu poprawiamy zapis!\n* **Dodawanie i odejmowanie:** najpierw sprowadzamy obie liczby do **tej samej potęgi liczby $10$**, a następnie dodajemy lub odejmujemy czynniki stojące przed potęgami.",
+    "workedExample": "### Przykład 1: Zamiana na notację wykładniczą (duże i małe liczby)\nZapisz w notacji wykładniczej liczbę **$680\\,000\\,000$** oraz liczbę **$0{,}000091$**.\n\n**Część A: Liczba $680\\,000\\,000$**\n* **Krok 1:** Ustawiamy przecinek po pierwszej cyfrze: $6{,}8$.\n* **Krok 2:** Liczymy, o ile miejsc przesunęliśmy przecinek z końca liczby w lewo: o **$8$ miejsc**.\n* **Wynik:** $680\\,000\\,000 = 6{,}8 \\cdot 10^8$.\n\n**Część B: Liczba $0{,}000091$**\n* **Krok 1:** Ustawiamy przecinek za pierwszą niezerową cyfrą: $9{,}1$.\n* **Krok 2:** Liczymy, o ile miejsc przesunęliśmy przecinek w prawo: o **$5$ miejsc** (ponieważ liczba jest mniejsza od $1$, wykładnik będzie ujemny).\n* **Wynik:** $0{,}000091 = 9{,}1 \\cdot 10^{-5}$.\n\n---\n\n### Przykład 2: Mnożenie liczb w notacji wykładniczej\nOblicz iloczyn $(4 \\cdot 10^5) \\cdot (6 \\cdot 10^{-2})$ i zapisz wynik w notacji wykładniczej.\n\n**Krok 1: Pomnóż osobno liczby i osobno potęgi dziesiątki**\n$$(4 \\cdot 6) \\cdot (10^5 \\cdot 10^{-2}) = 24 \\cdot 10^{5 + (-2)} = 24 \\cdot 10^3$$\n\n**Krok 2: Doprowadź wynik do poprawnej notacji wykładniczej ($1 \\le a < 10$)**\nLiczba $24$ jest większa od $10$, więc zapisujemy ją jako $2{,}4 \\cdot 10^1$:\n$$24 \\cdot 10^3 = 2{,}4 \\cdot 10^1 \\cdot 10^3 = 2{,}4 \\cdot 10^4$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Liczbę $52\\,000\\,000$ zapisano w notacji wykładniczej w postaci $5{,}2 \\cdot 10^n$. Ile wynosi wykładnik $n$?",
+        "correctAnswere": "7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Policz, o ile miejsc w lewo trzeba przesunąć przecinek z końca liczby $52\\,000\\,000$, aby znalazł się między piątką a dwójką."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Po cyfrze $5$ znajduje się siedem cyfr (jedna dwójka i sześć zer), więc $52\\,000\\,000 = 5{,}2 \\cdot 10^7$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Liczbę $0{,}00038$ zapisano w notacji wykładniczej jako $a \\cdot 10^{-4}$. Ile wynosi liczba $a$ (zapisz z przecinkiem, np. `3,8`)?",
+        "correctAnswere": "3,8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Liczba $a$ w notacji wykładniczej musi spełniać warunek $1 \\le a < 10$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przesuwając przecinek o $4$ miejsca w prawo w liczbie $0{,}00038$, otrzymujesz $3{,}8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Iloczyn $(5 \\cdot 10^4) \\cdot (4 \\cdot 10^3)$ po zapisaniu w notacji wykładniczej ma postać $2 \\cdot 10^k$. Jaka liczba kryje się pod literą $k$?",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż osobno liczby i potęgi dziesiątki: $(5 \\cdot 4) \\cdot (10^4 \\cdot 10^3) = 20 \\cdot 10^7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zapisz $20$ jako $2 \\cdot 10^1$, więc $20 \\cdot 10^7 = 2 \\cdot 10^1 \\cdot 10^7 = 2 \\cdot 10^8$. Wykładnik $k$ wynosi $8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz iloraz $\\frac{9 \\cdot 10^8}{3 \\cdot 10^5}$ i podaj wynik jako zwykłą liczbę całkowitą.",
+        "correctAnswere": "3000",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel osobno liczby przed potęgami i osobno potęgi dziesiątki: $(9 : 3) \\cdot (10^8 : 10^5)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymasz $3 \\cdot 10^{8 - 5} = 3 \\cdot 10^3 = 3000$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Sumę $4 \\cdot 10^5 + 3 \\cdot 10^4$ zapisano w notacji wykładniczej jako $a \\cdot 10^5$. Ile wynosi liczba $a$ (zapisz z przecinkiem)?",
+        "correctAnswere": "4,3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz drugą liczbę z wykładnikiem $5$: $3 \\cdot 10^4 = 0{,}3 \\cdot 10^5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj czynniki stojące przed $10^5$: $(4 + 0{,}3) \\cdot 10^5 = 4{,}3 \\cdot 10^5$."
+          }
+        ]
+      }
+    ]
+  }
+}

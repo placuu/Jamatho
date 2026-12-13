@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Potęgi",
+    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Porównywanie potęg i działania łączne",
+    "content": "### Jak porównywać potęgi o dużych wykładnikach?\nNa egzaminie ósmoklasisty nikt nie oczekuje, że obliczysz w pamięci wartość np. $2^{30}$ czy $3^{20}$. Aby porównać dwie potęgi, musisz przekształcić je tak, aby miały **wspólną podstawę** albo **wspólny wykładnik**:\n\n**1. Sprowadzanie do wspólnej podstawy:**\n* Jeśli podstawy są identyczne i większe od $1$, **większa jest ta potęga, która ma większy wykładnik** (np. $2^{30} > 2^{28}$).\n* *Przykład:* Porównaj $8^{10}$ i $4^{16}$. Zapisujemy obie liczby jako potęgi dwójki:\n  $$8^{10} = (2^3)^{10} = 2^{30} \\qquad \\text{oraz} \\qquad 4^{16} = (2^2)^{16} = 2^{32}$$\n  Ponieważ $30 < 32$, więc $8^{10} < 4^{16}$.\n\n**2. Sprowadzanie do wspólnego wykładnika:**\n* Jeśli nie da się sprowadzić liczb do wspólnej podstawy (np. $2^{30}$ i $3^{20}$), szukamy **największego wspólnego dzielnika wykładników** ($\text{NWD}(30, 20) = 10$) i wyciągamy go jako zewnętrzny wykładnik:\n  $$2^{30} = (2^3)^{10} = 8^{10} \\qquad \\text{oraz} \\qquad 3^{20} = (3^2)^{10} = 9^{10}$$\n  Gdy wykładniki są takie same (i dodatnie), **większa jest ta potęga, która ma większą podstawę**. Skoro $8 < 9$, to $8^{10} < 9^{10}$, czyli $2^{30} < 3^{20}$.\n\n---\n\n### Pułapki przy porównywaniu potęg\n**ZAPAMIĘTAJ:**\n* **Podstawa z przedziału między $0$ a $1$ (ułamki właściwe):** Gdy podstawa jest mniejsza od $1$ (np. $\\frac{1}{2}$ lub $0{,}3$), zasada odwraca się! Im większy wykładnik, tym **mniejsza** jest wartość potęgi, np. $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, a $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$, więc $\\left(\\frac{1}{2}\\right)^2 > \\left(\\frac{1}{2}\\right)^3$.\n* **Liczby ujemne:** Przed porównaniem zawsze sprawdź znak każdej potęgi! Każda potęga o wartości dodatniej jest większa od każdej potęgi o wartości ujemnej (np. $(-2)^{10} > (-2)^{11}$, bo pierwsza liczba jest dodatnia, a druga ujemna).",
+    "workedExample": "### Przykład 1: Porównywanie potęg o różnych podstawach i wykładnikach\nUstaw w kolejności rosnącej (od najmniejszej do największej) liczby: $a = 5^{20}$, $b = 3^{30}$, $c = 2^{40}$.\n\n**Krok 1: Znajdź wspólny czynnik w wykładnikach**\nWykładniki to $20, 30$ oraz $40$. Ich największym wspólnym dzielnikiem jest **$10$**.\n\n**Krok 2: Zapisz każdą liczbę z wykładnikiem zewnętrznym równym $10$**\n* $a = 5^{20} = (5^2)^{10} = 25^{10}$\n* $b = 3^{30} = (3^3)^{10} = 27^{10}$\n* $c = 2^{40} = (2^4)^{10} = 16^{10}$\n\n**Krok 3: Porównaj podstawy w nawiasach**\nPonieważ $16 < 25 < 27$, zachodzi: $16^{10} < 25^{10} < 27^{10}$, czyli:\n$$2^{40} < 5^{20} < 3^{30}$$\n\n---\n\n### Przykład 2: Działania łączne na potęgach\nOblicz wartość wyrażenia: $$\\frac{6^5 \\cdot 2^3}{3^5 \\cdot 16}$$\n\n**Krok 1: Rozłóż złożone podstawy na czynniki pierwsze ($6 = 2 \\cdot 3$ oraz $16 = 2^4$)**\n$$\\frac{(2 \\cdot 3)^5 \\cdot 2^3}{3^5 \\cdot 2^4} = \\frac{2^5 \\cdot 3^5 \\cdot 2^3}{3^5 \\cdot 2^4}$$\n\n**Krok 2: Pogrupuj potęgi o tych samych podstawach i skróć**\n* Potęgi trójki: $3^5$ w liczniku i $3^5$ w mianowniku skracają się do $1$.\n* Potęgi dwójki: $\\frac{2^5 \\cdot 2^3}{2^4} = \\frac{2^8}{2^4} = 2^{8 - 4} = 2^4 = 16$.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Która z liczb jest większa: $27^6$ czy $9^8$? Zapisz odpowiedź w postaci takiej jak w treści zadania (`27^6` lub `9^8`).",
+        "correctAnswere": "27^6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprowadź obie liczby do wspólnej podstawy $3$: $27 = 3^3$ oraz $9 = 3^2$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$27^6 = (3^3)^6 = 3^{18}$, natomiast $9^8 = (3^2)^8 = 3^{16}$. Ponieważ $3^{18} > 3^{16}$, większa jest liczba $27^6$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Która z liczb jest większa: $4^{15}$ czy $3^{20}$? Zapisz odpowiedź w postaci `4^15` lub `3^20`.",
+        "correctAnswere": "3^20",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprowadź obie potęgi do wspólnego wykładnika równego $\\text{NWD}(15, 20) = 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$4^{15} = (4^3)^5 = 64^5$, natomiast $3^{20} = (3^4)^5 = 81^5$. Ponieważ $81 > 64$, większa jest liczba $3^{20}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{10^6}{2^5 \\cdot 5^6}$",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozpisz licznik jako iloczyn: $10^6 = (2 \\cdot 5)^6 = 2^6 \\cdot 5^6$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skróć $5^6$ w liczniku i mianowniku, a następnie podziel potęgi dwójki: $\\frac{2^6}{2^5} = 2^{6 - 5} = 2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Ile cyfr ma w zapisie dziesiętnym liczba $2^9 \\cdot 5^7$?",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozbij $2^9$ na $2^2 \\cdot 2^7$, aby połączyć potęgę dwójki z potęgą piątki: $2^2 \\cdot (2^7 \\cdot 5^7)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymasz $4 \\cdot 10^7 = 40\\,000\\,000$. Czwórka i siedem zer daje łącznie $8$ cyfr."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{12^4}{3^4 \\cdot 2^6}$",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozłóż podstawę w liczniku: $12^4 = (3 \\cdot 4)^4 = 3^4 \\cdot 4^4 = 3^4 \\cdot (2^2)^4 = 3^4 \\cdot 2^8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skróć $3^4$ w liczniku i mianowniku, a następnie oblicz $\\frac{2^8}{2^6} = 2^{8 - 6} = 2^2 = 4$."
+          }
+        ]
+      }
+    ]
+  }
+}
