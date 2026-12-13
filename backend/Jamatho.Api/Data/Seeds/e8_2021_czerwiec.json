@@ -198,7 +198,7 @@
     },
     {
       "questionNumber": 7,
-      "category": "Liczby naturalne, całkowite i oś liczbowa",
+      "category": "Wyrażenia algebraiczne",
       "questionType": "TRUE_FALSE",
       "questionText": "Suma dwóch dodatnich liczb $a$ i $b$ jest równa $46$.\n\nOceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
       "imageUrl": null,

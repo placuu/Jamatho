@@ -90,7 +90,7 @@
     },
     {
       "questionNumber": 4,
-      "category": "Ułamki zwykłe i dziesiętne",
+      "category": "Wyrażenia algebraiczne",
       "questionType": "SINGLE_CHOICE",
       "questionText": "Dane są trzy wyrażenia:\n\nI. $6 \\cdot 1\\frac{2}{3}$\nII. $6 : 1,2$\nIII. $7,25 - 2\\frac{1}{4}$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczbami całkowitymi są wartości wyrażeń",
       "imageUrl": null,
