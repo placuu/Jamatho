@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Pierwiastki",
+    "description": "Pierwiastki kwadratowe i sześcienne, ich szacowanie oraz wyłączanie czynnika przed znak."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Szacowanie wartości pierwiastków",
+    "content": "### Liczby wymierne i niewymierne\nNie każdy pierwiastek daje się obliczyć dokładnie za pomocą ułamka czy liczby całkowitej:\n* Jeśli liczba podpierwiastkowa jest kwadratem liczby wymiernej (np. $\\sqrt{25} = 5$, $\\sqrt{0{,}04} = 0{,}2$), wynik jest **liczbą wymierną**.\n* W pozostałych przypadkach (np. $\\sqrt{2}$, $\\sqrt{10}$, $\\sqrt[3]{20}$) otrzymujemy **liczbę niewymierną** – jej rozwinięcie dziesiętne jest nieskończone i nieokresowe.\n\n---\n\n### Jak oszacować wartość pierwiastka kwadratowego?\nAby ustalić, między jakimi dwiema kolejnymi liczbami całkowitymi leży $\\sqrt{x}$, znajdź dwa najbliższe **kwadraty liczb całkowitych**: jeden mniejszy od $x$, a drugi większy od $x$:\n* **Lista kwadratów, którą warto znać na pamięć:** $1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225$.\n* **Przykład:** Oszacuj $\\sqrt{30}$. Liczba $30$ leży między $25$ a $36$, więc:\n  $$\\sqrt{25} < \\sqrt{30} < \\sqrt{36} \\implies 5 < \\sqrt{30} < 6$$\n  Oznacza to, że $\\sqrt{30} \\approx 5{,}48$ (czyli jest liczbą z przedziału od $5$ do $6$, bliżej $5$, bo $30$ jest bliżej $25$ niż $36$).\n\n---\n\n### Szacowanie pierwiastka sześciennego i wyrażeń z pierwiastkami\n* **Pierwiastek sześcienny ($\\sqrt[3]{x}$):** korzystamy z kolejnych **sześcianów liczb całkowitych**: $1, 8, 27, 64, 125, 216, 343, 512, 729, 1000$ (oraz ich ujemnych odpowiedników: $-1, -8, -27, -64\\dots$).\n* **ZAPAMIĘTAJ (Częsta pułapka na egzaminie – wyrażenia typu $3\\sqrt{2}$):**\n  Aby oszacować np. $3\\sqrt{2}$, **nie mnożymy** oszacowania przez $3$ (bo łatwo o błąd przy zaokrąglaniu!), lecz **włączamy liczbę $3$ pod pierwiastek**:\n  $$3\\sqrt{2} = \\sqrt{3^2 \\cdot 2} = \\sqrt{9 \\cdot 2} = \\sqrt{18}$$\n  Ponieważ $16 < 18 < 25$, to $4 < \\sqrt{18} < 5$. Gdybyśmy pomnożyli $3 \\cdot 1{,}4 = 4{,}2$, wynik również wpada między $4$ a $5$, ale metoda włączania pod pierwiastek daje zawsze stuprocentową pewność!\n* **Liczby ujemne na osi liczbowej:** Jeśli $3 < \\sqrt{11} < 4$, to po dopisaniu minusa znaki nierówności się odwracają: $$-4 < -\\sqrt{11} < -3$$",
+    "workedExample": "### Przykład 1: Szacowanie pierwiastków i zaznaczanie na osi liczbowej\nUstal, między jakimi kolejnymi liczbami całkowitymi na osi liczbowej leżą liczby: $a = \\sqrt{53}$ oraz $b = \\sqrt[3]{-40}$.\n\n**Część A: Szacowanie $a = \\sqrt{53}$**\n* **Krok 1:** Znajdź najbliższe kwadraty liczb naturalnych otaczające liczbę $53$: są to **$49$** ($7^2$) oraz **$64$** ($8^2$).\n* **Krok 2:** Zapisz nierówność: $\\sqrt{49} < \\sqrt{53} < \\sqrt{64}$, czyli **$7 < \\sqrt{53} < 8$**.\n* **Wniosek:** Na osi liczbowej liczba $\\sqrt{53}$ leży między $7$ a $8$ (nieco bliżej $7$, ponieważ $53 - 49 = 4$, a $64 - 53 = 11$).\n\n**Część B: Szacowanie $b = \\sqrt[3]{-40}$**\n* **Krok 1:** Znajdź najbliższe sześciany liczb całkowitych otaczające liczbę $-40$: są to **$-64$** ($(-4)^3$) oraz **$-27$** ($(-3)^3$).\n* **Krok 2:** Zapisz nierówność (pamiętając, że $-64 < -40 < -27$):\n  $$\\sqrt[3]{-64} < \\sqrt[3]{-40} < \\sqrt[3]{-27} \\implies -4 < \\sqrt[3]{-40} < -3$$\n\n---\n\n### Przykład 2: Szacowanie wyrażenia złożonego\nIle liczb całkowitych znajduje się na osi liczbowej między liczbami **$-\\sqrt{15}$** a **$\\sqrt{21}$**?\n\n**Krok 1: Oszacuj oba końce przedziału**\n* Ponieważ $9 < 15 < 16$, to $3 < \\sqrt{15} < 4$, więc **$-4 < -\\sqrt{15} < -3$** (czyli około $-3{,}87$).\n* Ponieważ $16 < 21 < 25$, to **$4 < \\sqrt{21} < 5$** (czyli około $4{,}58$).\n\n**Krok 2: Wypisz liczby całkowite leżące między $-3{,}87$ a $4{,}58$**\nSą to: **$-3, -2, -1, 0, 1, 2, 3, 4$**.\nŁącznie jest ich **$8$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Liczba $\\sqrt{75}$ leży na osi liczbowej między dwiema kolejnymi liczbami całkowitymi $n$ oraz $n + 1$. Ile wynosi liczba $n$?",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Znajdź dwa najbliższe kwadraty liczb całkowitych: jeden mniejszy od $75$, a drugi większy od $75$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Ponieważ $64 < 75 < 81$, to $\\sqrt{64} < \\sqrt{75} < \\sqrt{81}$, czyli $8 < \\sqrt{75} < 9$. Szukana liczba $n$ to $8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Jaka jest największa liczba całkowita mniejsza od liczby $\\sqrt[3]{100}$?",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wypisz kolejne sześciany liczb naturalnych: $1^3 = 1$, $2^3 = 8$, $3^3 = 27$, $4^3 = 64$, $5^3 = 125$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Liczba $100$ leży między $64$ a $125$, więc $4 < \\sqrt[3]{100} < 5$. Największą liczbą całkowitą mniejszą od $\\sqrt[3]{100}$ jest $4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Ile jest wszystkich liczb całkowitych dodatnich mniejszych od liczby $2\\sqrt{10}$?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Włącz czynnik $2$ pod znak pierwiastka, aby uniknąć błędu szacowania: $2\\sqrt{10} = \\sqrt{2^2 \\cdot 10} = \\sqrt{40}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Ponieważ $36 < 40 < 49$, to $6 < \\sqrt{40} < 7$. Liczby całkowite dodatnie mniejsze od $\\sqrt{40}$ to: $1, 2, 3, 4, 5, 6$ (jest ich $6$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Jaka jest najmniejsza liczba całkowita większa od liczby $-\\sqrt{42}$?",
+        "correctAnswere": "-6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw oszacuj $\\sqrt{42}$: ponieważ $36 < 42 < 49$, to $6 < \\sqrt{42} < 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dla liczby ujemnej mamy $-7 < -\\sqrt{42} < -6$ (czyli około $-6{,}48$). Na osi liczbowej pierwszą liczbą całkowitą na prawo od $-6{,}48$ jest $-6$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Ile liczb całkowitych leży na osi liczbowej między liczbami $-\\sqrt{8}$ oraz $\\sqrt{19}$?",
+        "correctAnswere": "7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oszacuj oba pierwiastki: $4 < 8 < 9 \\implies -3 < -\\sqrt{8} < -2$ oraz $16 < 19 < 25 \\implies 4 < \\sqrt{19} < 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wypisz wszystkie liczby całkowite większe od $-3$ i mniejsze od $5$: $-2, -1, 0, 1, 2, 3, 4$. Policz, ile ich jest."
+          }
+        ]
+      }
+    ]
+  }
+}

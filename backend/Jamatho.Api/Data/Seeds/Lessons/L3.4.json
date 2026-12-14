@@ -11,7 +11,7 @@
     "practiceProblems": [
       {
         "orderIndex": 1,
-        "questionText": "Która z liczb jest większa: $27^6$ czy $9^8$? Zapisz odpowiedź w postaci takiej jak w treści zadania (`27^6` lub `9^8`).",
+        "questionText": "Która z liczb jest większa: $27^6$ czy $9^8$? (Zapisz odpowiedź w postaci 27^6 lub 9^8).",
         "correctAnswere": "27^6",
         "hints": [
           {
@@ -26,7 +26,7 @@
       },
       {
         "orderIndex": 2,
-        "questionText": "Która z liczb jest większa: $4^{15}$ czy $3^{20}$? Zapisz odpowiedź w postaci `4^15` lub `3^20`.",
+        "questionText": "Która z liczb jest większa: $4^{15}$ czy $3^{20}$? (Zapisz odpowiedź w postaci 4^15 lub 3^20.)",
         "correctAnswere": "3^20",
         "hints": [
           {

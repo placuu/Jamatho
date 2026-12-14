@@ -26,7 +26,7 @@
       },
       {
         "orderIndex": 2,
-        "questionText": "Liczbę $0{,}00038$ zapisano w notacji wykładniczej jako $a \\cdot 10^{-4}$. Ile wynosi liczba $a$ (zapisz z przecinkiem, np. `3,8`)?",
+        "questionText": "Liczbę $0{,}00038$ zapisano w notacji wykładniczej jako $a \\cdot 10^{-4}$. Ile wynosi liczba $a$ (zapisz z przecinkiem, np. 1,2)?",
         "correctAnswere": "3,8",
         "hints": [
           {

@@ -26,7 +26,7 @@
       },
       {
         "orderIndex": 2,
-        "questionText": "Oblicz: $6\\frac{1}{5} - 2\\frac{3}{5}$ (wynik zapisz jako liczbę mieszaną ze spacją, np. `2 1/5`, lub jako ułamek niewłaściwy `18/5`).",
+        "questionText": "Oblicz: $6\\frac{1}{5} - 2\\frac{3}{5}$ (wynik zapisz jako liczbę mieszaną ze spacją, np. `4 1/3`, lub jako ułamek niewłaściwy, np. `13/3`).",
         "correctAnswere": "3 3/5",
         "hints": [
           {
@@ -56,7 +56,7 @@
       },
       {
         "orderIndex": 4,
-        "questionText": "Oblicz: $3 - 1\\frac{4}{9}$ (wynik zapisz w postaci `całości ułamek`).",
+        "questionText": "Oblicz: $3 - 1\\frac{4}{9}$ (wynik zapisz w postaci np. `5 1/2`).",
         "correctAnswere": "1 5/9",
         "hints": [
           {

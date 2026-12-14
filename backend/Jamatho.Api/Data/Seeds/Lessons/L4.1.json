@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Pierwiastki",
+    "description": "Pierwiastki kwadratowe i sześcienne, ich szacowanie oraz wyłączanie czynnika przed znak."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Pierwiastek kwadratowy i sześcienny",
+    "content": "### Pierwiastek kwadratowy (2. stopnia)\nPierwiastkowanie jest działaniem odwrotnym do potęgowania. **Pierwiastkiem kwadratowym** z liczby nieujemnej $a$ ($a \\ge 0$) nazywamy taką liczbę nieujemną $b$, której kwadrat jest równy $a$:\n$$\\sqrt{a} = b \\iff b^2 = a \\quad (\\text{dla } a \\ge 0, \\ b \\ge 0)$$\n* **Przykłady:** $\\sqrt{25} = 5$ (bo $5^2 = 25$), $\\sqrt{0} = 0$, $\\sqrt{1} = 1$, $\\sqrt{144} = 12$.\n* **ZAPAMIĘTAJ (Pułapka znaków):** Pierwiastek kwadratowy **nie istnieje z liczby ujemnej** (np. zapis $\\sqrt{-9}$ nie ma sensu liczbowego, bo żadna liczba podniesiona do kwadratu nie da $-9$). Wynik pierwiastka kwadratowego jest też **zawsze nieujemny** – np. $\\sqrt{16} = 4$ (nigdy $-4$!), natomiast $-\\sqrt{16} = -4$ (minus stoi przed pierwiastkiem). Warto także pamiętać, że $\\sqrt{a^2} = |a|$ (np. $\\sqrt{(-5)^2} = \\sqrt{25} = 5$).\n\n---\n\n### Pierwiastek sześcienny (3. stopnia)\n**Pierwiastkiem sześciennym** z dowolnej liczby $a$ nazywamy taką liczbę $b$, której sześcian jest równy $a$:\n$$\\sqrt[3]{a} = b \\iff b^3 = a$$\n* **Pierwiastek 3. stopnia z liczb ujemnych ISTNIEJE:** Ponieważ trzecia potęga liczby ujemnej jest ujemna, można wyciągać pierwiastek sześcienny z liczb ujemnych (i wynik jest wtedy ujemny!):\n  * $\\sqrt[3]{8} = 2$ (bo $2^3 = 8$)\n  * $\\sqrt[3]{-8} = -2$ (bo $(-2)^3 = -8$)\n  * $\\sqrt[3]{-27} = -3$ (bo $(-3)^3 = -27$)\n  * $\\sqrt[3]{125} = 5$ oraz $\\sqrt[3]{1000} = 10$\n\n---\n\n### Pierwiastki z ułamków zwykłych i dziesiętnych\n* **Ułamki zwykłe:** wyciągamy osobno pierwiastek z licznika i osobno z mianownika. **Liczbę mieszaną zawsze zamieniamy najpierw na ułamek niewłaściwy!**\n  $$\\sqrt{\\frac{9}{49}} = \\frac{\\sqrt{9}}{\\sqrt{49}} = \\frac{3}{7}, \\qquad \\sqrt{1\\frac{7}{9}} = \\sqrt{\\frac{16}{9}} = \\frac{4}{3} = 1\\frac{1}{3}$$\n* **Ułamki dziesiętne:** liczymy pierwiastek z liczby bez przecinka i dzielimy liczbę cyfr po przecinku przez stopień pierwiastka (przez $2$ dla pierwiastka kwadratowego, a przez $3$ dla sześciennego):\n  * $\\sqrt{0{,}04} = 0{,}2$ *(2 cyfry po przecinku $\\rightarrow$ 1 cyfra)*\n  * $\\sqrt[3]{0{,}027} = 0{,}3$ *(3 cyfry po przecinku $\\rightarrow$ 1 cyfra)*",
+    "workedExample": "### Przykład 1: Pierwiastki z ułamków, liczb mieszanych i liczb ujemnych\nOblicz wartość wyrażenia: $$\\sqrt{2\\frac{1}{4}} + \\sqrt[3]{-64} - \\sqrt{0{,}36}$$\n\n**Krok 1: Oblicz pierwiastek z liczby mieszanej**\nZamieniamy liczbę mieszaną na ułamek niewłaściwy:\n$$\\sqrt{2\\frac{1}{4}} = \\sqrt{\\frac{9}{4}} = \\frac{3}{2} = 1{,}5$$\n\n**Krok 2: Oblicz pierwiastek sześcienny z liczby ujemnej oraz pierwiastek z ułamka dziesiętnego**\n* $\\sqrt[3]{-64} = -4$ *(ponieważ $(-4)^3 = -64$)*\n* $\\sqrt{0{,}36} = 0{,}6$ *(ponieważ $0{,}6^2 = 0{,}36$)*\n\n**Krok 3: Podstaw obliczone wartości i wykonaj działania**\n$$1{,}5 + (-4) - 0{,}6 = 1{,}5 - 4 - 0{,}6 = -2{,}5 - 0{,}6 = -3{,}1$$\n\n---\n\n### Przykład 2: Kwadrat pierwiastka oraz pierwiastek z kwadratu\nOblicz wartość wyrażenia: $$(\\sqrt{7})^2 + \\sqrt{(-9)^2} - \\sqrt[3]{-1000}$$\n\n**Krok 1: Uprość każdy składnik osobno**\n* $(\\sqrt{7})^2 = 7$ *(podniesienie pierwiastka kwadratowego do kwadratu znosi pierwiastek)*\n* $\\sqrt{(-9)^2} = \\sqrt{81} = 9$ *(najpierw podnosimy $-9$ do kwadratu, wynik pierwiastka kwadratowego jest zawsze dodatni)*\n* $\\sqrt[3]{-1000} = -10$ *(ponieważ $(-10)^3 = -1000$)*\n\n**Krok 2: Oblicz końcowy wynik**\n$$7 + 9 - (-10) = 16 + 10 = 26$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{81} + \\sqrt[3]{-27} - \\sqrt{16}$",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz każdy pierwiastek osobno: $\\sqrt{81} = 9$, $\\sqrt[3]{-27} = -3$ oraz $\\sqrt{16} = 4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw otrzymane liczby i wykonaj działania: $9 + (-3) - 4 = 6 - 4 = 2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz i zapisz wynik w postaci ułamka niewłaściwego: $\\sqrt{3\\frac{1}{16}}$",
+        "correctAnswere": "7/4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw zamień liczbę mieszaną na ułamek niewłaściwy: $3\\frac{1}{16} = \\frac{3 \\cdot 16 + 1}{16} = \\frac{49}{16}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wyciągnij pierwiastek osobno z licznika i mianownika: $\\frac{\\sqrt{49}}{\\sqrt{16}} = \\frac{7}{4}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{0{,}09} + \\sqrt[3]{0{,}008}$ (wynik zapisz z przecinkiem).",
+        "correctAnswere": "0,5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz oba pierwiastki: $\\sqrt{0{,}09} = 0{,}3$ (bo $0{,}3^2 = 0{,}09$) oraz $\\sqrt[3]{0{,}008} = 0{,}2$ (bo $0{,}2^3 = 0{,}008$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj otrzymane ułamki dziesiętne: $0{,}3 + 0{,}2 = 0{,}5$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt[3]{-\\frac{1}{125}} \\cdot 15$",
+        "correctAnswere": "-3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz pierwiastek sześcienny z ułamka ujemnego: $\\sqrt[3]{-\\frac{1}{125}} = -\\frac{1}{5}$, ponieważ $\\left(-\\frac{1}{5}\\right)^3 = -\\frac{1}{125}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż wynik przez $15$: $-\\frac{1}{5} \\cdot 15 = -3$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{(-6)^2} + (\\sqrt{5})^2 - \\sqrt[3]{(-4)^3}$",
+        "correctAnswere": "15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Uprość każdy składnik: $\\sqrt{(-6)^2} = \\sqrt{36} = 6$, $(\\sqrt{5})^2 = 5$, natomiast $\\sqrt[3]{(-4)^3} = -4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw do wyrażenia (uważaj na dwa minusy przy ostatnim składniku): $6 + 5 - (-4) = 11 + 4 = 15$."
+          }
+        ]
+      }
+    ]
+  }
+}

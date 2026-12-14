@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Pierwiastki",
+    "description": "Pierwiastki kwadratowe i sześcienne, ich szacowanie oraz wyłączanie czynnika przed znak."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Wyłączanie czynnika przed znak pierwiastka i włączanie pod znak",
+    "content": "### Wyłączanie czynnika przed znak pierwiastka\nGdy liczba pod pierwiastkiem nie jest pełnym kwadratem (ani sześcianem), często możemy ją uprościć, **wyłączając czynnik przed znak pierwiastka**. Istnieją dwie wygodne metody:\n\n**Metoda 1 (Szukanie największego kwadratu / sześcianu):**\nRozbijamy liczbę pod pierwiastkiem na iloczyn dwóch liczb, z których **jedna jest jak największym kwadratem** (dla $\\sqrt{\\phantom{x}}$: $4, 9, 16, 25, 36, 49, 64, 81, 100\\dots$) lub **sześcianem** (dla $\\sqrt[3]{\\phantom{x}}$: $8, 27, 64, 125\\dots$), a następnie wyciągamy z niej pierwiastek:\n* **Pierwiastek kwadratowy:** $\\sqrt{50} = \\sqrt{25 \\cdot 2} = \\sqrt{25} \\cdot \\sqrt{2} = 5\\sqrt{2}$\n* **Pierwiastek sześcienny:** $\\sqrt[3]{54} = \\sqrt[3]{27 \\cdot 2} = \\sqrt[3]{27} \\cdot \\sqrt[3]{2} = 3\\sqrt[3]{2}$\n\n**Metoda 2 (Rozkład na czynniki pierwsze – niezawodna dla dużych liczb):**\n1. Rozłóż liczbę podpierwiastkową na czynniki pierwsze.\n2. Połącz jednakowe czynniki w **pary** (dla pierwiastka kwadratowego) lub w **trójki** (dla pierwiastka sześciennego).\n3. Z każdej pełnej grupy wyjmij **jedną** liczbę przed pierwiastek (jeśli wyjmujesz kilka liczb, pomnóż je przez siebie). Samotne czynniki bez pary zostają pod pierwiastkiem!\n\n---\n\n### Włączanie czynnika pod znak pierwiastka\nDziałanie odwrotne przydaje się przy porównywaniu liczb (np. czy $3\\sqrt{5} > 4\\sqrt{3}$?) oraz przy szacowaniu:\n* **Pod pierwiastek kwadratowy:** liczbę stojącą przed pierwiastkiem podnosimy do **kwadratu** i mnożymy przez liczbę pod pierwiastkiem:\n  $$a\\sqrt{b} = \\sqrt{a^2 \\cdot b} \\quad (\\text{dla } a \\ge 0, \\ b \\ge 0)$$\n  * *Przykład:* $4\\sqrt{3} = \\sqrt{4^2 \\cdot 3} = \\sqrt{16 \\cdot 3} = \\sqrt{48}$\n* **Pod pierwiastek sześcienny:** liczbę stojącą przed pierwiastkiem podnosimy do **sześcianu**:\n  $$a\\sqrt[3]{b} = \\sqrt[3]{a^3 \\cdot b}$$\n  * *Przykład:* $2\\sqrt[3]{5} = \\sqrt[3]{2^3 \\cdot 5} = \\sqrt[3]{8 \\cdot 5} = \\sqrt[3]{40}$\n\n**ZAPAMIĘTAJ (Pułapka ze znakiem minus!):**\nGdy przed pierwiastkiem kwadratowym stoi minus (np. $-3\\sqrt{2}$), pod znak pierwiastka włączamy **wyłącznie liczbę dodatnią** ($3$), a znak minus zawsze zostawiamy przed pierwiastkiem: $$-3\\sqrt{2} = -\\sqrt{3^2 \\cdot 2} = -\\sqrt{18}$$",
+    "workedExample": "### Przykład 1: Wyłączanie czynnika przed pierwiastek dwiema metodami\nWyłącz czynnik przed znak pierwiastka z liczb: **$\\sqrt{72}$** oraz **$\\sqrt[3]{250}$**.\n\n**Część A: Upraszczanie $\\sqrt{72}$**\n* **Krok 1:** Znajdź największy kwadrat dzielący $72$. Liczba $72 = 36 \\cdot 2$ (uwaga: $72 = 9 \\cdot 8$ też zadziała, ale z $8$ trzeba by jeszcze wyłączyć $4$, dlatego $36$ jest szybsze!).\n* **Krok 2:** Wyciągnij pierwiastek z $36$:\n  $$\\sqrt{72} = \\sqrt{36 \\cdot 2} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}$$\n\n**Część B: Upraszczanie $\\sqrt[3]{250}$**\n* **Krok 1:** Rozbij $250$ na iloczyn z największym sześcianem ($125 = 5^3$): $250 = 125 \\cdot 2$.\n* **Krok 2:** Wyciągnij pierwiastek sześcienny z $125$:\n  $$\\sqrt[3]{250} = \\sqrt[3]{125 \\cdot 2} = \\sqrt[3]{125} \\cdot \\sqrt[3]{2} = 5\\sqrt[3]{2}$$\n\n---\n\n### Przykład 2: Porównywanie liczb poprzez włączenie pod znak pierwiastka\nKtóra liczba jest większa: **$5\\sqrt{3}$** czy **$4\\sqrt{5}$**?\n\n**Krok 1: Włącz czynniki stojące przed pierwiastkami pod znak pierwiastka**\n* $5\\sqrt{3} = \\sqrt{5^2 \\cdot 3} = \\sqrt{25 \\cdot 3} = \\sqrt{75}$\n* $4\\sqrt{5} = \\sqrt{4^2 \\cdot 5} = \\sqrt{16 \\cdot 5} = \\sqrt{80}$\n\n**Krok 2: Porównaj liczby podpierwiastkowe**\nPonieważ $75 < 80$, więc $\\sqrt{75} < \\sqrt{80}$, czyli **$5\\sqrt{3} < 4\\sqrt{5}$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Liczbę $\\sqrt{48}$ można zapisać w postaci $a\\sqrt{3}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozbij liczbę $48$ na iloczyn z liczbą $3$: $48 = 16 \\cdot 3$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wyciągnij pierwiastek z $16$: $\\sqrt{48} = \\sqrt{16 \\cdot 3} = \\sqrt{16} \\cdot \\sqrt{3} = 4\\sqrt{3}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Po wyłączeniu czynnika przed znak pierwiastka liczba $\\sqrt{180}$ przyjmuje postać $a\\sqrt{b}$, gdzie $b$ jest liczbą pierwszą. Ile wynosi suma $a + b$?",
+        "correctAnswere": "11",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Znajdź największy kwadrat dzielący $180$: $180 = 36 \\cdot 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$\\sqrt{180} = \\sqrt{36 \\cdot 5} = 6\\sqrt{5}$, więc $a = 6$ oraz $b = 5$. Dodaj obie liczby: $6 + 5 = 11$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Liczbę $\\sqrt[3]{40}$ można zapisać w postaci $a\\sqrt[3]{5}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rozbij $40$ na iloczyn z sześcianem liczby naturalnej: $40 = 8 \\cdot 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wyciągnij pierwiastek sześcienny z $8$: $\\sqrt[3]{40} = \\sqrt[3]{8 \\cdot 5} = 2\\sqrt[3]{5}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Po włączeniu czynnika pod znak pierwiastka liczba $6\\sqrt{2}$ ma postać $\\sqrt{x}$. Ile wynosi liczba $x$?",
+        "correctAnswere": "72",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podnieś liczbę $6$ do kwadratu i wstaw ją pod pierwiastek: $6\\sqrt{2} = \\sqrt{6^2 \\cdot 2}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz iloczyn pod pierwiastkiem: $36 \\cdot 2 = 72$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "W wyrażeniu $3\\sqrt{12} = a\\sqrt{3}$ wyłącz pozostały czynnik przed znak pierwiastka. Jaka liczba kryje się pod literą $a$?",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw uprość sam pierwiastek: $\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż wyłączoną dwójkę przez trójkę stojącą już przed pierwiastkiem: $3 \\cdot 2\\sqrt{3} = 6\\sqrt{3}$."
+          }
+        ]
+      }
+    ]
+  }
+}

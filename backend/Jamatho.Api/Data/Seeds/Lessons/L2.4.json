@@ -11,7 +11,7 @@
     "practiceProblems": [
       {
         "orderIndex": 1,
-        "questionText": "Oblicz: $12{,}4 - 3{,}75$ (wynik zapisz z przecinkiem, np. `8,65`).",
+        "questionText": "Oblicz: $12{,}4 - 3{,}75$ (wynik zapisz z przecinkiem).",
         "correctAnswere": "8,65",
         "hints": [
           {

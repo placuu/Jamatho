@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Pierwiastki",
+    "description": "Pierwiastki kwadratowe i sześcienne, ich szacowanie oraz wyłączanie czynnika przed znak."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Dodawanie i odejmowanie wyrażeń z pierwiastkami",
+    "content": "### Najważniejszy zakaz w pierwiastkach!\n**ZAPAMIĘTAJ (Błąd nr 1 na egzaminie):**\nPierwiastków **NIE WOLNO** dodawać ani odejmować pod jednym znakiem pierwiastka!\n$$\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b} \\qquad \\text{oraz} \\qquad \\sqrt{a} - \\sqrt{b} \\neq \\sqrt{a - b}$$\n* **Sprawdź na przykładzie:** $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$, natomiast $\\sqrt{9 + 16} = \\sqrt{25} = 5$. Wyniki są różne ($7 \\neq 5$)! Jedyny sposób na dodanie $\\sqrt{9} + \\sqrt{16}$ to obliczenie każdego pierwiastka osobno.\n\n---\n\n### Redukcja podobnych pierwiastków\nPierwiastki o **tym samym stopniu i identycznej liczbie podpierwiastkowej** (np. $3\\sqrt{2}$ i $5\\sqrt{2}$) zachowują się dokładnie tak samo jak wyrazy podobne w algebrze (np. $3x + 5x = 8x$). Dodajemy lub odejmujemy wtedy wyłącznie **współczynniki stojące przed pierwiastkiem**, a sam pierwiastek przepisujemy bez zmian:\n$$a\\sqrt{c} + b\\sqrt{c} = (a + b)\\sqrt{c}$$\n* **Przykłady:**\n  * $4\\sqrt{3} + 7\\sqrt{3} = 11\\sqrt{3}$\n  * $6\\sqrt{5} - \\sqrt{5} = 6\\sqrt{5} - 1\\sqrt{5} = 5\\sqrt{5}$\n  * Wyrażenia $2\\sqrt{3} + 4\\sqrt{2}$ nie da się już bardziej uprościć, ponieważ liczby pod pierwiastkami są różne.\n\n---\n\n### Schemat rozwiązywania złożonych sum i różnic pierwiastków\nGdy w wyrażeniu pojawiają się pierwiastki z większych liczb (np. $\\sqrt{12} + \\sqrt{27} - \\sqrt{75}$), na pierwszy rzut oka nie są one podobne. Aby je zredukować:\n1. **Wyłącz czynnik przed znak pierwiastka** z każdego składnika (tak, aby pod pierwiastkami zostały jak najmniejsze liczby).\n2. **Pogrupuj wyrazy podobne** (te z takim samym pierwiastkiem).\n3. **Dodaj lub odejmij** liczby stojące przed jednakowymi pierwiastkami.",
+    "workedExample": "### Przykład 1: Redukcja wyrazów podobnych po wyłączeniu czynnika\nUprość wyrażenie: $$\\sqrt{50} + 2\\sqrt{18} - \\sqrt{32}$$\n\n**Krok 1: Wyłącz czynnik przed znak każdego pierwiastka**\n* $\\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$\n* $2\\sqrt{18} = 2 \\cdot \\sqrt{9 \\cdot 2} = 2 \\cdot 3\\sqrt{2} = 6\\sqrt{2}$\n* $\\sqrt{32} = \\sqrt{16 \\cdot 2} = 4\\sqrt{2}$\n\n**Krok 2: Podstaw uproszczone pierwiastki do wyrażenia**\n$$5\\sqrt{2} + 6\\sqrt{2} - 4\\sqrt{2}$$\n\n**Krok 3: Wykonaj działania na współczynnikach przed pierwiastkiem**\n$$(5 + 6 - 4)\\sqrt{2} = 7\\sqrt{2}$$\n\n---\n\n### Przykład 2: Dwa różne rodzaje pierwiastków oraz pierwiastki sześcienne\nUprość wyrażenie: $$\\sqrt{45} + \\sqrt[3]{16} - \\sqrt{20} + \\sqrt[3]{54}$$\n\n**Krok 1: Uprość każdy składnik (osobno kwadratowe, osobno sześcienne)**\n* $\\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5}$\n* $\\sqrt[3]{16} = \\sqrt[3]{8 \\cdot 2} = 2\\sqrt[3]{2}$\n* $\\sqrt{20} = \\sqrt{4 \\cdot 5} = 2\\sqrt{5}$\n* $\\sqrt[3]{54} = \\sqrt[3]{27 \\cdot 2} = 3\\sqrt[3]{2}$\n\n**Krok 2: Zredukuj wyrazy podobne osobno dla $\\sqrt{5}$ i dla $\\sqrt[3]{2}$**\n$$(3\\sqrt{5} - 2\\sqrt{5}) + (2\\sqrt[3]{2} + 3\\sqrt[3]{2}) = \\sqrt{5} + 5\\sqrt[3]{2}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Po uproszczeniu wyrażenia $\\sqrt{12} + \\sqrt{27}$ otrzymamy $a\\sqrt{3}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wyłącz czynnik przed znak pierwiastka z obu składników: $\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$ oraz $\\sqrt{27} = \\sqrt{9 \\cdot 3} = 3\\sqrt{3}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj podobne pierwiastki: $2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Wyrażenie $4\\sqrt{5} + \\sqrt{45} - \\sqrt{80}$ można zapisać w postaci $a\\sqrt{5}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Uprość drugi i trzeci pierwiastek: $\\sqrt{45} = \\sqrt{9 \\cdot 5} = 3\\sqrt{5}$ oraz $\\sqrt{80} = \\sqrt{16 \\cdot 5} = 4\\sqrt{5}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wykonaj działania: $4\\sqrt{5} + 3\\sqrt{5} - 4\\sqrt{5} = 3\\sqrt{5}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{28} - 2\\sqrt{7} + \\sqrt{63} - 3\\sqrt{7}$",
+        "correctAnswere": "0",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wyłącz czynnik przed znak pierwiastka: $\\sqrt{28} = \\sqrt{4 \\cdot 7} = 2\\sqrt{7}$ oraz $\\sqrt{63} = \\sqrt{9 \\cdot 7} = 3\\sqrt{7}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw do wyrażenia: $2\\sqrt{7} - 2\\sqrt{7} + 3\\sqrt{7} - 3\\sqrt{7} = 0$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{9 + 16} + \\sqrt{9} + \\sqrt{16}$",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "W pierwszym pierwiastku najpierw dodaj liczby pod pierwiastkiem: $\\sqrt{9 + 16} = \\sqrt{25} = 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz dwa pozostałe pierwiastki osobno ($\\sqrt{9} = 3$, $\\sqrt{16} = 4$) i dodaj wszystkie wyniki: $5 + 3 + 4 = 12$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Suma $\\sqrt[3]{24} + \\sqrt[3]{81}$ jest równa $a\\sqrt[3]{3}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wyłącz czynnik przed znak pierwiastka sześciennego: $\\sqrt[3]{24} = \\sqrt[3]{8 \\cdot 3} = 2\\sqrt[3]{3}$ oraz $\\sqrt[3]{81} = \\sqrt[3]{27 \\cdot 3} = 3\\sqrt[3]{3}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj podobne pierwiastki: $2\\sqrt[3]{3} + 3\\sqrt[3]{3} = 5\\sqrt[3]{3}$."
+          }
+        ]
+      }
+    ]
+  }
+}

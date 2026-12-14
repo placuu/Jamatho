@@ -41,7 +41,7 @@
       },
       {
         "orderIndex": 3,
-        "questionText": "Jaka jest połowa liczby $2^{16}$? Podaj wynik jako potęgę liczby $2$ (zapisz w formacie `2^15`).",
+        "questionText": "Jaka jest połowa liczby $2^{16}$? Podaj wynik jako potęgę liczby $2$ (zapisz w formacie 3^2).",
         "correctAnswere": "2^15",
         "hints": [
           {

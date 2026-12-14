@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Pierwiastki",
+    "description": "Pierwiastki kwadratowe i sześcienne, ich szacowanie oraz wyłączanie czynnika przed znak."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Mnożenie i dzielenie pierwiastków",
+    "content": "### Mnożenie pierwiastków tego samego stopnia\nIloczyn pierwiastków tego samego stopnia jest równy pierwiastkowi z iloczynu liczb podpierwiastkowych (i odwrotnie – jeden pierwiastek można rozbić na iloczyn):\n$$\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b} \\qquad \\text{oraz} \\qquad \\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{a \\cdot b}$$\n*(Dla pierwiastków kwadratowych zakładamy, że $a \\ge 0$ i $b \\ge 0$).* \n* **Przykład 1:** $\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{2 \\cdot 8} = \\sqrt{16} = 4$\n* **Przykład 2 (z liczbami przed pierwiastkami):** mnożymy osobno liczby stojące przed pierwiastkami i osobno liczby pod pierwiastkami:\n  $$2\\sqrt{3} \\cdot 5\\sqrt{6} = (2 \\cdot 5) \\cdot \\sqrt{3 \\cdot 6} = 10\\sqrt{18} = 10 \\cdot 3\\sqrt{2} = 30\\sqrt{2}$$\n* **ZAPAMIĘTAJ (Kwadrat pierwiastka):** Mnożenie dwóch identycznych pierwiastków kwadratowych usuwa pierwiastek: $\\sqrt{a} \\cdot \\sqrt{a} = (\\sqrt{a})^2 = a$ (np. $\\sqrt{7} \\cdot \\sqrt{7} = 7$).\n\n---\n\n### Dzielenie pierwiastków tego samego stopnia\nIloraz pierwiastków tego samego stopnia możemy połączyć pod jednym znakiem pierwiastka (zawsze przy $b \\neq 0$):\n$$\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}} \\qquad \\text{oraz} \\qquad \\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}} = \\sqrt[3]{\\frac{a}{b}}$$\n* **Przykład:** $\\frac{\\sqrt{75}}{\\sqrt{3}} = \\sqrt{\\frac{75}{3}} = \\sqrt{25} = 5$\n\n---\n\n### Usuwanie niewymierności z mianownika\nW matematyce unikamy zapisywania pierwiastków w mianowniku ułamka (np. $\\frac{6}{\\sqrt{2}}$). Aby usunąć pierwiastek kwadratowy z mianownika, **rozszerzamy ułamek** (mnożymy licznik i mianownik) przez ten sam pierwiastek:\n$$\\frac{a}{\\sqrt{b}} = \\frac{a \\cdot \\sqrt{b}}{\\sqrt{b} \\cdot \\sqrt{b}} = \\frac{a\\sqrt{b}}{b}$$\n* **Przykład:** $\\frac{6}{\\sqrt{2}} = \\frac{6 \\cdot \\sqrt{2}}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{6\\sqrt{2}}{2} = 3\\sqrt{2}$",
+    "workedExample": "### Przykład 1: Mnożenie i dzielenie wyrażeń z pierwiastkami\nOblicz wartość wyrażenia: $$\\frac{3\\sqrt{6} \\cdot 4\\sqrt{10}}{2\\sqrt{15}}$$\n\n**Krok 1: Pomnóż licznik (osobno liczby przed pierwiastkami i osobno pod pierwiastkami)**\n$$3\\sqrt{6} \\cdot 4\\sqrt{10} = (3 \\cdot 4) \\cdot \\sqrt{6 \\cdot 10} = 12\\sqrt{60}$$\n\n**Krok 2: Podziel liczby przed pierwiastkami oraz połącz pierwiastki pod jednym znakiem**\n$$\\frac{12\\sqrt{60}}{2\\sqrt{15}} = (12 : 2) \\cdot \\sqrt{\\frac{60}{15}} = 6\\sqrt{4}$$\n\n**Krok 3: Oblicz pierwiastek i podaj wynik**\n$$6 \\cdot 2 = 12$$\n\n---\n\n### Przykład 2: Usuwanie niewymierności z mianownika\nUsuń niewymierność z mianownika ułamka **$\\frac{15}{\\sqrt{5}}$**, a następnie oblicz wartość wyrażenia **$\\frac{15}{\\sqrt{5}} - 2\\sqrt{5}$**.\n\n**Krok 1: Rozszerz ułamek przez $\\sqrt{5}$**\n$$\\frac{15}{\\sqrt{5}} = \\frac{15 \\cdot \\sqrt{5}}{\\sqrt{5} \\cdot \\sqrt{5}} = \\frac{15\\sqrt{5}}{5}$$\n\n**Krok 2: Skróć otrzymany ułamek**\n$$\\frac{15\\sqrt{5}}{5} = 3\\sqrt{5}$$\n\n**Krok 3: Wykonaj odejmowanie**\n$$3\\sqrt{5} - 2\\sqrt{5} = \\sqrt{5}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość wyrażenia: $\\sqrt{3} \\cdot \\sqrt{27}$",
+        "correctAnswere": "9",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Połącz oba pierwiastki pod jednym znakiem mnożenia: $\\sqrt{3 \\cdot 27} = \\sqrt{81}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wyciągnij pierwiastek kwadratowy z $81$: $\\sqrt{81} = 9$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{\\sqrt{128}}{\\sqrt{2}}$",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz iloraz pierwiastków pod jednym znakiem pierwiastka: $\\sqrt{\\frac{128}{2}}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel liczby pod pierwiastkiem: $128 : 2 = 64$, a następnie oblicz $\\sqrt{64} = 8$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz iloczyn: $2\\sqrt{5} \\cdot 3\\sqrt{20}$",
+        "correctAnswere": "60",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż osobno liczby przed pierwiastkami i osobno liczby pod pierwiastkami: $(2 \\cdot 3) \\cdot \\sqrt{5 \\cdot 20} = 6\\sqrt{100}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $\\sqrt{100} = 10$, a następnie pomnóż: $6 \\cdot 10 = 60$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Po usunięciu niewymierności z mianownika ułamek $\\frac{14}{\\sqrt{7}}$ ma postać $a\\sqrt{7}$. Ile wynosi liczba $a$?",
+        "correctAnswere": "2",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż licznik i mianownik ułamka przez $\\sqrt{7}$: $\\frac{14 \\cdot \\sqrt{7}}{\\sqrt{7} \\cdot \\sqrt{7}} = \\frac{14\\sqrt{7}}{7}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skróć ułamek przez $7$: $14 : 7 = 2$, więc otrzymujesz $2\\sqrt{7}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Oblicz wartość wyrażenia: $\\frac{\\sqrt[3]{81}}{\\sqrt[3]{3}} + (\\sqrt{6})^2$",
+        "correctAnswere": "9",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Połącz pierwiastki sześcienne pod jednym znakiem: $\\sqrt[3]{\\frac{81}{3}} = \\sqrt[3]{27} = 3$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz kwadrat pierwiastka: $(\\sqrt{6})^2 = 6$. Dodaj oba wyniki: $3 + 6 = 9$."
+          }
+        ]
+      }
+    ]
+  }
+}
