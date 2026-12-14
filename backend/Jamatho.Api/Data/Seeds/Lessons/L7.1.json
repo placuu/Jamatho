@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Czym jest równanie i jak je sprawdzać?",
+    "content": "### Czym jest równanie?\n**Równanie** to dwa wyrażenia algebraiczne (lub wyrażenie algebraiczne i liczba) połączone znakiem równości ($=$):\n$$\\underbrace{3x - 5}_{\\text{Lewa strona (L)}} = \\underbrace{2x + 4}_{\\text{Prawa strona (P)}}$$\n* Wszystko, co stoi **po lewej stronie** znaku równości, oznaczamy jako **$L$** (lewa strona równania).\n* Wszystko, co stoi **po prawej stronie** znaku równości, oznaczamy jako **$P$** (prawa strona równania).\n* Litera występująca w równaniu (najczęściej $x$) to **niewiadoma**.\n\n---\n\n### Rozwiązanie równania i jak je sprawdzać?\n**Rozwiązaniem (pierwiastkiem) równania** nazywamy każdą liczbę, która po podstawieniu w miejsce niewiadomej sprawia, że **lewa strona równania jest równa prawej stronie ($L = P$)**.\n\n**Jak sprawdzić, czy podana liczba spełnia równanie?**\n1. Podstaw daną liczbę za niewiadomą **osobno do lewej strony ($L$)** i oblicz jej wartość.\n2. Podstaw tę samą liczbę **osobno do prawej strony ($P$)** i oblicz jej wartość.\n3. Porównaj otrzymane liczby:\n   * Jeśli **$L = P$**, liczba **spełnia równanie** (jest jego rozwiązaniem).\n   * Jeśli **$L \\neq P$**, liczba **nie spełnia równania**.\n\n**ZAPAMIĘTAJ:**\n* Liczbę ujemną oraz ułamek podstawiamy zawsze **w nawiasie** (np. $x^2$ dla $x = -3$ to $(-3)^2 = 9$).\n* Równanie z jedną niewiadomą może mieć: **jedno rozwiązanie** (np. $x + 2 = 5 \\implies x = 3$), **nieskończenie wiele rozwiązań** (równanie tożsamościowe, np. $2x + 2 = 2(x + 1)$ – spełnia je każda liczba!) albo **brak rozwiązań** (równanie sprzeczne, np. $x + 1 = x + 5$ – nie spełnia go żadna liczba!).",
+    "workedExample": "### Przykład 1: Sprawdzanie, czy liczba spełnia równanie\nSprawdź, która z liczb: **$4$** czy **$-2$**, jest rozwiązaniem równania:\n$$3x + 7 = x + 3$$\n\n**Sprawdzenie dla liczby $4$:**\n* **Lewa strona ($L$):** $3 \\cdot 4 + 7 = 12 + 7 = 19$\n* **Prawa strona ($P$):** $4 + 3 = 7$\n* **Porównanie:** $L \\neq P$ ($19 \\neq 7$), więc liczba **$4$ nie spełnia** tego równania.\n\n**Sprawdzenie dla liczby $-2$:**\n* **Lewa strona ($L$):** $3 \\cdot (-2) + 7 = -6 + 7 = 1$\n* **Prawa strona ($P$):** $-2 + 3 = 1$\n* **Porównanie:** $L = P$ ($1 = 1$), więc liczba **$-2$ spełnia** to równanie (jest jego rozwiązaniem).\n\n---\n\n### Przykład 2: Równanie z ułamkiem i potęgą\nSprawdź, czy liczba **$-3$** jest rozwiązaniem równania:\n$$\\frac{x^2 - 1}{2} = 1 - x$$\n\n**Krok 1: Oblicz lewą stronę ($L$) dla $x = -3$ (pamiętaj o nawiasie przy kwadracie!)**\n$$L = \\frac{(-3)^2 - 1}{2} = \\frac{9 - 1}{2} = \\frac{8}{2} = 4$$\n\n**Krok 2: Oblicz prawą stronę ($P$) dla $x = -3$**\n$$P = 1 - (-3) = 1 + 3 = 4$$\n\n**Krok 3: Wniosek**\nPonieważ **$L = P$** ($4 = 4$), liczba **$-3$** jest rozwiązaniem tego równania.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Czy liczba $5$ jest rozwiązaniem równania $4x - 7 = 2x + 3$? Wpisz `TAK` lub `NIE`.",
+        "correctAnswere": "TAK",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz lewą stronę równania dla $x = 5$: $L = 4 \\cdot 5 - 7 = 20 - 7 = 13$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz prawą stronę dla $x = 5$: $P = 2 \\cdot 5 + 3 = 10 + 3 = 13$. Ponieważ $L = P$, odpowiedź brzmi `TAK`."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Która z podanych liczb spełnia równanie $2(x + 4) = x + 5$? Wpisz `A`, jeśli jest to `-3`, `B`, jeśli jest to `3`, lub `C`, jeśli jest to `-1`.",
+        "correctAnswere": "A",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Sprawdź kolejno podane liczby, podstawiając je do lewej i prawej strony równania."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dla $x = -3$: $L = 2(-3 + 4) = 2 \\cdot 1 = 2$ oraz $P = -3 + 5 = 2$. Lewa strona równa się prawej."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Ile wynosi wartość lewej strony równania $x^2 - 3x + 1 = 11$ po podstawieniu $x = -2$?",
+        "correctAnswere": "11",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podstaw $x = -2$ w nawiasie: $L = (-2)^2 - 3 \\cdot (-2) + 1$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz kolejno: $(-2)^2 = 4$, $-3 \\cdot (-2) = +6$, a następnie dodaj wszystkie składniki: $4 + 6 + 1$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Dla jakiej wartości parametru $m$ liczba $3$ jest rozwiązaniem równania $2x + m = 11$?",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Skoro liczba $3$ spełnia równanie, to po podstawieniu $x = 3$ lewa strona musi być równa prawej ($11$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymujesz proste równanie $2 \\cdot 3 + m = 11$, czyli $6 + m = 11$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Ile rozwiązań ma równanie $3x + 4 = 3x - 2$? Wpisz `0` (brak rozwiązań), `1` (jedno rozwiązanie) lub `N` (nieskończenie wiele rozwiązań).",
+        "correctAnswere": "0",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zauważ, że po obu stronach równania znajduje się identyczny wyraz z niewiadomą ($3x$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dla każdej liczby $x$ liczba o $4$ większa od $3x$ nigdy nie będzie równa liczbie o $2$ mniejszej od $3x$ ($4 \\neq -2$), więc równanie jest sprzeczne."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Rozwiązywanie równań z jedną niewiadomą",
+    "content": "### Zasada równowagi i przenoszenie wyrazów\nRównanie działa jak **szalkowa waga w równowadze**. Aby zachować równowagę, każdą operację (dodanie, odjęcie, pomnożenie lub podzielenie przez liczbę różną od zera) musimy wykonać **jednocześnie na obu stronach równania**.\n\n**Wygodna reguła przenoszenia wyrazów:**\nPrzenosząc dowolny wyraz (liczbę lub wyraz z niewiadomą) na drugą stronę znaku równości, **zmieniamy jego znak na przeciwny** ($+$ na $-$, a $-$ na $+$):\n* Wyrazy z niewiadomą ($x$) przenosimy na jedną stronę (zwykle na lewą).\n* Wyrazy wolne (same liczby) przenosimy na drugą stronę (zwykle na prawą).\n* Na koniec **dzielimy obie strony równania przez liczbę stojącą przy niewiadomej $x$**.\n\n* **Przykład:**\n  $$5x - 7 = 2x + 8$$\n  Przenosimy $2x$ na lewą stronę (jako $-2x$), a $-7$ na prawą stronę (jako $+7$):\n  $$5x - 2x = 8 + 7 \\implies 3x = 15 \\quad /: 3 \\implies x = 5$$\n\n---\n\n### Równania z ułamkami – pozbywamy się mianowników!\n**ZAPAMIĘTAJ (Złota zasada równań z ułamkami):**\nGdy w równaniu występują ułamki liczbowe, **mnożymy obie strony równania przez wspólny mianownik** wszystkich ułamków (najlepiej ich $\\text{NWW}$). Dzięki temu wszystkie mianowniki natychmiast się skrócą!\n* **Pułapka egzaminacyjna:** Mnożymy przez wspólny mianownik **KAŻDY składnik** równania (nawet te liczby czy wyrazy, które nie są ułamkami!), a jeśli w liczniku ułamka stoi suma lub różnica (np. $\\frac{x + 3}{2}$), po skróceniu ułamka **zawsze wpisujemy licznik w nawiasie**!",
+    "workedExample": "### Przykład 1: Przenoszenie wyrazów i dzielenie przez liczbę ujemną\nRozwiąż równanie: $$4x + 11 = 7x - 10$$\n\n**Krok 1: Przenieś wyrazy z niewiadomą na lewą stronę, a liczby na prawą (ze zmianą znaku)**\n$$4x - 7x = -10 - 11$$\n\n**Krok 2: Zredukuj wyrazy podobne po obu stronach**\n$$-3x = -21$$\n\n**Krok 3: Podziel obie strony przez współczynnik przy $x$ (czyli przez $-3$)**\n$$x = \\frac{-21}{-3} = 7$$\n\n---\n\n### Przykład 2: Równanie z ułamkami\nRozwiąż równanie: $$\\frac{x + 2}{3} - \\frac{x - 1}{2} = 1$$\n\n**Krok 1: Pomnóż obie strony równania przez wspólny mianownik ($\\text{NWW}(3, 2) = 6$)**\nPamiętamy, aby pomnożyć każdy składnik (w tym jedynkę po prawej stronie!):\n$$6 \\cdot \\frac{x + 2}{3} - 6 \\cdot \\frac{x - 1}{2} = 6 \\cdot 1$$\n\n**Krok 2: Skróć mianowniki i zapisz liczniki w nawiasach**\n$$2(x + 2) - 3(x - 1) = 6$$\n\n**Krok 3: Opuść nawiasy (uważaj na minus przed drugim nawiasem!) i rozwiąż równanie**\n$$2x + 4 - 3x + 3 = 6$$\n$$-x + 7 = 6 \\implies -x = 6 - 7 \\implies -x = -1 \\quad /: (-1) \\implies x = 1$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Rozwiąż równanie: $6x - 9 = 2x + 11$",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przenieś $2x$ na lewą stronę (ze zmianą znaku na minus), a $-9$ na prawą stronę (ze zmianą znaku na plus): $6x - 2x = 11 + 9$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Uprość obie strony: $4x = 20$, a następnie podziel przez $4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Rozwiąż równanie: $3x + 14 = 8x - 6$",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przenieś wyrazy z niewiadomą na jedną stronę, a liczby na drugą: $3x - 8x = -6 - 14$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymasz $-5x = -20$. Podziel obie strony równania przez $-5$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Rozwiąż równanie z ułamkiem: $\\frac{2}{3}x - 4 = 6$",
+        "correctAnswere": "15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przenieś $-4$ na prawą stronę równania: $\\frac{2}{3}x = 6 + 4$, czyli $\\frac{2}{3}x = 10$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż obie strony przez $3$, a następnie podziel przez $2$ (czyli pomnóż przez odwrotność ułamka: $10 \\cdot \\frac{3}{2}$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Rozwiąż równanie: $\\frac{x - 1}{4} + 2 = \\frac{x + 5}{3}$",
+        "correctAnswere": "13",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż każdy składnik równania przez wspólny mianownik $12$: $3(x - 1) + 24 = 4(x + 5)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Opuść nawiasy: $3x - 3 + 24 = 4x + 20$, czyli $3x + 21 = 4x + 20$, a następnie wyznacz $x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Rozwiąż równanie: $0{,}4x + 1{,}5 = 0{,}9x - 2$ (wynik zapisz jako liczbę całkowitą).",
+        "correctAnswere": "7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Możesz pomnożyć obie strony równania przez $10$, aby pozbyć się ułamków dziesiętnych: $4x + 15 = 9x - 20$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przenieś wyrazy z niewiadomą na lewą stronę, a liczby na prawą: $4x - 9x = -20 - 15 \\implies -5x = -35$."
+          }
+        ]
+      }
+    ]
+  }
+}

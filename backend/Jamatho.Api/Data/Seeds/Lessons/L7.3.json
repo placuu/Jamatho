@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Równania z nawiasami",
+    "content": "### Schemat rozwiązywania równań z nawiasami\nGdy w równaniu występują nawiasy (mnożenie sum algebraicznych przez liczbę, jednomian lub inną sumę), zanim zaczniemy przenosić wyrazy między stronami, wykonujemy **uporządkowanie obu stron równania**:\n\n1. **Opuść wszystkie nawiasy** po lewej i prawej stronie równania (pamiętając o mnożeniu każdego wyrazu z nawiasu przez czynnik stojący przed nim oraz o zmianie znaków przy minusie).\n2. **Zredukuj wyrazy podobne** osobno po lewej stronie i osobno po prawej stronie równania.\n3. **Przenieś wyrazy z niewiadomą** na jedną stronę, a **wyrazy wolne** na drugą stronę (ze zmianą znaku!).\n4. **Podziel obie strony** przez liczbę stojącą przy niewiadomej $x$.\n\n---\n\n### Najczęstsze pułapki w równaniach z nawiasami\n**ZAPAMIĘTAJ (Błędy egzaminacyjne CKE):**\n* **Ujemna liczba przed nawiasem:** W wyrażeniu $10 - 3(x - 4)$ mnożymy każdy wyraz wewnątrz nawiasu przez **$-3$** (razem ze znakiem minus!):\n  $$10 - 3(x - 4) = 10 - 3x + 12 = 22 - 3x$$\n* **Równania z iloczynem dwóch nawiasów (redukcja $x^2$):** W klasie 8 pojawiają się równania typu $(x + 2)(x - 5) = x^2 + 11$. Po wymnożeniu lewej strony otrzymujemy $x^2 - 3x - 10 = x^2 + 11$. Wyrazy $x^2$ stoją po obu stronach z tym samym znakiem, więc **redukują się do zera** (odejmujemy $x^2$ od obu stron) i równanie staje się prostym równaniem pierwszego stopnia!\n* **Równanie tożsamościowe i sprzeczne po uproszczeniu:**\n  * Jeśli otrzymasz np. $0 = 0$ (lub $5 = 5$), równanie spełnia **każda liczba** (nieskończenie wiele rozwiązań).\n  * Jeśli otrzymasz np. $0 = 7$ (lub $-2 = 4$), równanie **nie ma rozwiązań** (jest sprzeczne).",
+    "workedExample": "### Przykład 1: Równanie z wieloma nawiasami i liczbami ujemnymi\nRozwiąż równanie: $$4(2x - 1) - 3(x + 2) = 2(x + 4) - 9$$\n\n**Krok 1: Opuść nawiasy po obu stronach równania**\n* Lewa strona: $4 \\cdot 2x + 4 \\cdot (-1) - 3 \\cdot x - 3 \\cdot 2 = 8x - 4 - 3x - 6$\n* Prawa strona: $2 \\cdot x + 2 \\cdot 4 - 9 = 2x + 8 - 9$\nOtrzymujemy: $$8x - 4 - 3x - 6 = 2x + 8 - 9$$\n\n**Krok 2: Zredukuj wyrazy podobne po lewej i po prawej stronie**\n$$5x - 10 = 2x - 1$$\n\n**Krok 3: Przenieś niewiadome na lewą stronę, a liczby na prawą**\n$$5x - 2x = -1 + 10 \\implies 3x = 9 \\quad /: 3 \\implies x = 3$$\n\n---\n\n### Przykład 2: Równanie z mnożeniem dwóch sum algebraicznych\nRozwiąż równanie: $$(x + 3)(x - 2) = (x - 4)(x + 5) + 6$$\n\n**Krok 1: Wymnóż sumy algebraiczne („każdy wyraz przez każdy”) po obu stronach**\n* Lewa strona: $x^2 - 2x + 3x - 6 = x^2 + x - 6$\n* Prawa strona: $x^2 + 5x - 4x - 20 + 6 = x^2 + x - 14$\n*(Zauważ: w tym konkretnym przykładzie po uproszczeniu mamy $x^2 + x - 6 = x^2 + x - 14$, co po odjęciu $x^2 + x$ daje $-6 = -14$ – równanie sprzeczne! A gdy po prawej stronie będzie np. $(x - 4)(x + 3) + 12$:*\n$$x^2 + x - 6 = x^2 - x - 12 + 12 \\implies x^2 + x - 6 = x^2 - x$$\n\n**Krok 2: Odejmij $x^2$ od obu stron i wyznacz $x$**\n$$x - 6 = -x \\implies x + x = 6 \\implies 2x = 6 \\implies x = 3$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Rozwiąż równanie: $3(x + 4) = 2(x + 9)$",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Opuść nawiasy po obu stronach równania: $3x + 12 = 2x + 18$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przenieś $2x$ na lewą stronę, a $12$ na prawą: $3x - 2x = 18 - 12$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Rozwiąż równanie: $5(x - 2) - 2(x - 4) = 13$",
+        "correctAnswere": "5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Opuść nawiasy, uważając na minus przed drugim nawiasem: $5x - 10 - 2x + 8 = 13$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zredukuj wyrazy podobne po lewej stronie: $3x - 2 = 13$, a następnie wyznacz $x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Rozwiąż równanie: $12 - 4(2x - 1) = 3(2 - x) - 5$",
+        "correctAnswere": "3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Opuść nawiasy po obu stronach: $12 - 8x + 4 = 6 - 3x - 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Uprość obie strony: $16 - 8x = 1 - 3x$, przenieś wyrazy z $x$ na jedną stronę, a liczby na drugą: $15 = 5x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Rozwiąż równanie: $(x + 4)(x - 1) = x^2 + 8$",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wymnóż nawiasy po lewej stronie: $x^2 - x + 4x - 4 = x^2 + 8$, czyli $x^2 + 3x - 4 = x^2 + 8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij $x^2$ od obu stron równania: $3x - 4 = 8$, a następnie rozwiąż proste równanie."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Dla jakiej wartości $x$ wyrażenie $3(2x - 5)$ przyjmuje wartość o $7$ większą od wartości wyrażenia $4(x - 1)$?",
+        "correctAnswere": "9",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz odpowiednie równanie: pierwsze wyrażenie jest równe drugiemu powiększonemu o $7$, czyli $3(2x - 5) = 4(x - 1) + 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Opuść nawiasy: $6x - 15 = 4x - 4 + 7$, czyli $6x - 15 = 4x + 3$, a następnie wyznacz $x$."
+          }
+        ]
+      }
+    ]
+  }
+}

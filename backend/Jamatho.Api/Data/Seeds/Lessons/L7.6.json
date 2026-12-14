@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+  },
+  "lesson": {
+    "orderIndex": 6,
+    "title": "Zadania tekstowe z równaniami",
+    "content": "### Schemat rozwiązywania zadań tekstowych w 5 krokach\nNa egzaminie ósmoklasisty zadania tekstowe wymagające ułożenia równania pojawiają się niemal co roku. Rozwiązuj je zawsze według stałego schematu:\n1. **Analiza treści i wprowadzenie niewiadomej ($x$):** Wybierz jedną wielkość (najlepiej najmniejszą lub tę, od której zależą pozostałe) i oznacz ją literą $x$.\n2. **Opisanie pozostałych wielkości za pomocą $x$:** Zapisz inne dane z treści zadania jako wyrażenia algebraiczne (np. *„o $5$ starszy”* $\\rightarrow x + 5$, *„$3$ razy droższy”* $\\rightarrow 3x$).\n3. **Ułożenie równania:** Znajdź w treści zdanie łączące te wielkości znakiem równości (np. łączna suma, obwód figury, porównanie dwóch sytuacji).\n4. **Rozwiązanie równania** i obliczenie wartości $x$.\n5. **Sprawdzenie z treścią zadania i odpowiedź:** Upewnij się, o co dokładnie pyta zadanie (czasami szukana odpowiedź to nie samo $x$, lecz np. $x + 5$ albo $3x$!).\n\n---\n\n### Najczęstsze typy zadań egzaminacyjnych\n* **Zadania o wieku (przesunięcie w czasie):**\n  **ZAPAMIĘTAJ:** Jeśli od dzisiaj mija $k$ lat (lub cofamy się o $k$ lat), **każdej osobie** z zadania dodajemy (lub odejmujemy) dokładnie tyle samo lat!\n  * *Przykład:* Jeśli dziś córka ma $x$ lat, a mama $3x$ lat, to **za $5$ lat** córka będzie miała **$x + 5$**, a mama **$3x + 5$**.\n* **Zadania o cenach i monetach:**\n  Łączna wartość to zawsze iloczyn liczby sztuk i ceny jednej sztuki (np. $n$ monet po $5\\text{ zł}$ ma wartość $5n\\text{ zł}$).\n* **Zadania geometryczne:**\n  Równania najczęściej układamy na podstawie wzoru na **obwód figury**, **pole** albo **sumę kątów** w trójkącie ($180^\\circ$) lub czworokącie ($360^\\circ$).",
+    "workedExample": "### Przykład 1: Zadanie o wieku z przesunięciem w czasie\nMama jest obecnie $4$ razy starsza od swojej córki. Za $6$ lat mama będzie $3$ razy starsza od córki. Ile lat ma obecnie córka, a ile mama?\n\n**Krok 1: Wprowadź niewiadomą dla obecnego wieku**\n* Obecny wiek córki: $x$\n* Obecny wiek mamy: $4x$\n\n**Krok 2: Zapisz wiek obu osób za $6$ lat**\n* Wiek córki za $6$ lat: $x + 6$\n* Wiek mamy za $6$ lat: $4x + 6$\n\n**Krok 3: Ułóż i rozwiąż równanie (za $6$ lat mama będzie $3$ razy starsza od córki)**\n$$4x + 6 = 3(x + 6)$$\n$$4x + 6 = 3x + 18 \\implies 4x - 3x = 18 - 6 \\implies x = 12$$\n\n**Krok 4: Podaj odpowiedź**\nCórka ma obecnie **$12$ lat**, a mama ma $4 \\cdot 12 = \\mathbf{48\\text{ lat}}$. *(Sprawdzenie: za $6$ lat będą miały $18$ i $54$ lata, a $54 = 3 \\cdot 18$ – zgadza się!)*\n\n---\n\n### Przykład 2: Zadanie o cenach i zakupach\nZa $3$ zeszyty i $2$ długopisy Kasia zapłaciła $26\\text{ zł}$. Jeden zeszyt był o $2\\text{ zł}$ droższy od jednego długopisu. Ile kosztował jeden długopis, a ile jeden zeszyt?\n\n**Krok 1: Oznacz ceny pojedynczych przedmiotów**\n* Cena $1$ długopisu: $x$\n* Cena $1$ zeszytu: $x + 2$\n\n**Krok 2: Ułóż równanie na łączny koszt zakupów**\n$$3(x + 2) + 2x = 26$$\n\n**Krok 3: Rozwiąż równanie**\n$$3x + 6 + 2x = 26 \\implies 5x = 20 \\implies x = 4\\text{ zł}$$\nJeden długopis kosztował **$4\\text{ zł}$**, a jeden zeszyt $4 + 2 = \\mathbf{6\\text{ zł}}$.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Suma trzech kolejnych liczb parzystych jest równa $78$. Ile wynosi największa z tych trzech liczb?",
+        "correctAnswere": "28",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz najmniejszą z tych liczb parzystych jako $x$. Kolejne liczby parzyste różnią się o $2$, więc następne to $x + 2$ oraz $x + 4$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozwiąż równanie $x + (x + 2) + (x + 4) = 78 \\implies 3x + 6 = 78 \\implies x = 24$. Największa z liczb to $x + 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Obwód prostokąta wynosi $52\\text{ cm}$. Jeden z jego boków jest o $6\\text{ cm}$ dłuższy od drugiego boku. Oblicz długość krótszego boku tego prostokąta (podaj samą liczbę w centymetrach).",
+        "correctAnswere": "10",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz krótszy bok jako $x$, wtedy dłuższy bok wynosi $x + 6$. Obwód prostokąta to $2x + 2(x + 6) = 52$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Opuść nawias i uprość równanie: $4x + 12 = 52 \\implies 4x = 40$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Tomek jest obecnie o $24$ lata młodszy od swojego taty. Za $4$ lata tata będzie $3$ razy starszy od Tomka. Ile lat ma obecnie Tomek?",
+        "correctAnswere": "8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz obecny wiek Tomka jako $x$, wtedy tata ma obecnie $x + 24$ lata. Za $4$ lata Tomek będzie miał $x + 4$, a tata $x + 28$ lat."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Ułóż równanie $x + 28 = 3(x + 4) \\implies x + 28 = 3x + 12 \\implies 16 = 2x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "W skarbonce znajduje się łącznie $25$ monet o nominałach $2\\text{ zł}$ oraz $5\\text{ zł}$. Łączna wartość wszystkich monet wynosi $86\\text{ zł}$. Ile monet pięciozłotowych jest w tej skarbonce?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz liczbę monet pięciozłotowych jako $x$. Ponieważ wszystkich monet jest $25$, monet dwuzłotowych jest $25 - x$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zapisz równanie na łączną kwotę pieniędzy: $5x + 2(25 - x) = 86 \\implies 5x + 50 - 2x = 86 \\implies 3x = 36$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "W trójkącie równoramiennym kąt przy podstawie ma miarę o $15^\\circ$ większą od kąta między ramionami. Ile stopni ma kąt przy podstawie tego trójkąta? Podaj samą liczbę bez symbolu stopni.",
+        "correctAnswere": "65",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "W trójkącie równoramiennym dwa kąty przy podstawie są równe. Oznacz kąt między ramionami jako $x$, wtedy każdy z dwóch kątów przy podstawie ma miarę $x + 15^\\circ$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Suma kątów w trójkącie wynosi $180^\\circ$: $x + 2(x + 15) = 180 \\implies 3x + 30 = 180 \\implies x = 50^\\circ$. Kąt przy podstawie wynosi $50^\\circ + 15^\\circ$."
+          }
+        ]
+      }
+    ]
+  }
+}
