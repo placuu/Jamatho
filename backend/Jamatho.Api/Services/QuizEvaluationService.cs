@@ -50,17 +50,7 @@ namespace Jamatho.Api.Services
                 bool isCorrect = false;
                 List<string> correctGapAnswers = [];
 
-                if (selectedAnswerIds.Count == 1 && correctAnswerIds.SetEquals(selectedAnswerIds))
-                {
-                    pointsEarned = question.Points;
-                    isCorrect = true;
-                }
-                else if (selectedAnswerIds.Count > 1 && correctAnswerIds.SetEquals(selectedAnswerIds))
-                {
-                    pointsEarned = question.Points;
-                    isCorrect = true;
-                }
-                else if (question.QuestionType == "GAP_FILL")
+                if (question.QuestionType == "GAP_FILL")
                 {
                     isCorrect = EvaluateGapFill(question, answer.GapAnswers);
                     if (isCorrect)
@@ -71,8 +61,14 @@ namespace Jamatho.Api.Services
                     correctGapAnswers = question.QuizAnswers
                         .Where(a => a.IsCorrect)
                         .OrderBy(a => a.SubQuestionGroup)
+                        .ThenBy(a => a.Id)
                         .Select(a => a.AnswerText)
                         .ToList();
+                }
+                else if (selectedAnswerIds.Count > 0 && correctAnswerIds.SetEquals(selectedAnswerIds))
+                {
+                    pointsEarned = question.Points;
+                    isCorrect = true;
                 }
 
                 totalEarned += pointsEarned;
