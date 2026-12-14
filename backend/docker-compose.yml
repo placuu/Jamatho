@@ -59,6 +59,8 @@ services:
   mailpit:
     image: axllent/mailpit
     container_name: jamatho-mailpit
+    ports:
+      - "8025:8025"
      
 volumes:
   jamatho_pgdata:
