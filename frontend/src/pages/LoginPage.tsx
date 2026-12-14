@@ -69,6 +69,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [isRegistering, setIsRegistering] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isForgotOpen, setIsForgotOpen] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
+  const [forgotMessage, setForgotMessage] = useState('');
+  const [isSendingReset, setIsSendingReset] = useState(false);
+
   
   //logowanie
   const handleSubmit = async (e: React.FormEvent) => {
@@ -239,9 +244,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const stepButtonLabel =
     step === 0 ? 'Pokaż krok 1' : step === 1 ? 'Pokaż krok 2' : 'Jeszcze raz';
 
+  const handleForgotSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setForgotMessage('');
+    setIsSendingReset(true);
+
+    //PODPINANKO
+    
+    setForgotMessage(
+    `Placeholder: Jeśli konto dla adresu ${forgotEmail.trim()} istnieje, wysłaliśmy link do zresetowania hasła.`
+    );
+    setIsSendingReset(false);
+  }
+
+  const openForgotModal = () => {
+    setForgotEmail(email.includes('@') ? email : '');
+    setForgotMessage('');
+    setIsForgotOpen(true);
+  }
+  
+  const closeForgotModal = () => {
+    setIsForgotOpen(false);
+    setForgotMessage('');
+  }
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between p-4 sm:p-6 md:p-8 lg:p-10 font-sans">
-      <div className={isRegisterOpen ? 'opacity-45 blur-[1.5px] pointer-events-none select-none transition-all duration-200' : 'transition-all duration-200'}>
+      <div className={(isRegisterOpen || isForgotOpen) ? 'opacity-45 blur-[1.5px] pointer-events-none select-none transition-all duration-200' : 'transition-all duration-200'}>
         {/* Górny pasek */}
         <header className="w-full max-w-340 mx-auto flex items-center justify-between gap-3 pb-6">
         <div className="flex items-center gap-3">
@@ -464,9 +492,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
-                <a href="#forgot" className="text-xs text-brand hover:underline font-extrabold">
+                <button
+                    type="button"
+                    onClick={openForgotModal}
+                    className="mt-2 text-xs text-brand hover:underline font-extrabold cursor-pointer"
+                  >
                     Nie pamiętam hasła
-                </a>
+                  </button>
               </div>
 
               <div className="flex items-center pt-1">
@@ -533,6 +565,81 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         </div>
       </footer>
       </div>
+
+{isForgotOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]">
+          <div className="relative w-full max-w-md rounded-[28px] border-[3px] border-ink bg-white p-6 shadow-pop-lg">
+            <button
+              type="button"
+              onClick={closeForgotModal}
+              aria-label="Zamknij okno resetowania hasła"
+              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white text-lg font-black text-ink transition-transform hover:scale-105 cursor-pointer"
+            >
+              ×
+            </button>
+
+            <div className="mb-5 pr-10">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-brand">
+                Odzyskiwanie konta
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-extrabold text-ink leading-none">
+                Nie pamiętasz hasła?
+              </h3>
+              <p className="mt-2 text-sm font-semibold text-content-secondary">
+                Podaj adres e-mail powiązany z Twoim kontem, a wyślemy Ci link do ustawienia nowego hasła.
+              </p>
+            </div>
+
+            <form onSubmit={handleForgotSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="forgot-email" className="mb-1.5 block text-sm font-extrabold text-ink">
+                  Adres e-mail
+                </label>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  placeholder="anna.nowak@example.com"
+                  autoComplete="email"
+                  required
+                  className="input-pop w-full h-12 px-4 text-ink text-sm font-bold placeholder:text-content-muted/60"
+                />
+              </div>
+
+              {forgotMessage && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-mint px-4 py-3 text-xs font-extrabold text-ink"
+                >
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 stroke-3" />
+                  <span>{forgotMessage}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isSendingReset}
+                className="mt-2 w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+              >
+                <span>{isSendingReset ? 'Wysyłanie…' : 'Wyślij link resetujący'}</span>
+                <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
+              </button>
+            </form>
+
+            <p className="mt-5 text-center text-sm font-semibold text-content-secondary">
+              Przypomniałeś sobie hasło?{' '}
+              <button
+                type="button"
+                onClick={closeForgotModal}
+                className="text-brand font-extrabold hover:underline cursor-pointer"
+              >
+                Wróć do logowania
+              </button>
+            </p>
+          </div>
+        </div>
+      )}
 
       {isRegisterOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]">
