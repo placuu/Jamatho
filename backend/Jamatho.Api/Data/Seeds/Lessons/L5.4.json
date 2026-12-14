@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Procenty",
+    "description": "Zamiana procentów na ułamki, obliczanie procentu liczby, podwyżki, obniżki i diagramy."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Jaki to procent? Porównywanie liczb",
+    "content": "### Jak obliczyć, jakim procentem jednej liczby jest druga?\nAby sprawdzić, jakim procentem liczby $b$ jest liczba $a$, **dzielimy liczbę $a$ przez liczbę $b$ (zapisujemy je w postaci ułamka), a otrzymany ułamek mnożymy przez $100\\%$**:\n$$\\frac{a}{b} \\cdot 100\\%$$\n* **Przykład:** Jakim procentem liczby $40$ jest liczba $14$?\n  $$\\frac{14}{40} \\cdot 100\\% = \\frac{7}{20} \\cdot 100\\% = 7 \\cdot 5\\% = 35\\%$$\n* **Zawsze uważaj na jednostki!** Przed ułożeniem ułamka obie wielkości muszą być wyrażone w **tej samej jednostce** (np. zamień metry na centymetry albo godziny na minuty: $15\\text{ min}$ to $\\frac{15\\text{ min}}{60\\text{ min}} \\cdot 100\\% = \\frac{1}{4} \\cdot 100\\% = 25\\%$ godziny).\n\n---\n\n### O ile procent więcej? O ile procent mniej? (Kluczowa pułapka CKE!)\n**ZAPAMIĘTAJ (Złota zasada mianownika):**\nGdy porównujemy dwie liczby $A$ i $B$ i pytamy, o ile procent jedna jest większa lub mniejsza od drugiej, w **mianowniku ułamka zawsze wpisujemy liczbę, do której porównujemy** (czyli tę, która stoi po słowie **„od”** lub **„niż”**):\n$$\\text{zmiana procentowa} = \\frac{\\text{różnica między liczbami}}{\\text{liczba odniesienia (po słowie „od” / „niż”)}} \\cdot 100\\%$$\n\n**Zobacz, dlaczego kolejność słów zmienia wynik (dla liczb $40$ i $50$):**\n* **O ile procent liczba $50$ jest większa OD liczby $40$?**\n  Różnica wynosi $50 - 40 = 10$. Porównujemy **od liczby $40$**, więc w mianowniku wpisujemy $40$:\n  $$\\frac{10}{40} \\cdot 100\\% = 25\\%$$\n* **O ile procent liczba $40$ jest mniejsza OD liczby $50$?**\n  Różnica nadal wynosi $10$, ale porównujemy **od liczby $50$**, więc w mianowniku wpisujemy $50$:\n  $$\\frac{10}{50} \\cdot 100\\% = 20\\%$$\nLiczba $50$ jest większa od $40$ o **$25\\%$**, ale liczba $40$ jest mniejsza od $50$ o **$20\\%$**!",
+    "workedExample": "### Przykład 1: Jakim procentem całości jest jej część?\nW klasie 8a uczy się $16$ dziewcząt oraz $9$ chłopców. Jakim procentem wszystkich uczniów tej klasy są dziewczęta, a jakim procentem liczby dziewcząt jest liczba chłopców?\n\n**Część A: Jakim procentem wszystkich uczniów są dziewczęta?**\n* **Krok 1:** Oblicz łączną liczbę uczniów w klasie (całość): $16 + 9 = 25$.\n* **Krok 2:** Ułóż ułamek i pomnóż przez $100\\%$:\n  $$\\frac{16}{25} \\cdot 100\\% = 16 \\cdot 4\\% = 64\\%$$\n\n**Część B: Jakim procentem liczby dziewcząt jest liczba chłopców?**\n* Porównujemy chłopców ($9$) do dziewcząt ($16$), więc w mianowniku wpisujemy $16$:\n  $$\\frac{9}{16} \\cdot 100\\% = \\frac{900\\%}{16} = 56{,}25\\%$$\n\n---\n\n### Przykład 2: Porównywanie „o ile procent więcej / mniej”\nBilet ulgowy do kina kosztuje $20\\text{ zł}$, a bilet normalny $25\\text{ zł}$.\na) O ile procent bilet normalny jest droższy **od** biletu ulgowego?\nb) O ile procent bilet ulgowy jest tańszy **od** biletu normalnego?\n\n**Podpunkt a) Porównujemy do biletu ulgowego ($20\\text{ zł}$):**\n* Różnica cen: $25\\text{ zł} - 20\\text{ zł} = 5\\text{ zł}$.\n* Obliczamy procent względem ceny biletu ulgowego: $$\\frac{5}{20} \\cdot 100\\% = \\frac{1}{4} \\cdot 100\\% = 25\\%$$\nBilet normalny jest droższy od ulgowego o **$25\\%$**.\n\n**Podpunkt b) Porównujemy do biletu normalnego ($25\\text{ zł}$):**\n* Różnica cen nadal wynosi $5\\text{ zł}$, ale w mianowniku wpisujemy cenę biletu normalnego ($25\\text{ zł}$):\n  $$\\frac{5}{25} \\cdot 100\\% = \\frac{1}{5} \\cdot 100\\% = 20\\%$$\nBilet ulgowy jest tańszy od normalnego o **$20\\%$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Jakim procentem liczby $80$ jest liczba $28$? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "35",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz ułamek $\\frac{28}{80}$, skróć go przez $4$, a następnie pomnóż przez $100\\%$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "$\\frac{28}{80} = \\frac{7}{20}$, a $\\frac{7}{20} \\cdot 100\\% = 7 \\cdot 5\\% = 35\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Jakim procentem $2\\text{ godzin}$ jest $18\\text{ minut}$? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień godziny na minuty, aby uzyskać wspólną jednostkę: $2\\text{ godziny} = 120\\text{ minut}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $\\frac{18}{120} \\cdot 100\\% = \\frac{3}{20} \\cdot 100\\% = 15\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "W sadzie rośnie $36$ jabłoni i $24$ grusze. Jaki procent wszystkich drzew w tym sadzie stanowią grusze? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "40",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw policz wszystkie drzewa w sadzie: $36 + 24 = 60$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel liczbę grusz przez łączną liczbę drzew i pomnóż przez $100\\%$: $\\frac{24}{60} \\cdot 100\\% = \\frac{2}{5} \\cdot 100\\% = 40\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Cena bluzy wzrosła ze $160\\text{ zł}$ do $200\\text{ zł}$. O ile procent wzrosła cena tej bluzy? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "25",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz kwotę podwyżki: $200\\text{ zł} - 160\\text{ zł} = 40\\text{ zł}$. Podwyżkę zawsze porównujemy do ceny początkowej ($160\\text{ zł}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $\\frac{40}{160} \\cdot 100\\% = \\frac{1}{4} \\cdot 100\\% = 25\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Książka kosztuje $40\\text{ zł}$, a gra planszowa kosztuje $50\\text{ zł}$. O ile procent książka jest tańsza od gry planszowej? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "20",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Różnica cen wynosi $50 - 40 = 10\\text{ zł}$. Pytanie brzmi „tańsza od gry planszowej”, więc w mianowniku wpisz cenę gry ($50\\text{ zł}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $\\frac{10}{50} \\cdot 100\\% = \\frac{1}{5} \\cdot 100\\% = 20\\%$."
+          }
+        ]
+      }
+    ]
+  }
+}

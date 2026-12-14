@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Procenty",
+    "description": "Zamiana procentów na ułamki, obliczanie procentu liczby, podwyżki, obniżki i diagramy."
+  },
+  "lesson": {
+    "orderIndex": 6,
+    "title": "Punkty procentowe i diagramy procentowe",
+    "content": "### Punkt procentowy a procent – kluczowa różnica!\nNa egzaminie ósmoklasisty bardzo często pojawiają się pytania sprawdzające, czy odróżniasz **punkt procentowy (p.p.)** od **procentu (%)**:\n* **Punkt procentowy (p.p.)** to po prostu **zwykła różnica** między dwiema wartościami wyrażonymi w procentach! Odejmujemy wtedy bezpośrednio wartości procentowe.\n* **Zmiana w procentach (%)** wymaga podzielenia różnicy (czyli liczby punktów procentowych) przez wartość początkową i pomnożenia przez $100\\%$.\n\n**Zobacz przykład na poparciu partii wyborczej:**\nPoparcie dla partii X wzrosło z **$20\\%$** do **$25\\%$**.\n* **O ile punktów procentowych wzrosło poparcie?** Odejmujemy: $25\\% - 20\\% = \\mathbf{5\\text{ punktów procentowych}}$ ($5\\text{ p.p.}$).\n* **O ile procent wzrosło poparcie?** Dzielimy przyrost ($5$) przez wartość początkową ($20$): $$\\frac{5}{20} \\cdot 100\\% = \\mathbf{25\\%}$$\nWzrost o $5$ punktów procentowych oznaczał w tym przypadku wzrost poparcia aż o $25\\%$!\n\n---\n\n### Odczytywanie i obliczanie danych z diagramów procentowych\n* **Diagram kołowy (pierścieniowy):** całe koło (kąt pełny $360^\\circ$) oznacza zawsze **$100\\%$** badanej grupy.\n  * Suma wszystkich procentów na całym diagramie kołowym musi wynosić dokładnie **$100\\%$** (często na egzaminie jeden wycinek jest oznaczony znakiem zapytania lub literą $x$ – obliczamy go, odejmując sumę pozostałych od $100\\%$).\n  * **Związek procentów z kątem środkowym wycinka:** każdy $1\\%$ całości odpowiada kątowi $360^\\circ : 100 = \\mathbf{3{,}6^\\circ}$ (np. $25\\%$ to kąt prosty $90^\\circ$, a $10\\%$ to kąt $36^\\circ$).\n* **Diagram słupkowy:** wysokość każdego słupka odpowiada liczbie osób/przedmiotów lub udziałowi procentowemu danej kategorii. Aby obliczyć udział procentowy wybranej kategorii na diagramie liczbowym, zsumuj wartości ze wszystkich słupków (całość) i podziel wartość wybranego słupka przez tę sumę.",
+    "workedExample": "### Przykład 1: Punkty procentowe i zmiana procentowa\nOprocentowanie kredytu w banku spadło z **$8\\%$** do **$6\\%$**.\na) O ile punktów procentowych spadło oprocentowanie?\nb) O ile procent spadło oprocentowanie?\n\n**Podpunkt a) Punkty procentowe (zwykłe odejmowanie):**\n$$8\\% - 6\\% = 2\\text{ punkty procentowe}$$\nOprocentowanie spadło o **$2$ punkty procentowe**.\n\n**Podpunkt b) Zmiana w procentach (porównanie do wartości początkowej $8\\%$):**\n$$\\frac{2}{8} \\cdot 100\\% = \\frac{1}{4} \\cdot 100\\% = 25\\%$$\nOprocentowanie spadło o **$25\\%$**.\n\n---\n\n### Przykład 2: Obliczenia na podstawie diagramu kołowego\nW ankiecie dotyczącej ulubionego sportu wzięło udział $200$ uczniów. Na diagramie kołowym przedstawiono wyniki: piłka nożna – $40\\%$, siatkówka – $25\\%$, koszykówka – $20\\%$, a pozostały wycinek stanowi pływanie.\na) Ilu uczniów wybrało pływanie?\nb) Jaki kąt środkowy ma wycinek odpowiadający piłce nożnej?\n\n**Podpunkt a) Liczba uczniów wybierających pływanie:**\n* **Krok 1:** Oblicz brakujący procent (całe koło to $100\\%$):\n  $$100\\% - (40\\% + 25\\% + 20\\%) = 100\\% - 85\\% = 15\\%$$\n* **Krok 2:** Oblicz $15\\%$ ze wszystkich $200$ uczniów:\n  $$0{,}15 \\cdot 200 = 30\\text{ uczniów}$$\n\n**Podpunkt b) Kąt środkowy dla piłki nożnej ($40\\%$):**\n$$40\\% \\cdot 360^\\circ = 0{,}4 \\cdot 360^\\circ = 144^\\circ$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Bezrobocie w pewnym powiecie spadło z $12\\%$ do $9\\%$. O ile punktów procentowych spadło bezrobocie? Podaj samą liczbę.",
+        "correctAnswere": "3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Różnica w punktach procentowych to zwykła różnica podanych wartości procentowych."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij mniejszą wartość od większej: $12\\% - 9\\% = 3$ punkty procentowe."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Podatek na pewien produkt wzrósł z $5\\%$ do $8\\%$. O ile procent wzrosła stawka tego podatku? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "60",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw oblicz przyrost w punktach procentowych: $8\\% - 5\\% = 3$ p.p., a następnie porównaj go do stawki początkowej ($5\\%$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $\\frac{3}{5} \\cdot 100\\% = 3 \\cdot 20\\% = 60\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Na diagramie kołowym przedstawiono wydatki rodziny w miesiącu: żywność – $35\\%$, rachunki – $30\\%$, transport – $15\\%$, a resztę stanowi oszczędzanie. Łączny budżet rodziny wynosi $4000\\text{ zł}$. Ile złotych rodzina przeznaczyła na oszczędzanie?",
+        "correctAnswere": "800",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Całe koło to $100\\%$. Oblicz, jaki procent budżetu przeznaczono na oszczędzanie: $100\\% - (35\\% + 30\\% + 15\\%) = 20\\%$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $20\\%$ z kwoty $4000\\text{ zł}$: $0{,}2 \\cdot 4000 = 800\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Na diagramie kołowym wycinek oznaczający uczniów dojeżdżających do szkoły autobusem stanowi $35\\%$ wszystkich ankietowanych. Ile stopni ma kąt środkowy tego wycinka? Podaj samą liczbę bez symbolu stopni.",
+        "correctAnswere": "126",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Cały diagram kołowy ($100\\%$) ma kąt pełny równy $360^\\circ$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $35\\%$ kąta pełnego: $0{,}35 \\cdot 360^\\circ = 126^\\circ$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Na diagramie słupkowym przedstawiono oceny z klasówki z matematyki: ocenę celującą otrzymały $3$ osoby, bardzo dobrą – $9$ osób, dobrą – $12$ osób, a dostateczną – $6$ osób (nikt nie otrzymał oceny dopuszczającej ani niedostatecznej). Jaki procent wszystkich piszących otrzymał ocenę co najmniej bardzo dobrą? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "40",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Policz wszystkich uczniów piszących klasówkę: $3 + 9 + 12 + 6 = 30$ osób. Ocena co najmniej bardzo dobra to ocena bardzo dobra lub celująca ($9 + 3 = 12$ osób)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz udział procentowy: $\\frac{12}{30} \\cdot 100\\% = \\frac{2}{5} \\cdot 100\\% = 40\\%$."
+          }
+        ]
+      }
+    ]
+  }
+}

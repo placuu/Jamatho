@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Procenty",
+    "description": "Zamiana procentów na ułamki, obliczanie procentu liczby, podwyżki, obniżki i diagramy."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Obliczanie procentu danej liczby",
+    "content": "### Jak obliczyć procent danej liczby?\nAby obliczyć $p\\%$ z danej liczby $a$, **zamieniamy procent na ułamek (zwykły lub dziesiętny), a następnie mnożymy go przez tę liczbę**:\n$$p\\% \\text{ z liczby } a = \\frac{p}{100} \\cdot a$$\n* **Przykład 1 (ułamek dziesiętny):** Oblicz $15\\%$ z liczby $240$.\n  $$15\\% \\cdot 240 = 0{,}15 \\cdot 240 = 36$$\n* **Przykład 2 (ułamek zwykły – szybkie liczenie w pamięci):** Oblicz $75\\%$ z liczby $64$.\n  $$75\\% \\cdot 64 = \\frac{3}{4} \\cdot 64 = 3 \\cdot 16 = 48$$\n* **Metoda $10\\%$ i $1\\%$ (świetna do zadań bez kalkulatora):** Najpierw wyznaczamy $10\\%$ (dzieląc liczbę przez $10$) lub $1\\%$ (dzieląc przez $100$), a potem mnożymy przez odpowiednią liczbę (np. $30\\%$ z $80$: skoro $10\\%$ to $8$, to $30\\%$ wynosi $3 \\cdot 8 = 24$).\n\n---\n\n### Zastosowania w zadaniach egzaminacyjnych (zniżki, podatki, prowizje)\n* **Rabat (zniżka):** kwota, o którą cena zostaje obniżona. Jeśli kurtka kosztuje $200\\text{ zł}$, a rabat wynosi $15\\%$, to oszczędzasz $0{,}15 \\cdot 200 = 30\\text{ zł}$ (nowa cena wynosi $200 - 30 = 170\\text{ zł}$).\n* **Podatek VAT / Prowizja / Odsetki:** kwota doliczana do ceny netto lub wynagrodzenia, obliczana jako określony procent kwoty bazowej.\n\n---\n\n### Stężenie procentowe roztworu\n**Stężenie procentowe** informuje, ile procent masy całego roztworu stanowi masa rozpuszczonej substancji (np. soli lub cukru):\n$$\\text{masa roztworu} = \\text{masa substancji} + \\text{masa wody (rozpuszczalnika)}$$\n$$\\text{masa substancji} = \\text{stężenie procentowe} \\cdot \\text{masa roztworu}$$\n* **Przykład:** W $250\\text{ g}$ roztworu soli o stężeniu $8\\%$ znajduje się $0{,}08 \\cdot 250 = 20\\text{ g}$ czystej soli (pozostałe $250 - 20 = 230\\text{ g}$ to woda).",
+    "workedExample": "### Przykład 1: Obliczanie rabatu i kwoty do zapłaty\nRower kosztował $1400\\text{ zł}$. Podczas wyprzedaży cenę obniżono o $15\\%$. Ile złotych wyniósł rabat i ile kosztuje rower po obniżce?\n\n**Krok 1: Zamień procent na ułamek i oblicz wysokość rabatu**\n$$15\\% = 0{,}15$$\n$$0{,}15 \\cdot 1400\\text{ zł} = 210\\text{ zł}$$\nRabat wyniósł **$210\\text{ zł}$**.\n\n**Krok 2: Odejmij rabat od ceny początkowej**\n$$1400\\text{ zł} - 210\\text{ zł} = 1190\\text{ zł}$$\nPo obniżce rower kosztuje **$1190\\text{ zł}$**.\n\n---\n\n### Przykład 2: Stężenie procentowe roztworu\nDo przygotowania syropu użyto $300\\text{ g}$ roztworu cukru o stężeniu $12\\%$, a następnie dolano do niego jeszcze $100\\text{ g}$ czystej wody. Ile gramów cukru znajduje się w otrzymanym syropie i jakie jest jego nowe stężenie procentowe?\n\n**Krok 1: Oblicz masę czystego cukru w początkowym roztworze**\n$$12\\% \\cdot 300\\text{ g} = 0{,}12 \\cdot 300\\text{ g} = 36\\text{ g}$$\n*(Dolewamy czystą wodę, więc masa cukru się nie zmienia – nadal wynosi $36\\text{ g}$).* \n\n**Krok 2: Oblicz nową masę całego roztworu**\n$$300\\text{ g} + 100\\text{ g} = 400\\text{ g}$$\n\n**Krok 3: Oblicz nowe stężenie procentowe**\n$$\\frac{36\\text{ g}}{400\\text{ g}} \\cdot 100\\% = \\frac{36}{4}\\% = 9\\%$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz $35\\%$ z liczby $160$.",
+        "correctAnswere": "56",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień $35\\%$ na ułamek dziesiętny ($0{,}35$) lub zwykły ($\\frac{7}{20}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż ułamek przez liczbę: $0{,}35 \\cdot 160 = 56$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Plecak kosztował $180\\text{ zł}$, a jego cenę obniżono o $20\\%$. Ile złotych kosztuje plecak po obniżce?",
+        "correctAnswere": "144",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz wartość obniżki: $20\\%$ to $\\frac{1}{5}$, więc $\\frac{1}{5} \\cdot 180 = 36\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odejmij kwotę obniżki od ceny początkowej: $180 - 36 = 144\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "W $450\\text{ g}$ solanki o stężeniu $6\\%$ znajduje się czysta sól oraz woda. Ile gramów czystej soli jest w tym roztworze?",
+        "correctAnswere": "27",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Masa substancji to iloczyn stężenia procentowego i masy całego roztworu: $6\\% \\cdot 450\\text{ g}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zamień $6\\%$ na $0{,}06$ i pomnóż: $0{,}06 \\cdot 450 = 27\\text{ g}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Pan Marek wpłacił do banku $2500\\text{ zł}$ na roczną lokatę oprocentowaną na $4\\%$ w skali roku. Ile złotych odsetek naliczy bank po jednym roku (nie uwzględniając podatku)?",
+        "correctAnswere": "100",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Odsetki po roku wynoszą $4\\%$ z wpłaconego kapitału ($2500\\text{ zł}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz $4\\% \\cdot 2500 = 0{,}04 \\cdot 2500 = 100\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Cena netto usługi wynosi $320\\text{ zł}$, a podatek VAT stanowi $23\\%$ tej kwoty. Ile złotych wynosi cena brutto (czyli cena netto powiększona o podatek VAT)? Wynik zapisz z przecinkiem (np. `125,50` lub `125,5`).",
+        "correctAnswere": "393,6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz kwotę podatku VAT: $23\\% \\cdot 320 = 0{,}23 \\cdot 320 = 73{,}6\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj podatek do ceny netto: $320 + 73{,}6 = 393{,}6\\text{ zł}$."
+          }
+        ]
+      }
+    ]
+  }
+}

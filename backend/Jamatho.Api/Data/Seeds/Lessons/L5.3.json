@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Procenty",
+    "description": "Zamiana procentów na ułamki, obliczanie procentu liczby, podwyżki, obniżki i diagramy."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Obliczanie liczby na podstawie jej procentu",
+    "content": "### Jak znaleźć całą liczbę, gdy znamy jej procent?\nCzęsto w zadaniach egzaminacyjnych znamy tylko fragment całości (np. cenę towaru **po obniżce** albo liczbę dziewcząt w klasie stanowiących określony procent) i musimy obliczyć **całość ($100\\%$)**. Możesz użyć jednej z trzech sprawdzonych metod:\n\n**Metoda 1 (Równanie z niewiadomą $x$ – uniwersalna i najbezpieczniejsza):**\n* Oznaczamy szukaną całość jako **$x$**.\n* Zapisujemy treść zadania w postaci równania: $$p\\% \\cdot x = b$$\n* Dzielimy obie strony równania przez ułamek odpowiadający $p\\%$.\n* *Przykład:* $30\\%$ pewnej liczby wynosi $42$. Jaka to liczba?\n  $$0{,}3 \\cdot x = 42 \\quad /: 0{,}3 \\implies x = 42 : 0{,}3 = 420 : 3 = 140$$\n\n**Metoda 2 (Sprowadzanie do $1\\%$ lub wspólnego dzielnika):**\n* Skoro $30\\%$ liczby to $42$, to dzieląc obie wartości przez $3$, otrzymujemy $10\\%$ liczby równe $14$.\n* Całość ($100\\%$) jest $10$ razy większa od $10\\%$, więc wynosi $14 \\cdot 10 = 140$.\n\n**Metoda 3 (Proporcja):**\n* Zapisujemy układ: $30\\% - 42$, a pod spodem $100\\% - x$, po czym mnożymy na krzyż: $x = \\frac{100 \\cdot 42}{30} = 140$.\n\n---\n\n### Najważniejsza pułapka egzaminacyjna – cena PRZED obniżką lub podwyżką!\n**ZAPAMIĘTAJ:**\nJeśli towar potaniał o $20\\%$ i teraz kosztuje $160\\text{ zł}$, to **NIE WOLNO** obliczać $20\\%$ z kwoty $160\\text{ zł}$ i dodawać tego do $160\\text{ zł}$! Dlaczego? Ponieważ rabat $20\\%$ był liczony od nieznanej **ceny początkowej ($100\\%$)**, a nie od nowej ceny!\n* **Poprawne rozumowanie:** Cena początkowa to $100\\%$. Po obniżce o $20\\%$ nowa cena stanowi $100\\% - 20\\% = 80\\%$ ceny początkowej.\n* Zapisujemy równanie: $0{,}8 \\cdot x = 160 \\implies x = 160 : 0{,}8 = 200\\text{ zł}$.",
+    "workedExample": "### Przykład 1: Obliczanie ceny przed obniżką\nKurtka zimowa po obniżce o $25\\%$ kosztuje $240\\text{ zł}$. Ile złotych kosztowała ta kurtka przed obniżką?\n\n**Krok 1: Ustal, jakim procentem ceny początkowej jest nowa cena**\nCena początkowa to $100\\%$. Po obniżce o $25\\%$ nowa cena stanowi:\n$$100\\% - 25\\% = 75\\% \\text{ ceny początkowej}$$\n\n**Krok 2: Zapisz równanie (oznaczając cenę początkową jako $x$)**\n$$75\\% \\cdot x = 240 \\implies \\frac{3}{4} x = 240$$\n\n**Krok 3: Rozwiąż równanie**\nMnożymy obie strony przez $4$ i dzielimy przez $3$:\n$$x = 240 \\cdot \\frac{4}{3} = 80 \\cdot 4 = 320\\text{ zł}$$\nPrzed obniżką kurtka kosztowała **$320\\text{ zł}$**.\n\n---\n\n### Przykład 2: Obliczanie całej trasy na podstawie pozostałej części\nTurysta przeszedł $35\\%$ zaplanowanej trasy. Do przejścia zostało mu jeszcze $26\\text{ km}$. Jaką długość ma cała trasa?\n\n**Krok 1: Oblicz, jaki procent trasy pozostał do przejścia**\nCała trasa to $100\\%$. Skoro turysta przeszedł $35\\%$, to zostało mu:\n$$100\\% - 35\\% = 65\\% \\text{ całej trasy}$$\n\n**Krok 2: Ułóż równanie i oblicz całą trasę ($x$)**\n$$0{,}65 \\cdot x = 26 \\quad /: 0{,}65$$\n$$x = 26 : 0{,}65 = 2600 : 65 = 40\\text{ km}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Liczba $36$ stanowi $15\\%$ pewnej liczby $x$. Ile wynosi liczba $x$?",
+        "correctAnswere": "240",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz równanie: $15\\% \\cdot x = 36$, czyli $0{,}15 \\cdot x = 36$ (lub podziel $36$ przez $3$, aby znaleźć $5\\%$ liczby)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel obie strony równania przez $0{,}15$: $x = 36 : 0{,}15 = 3600 : 15 = 240$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Po obniżce o $30\\%$ hulajnoga elektryczna kosztuje $840\\text{ zł}$. Ile złotych kosztowała ta hulajnoga przed obniżką?",
+        "correctAnswere": "1200",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Skoro cenę obniżono o $30\\%$, to kwota $840\\text{ zł}$ stanowi $100\\% - 30\\% = 70\\%$ ceny początkowej."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozwiąż równanie $0{,}7 \\cdot x = 840$: podziel $840$ przez $0{,}7$ ($8400 : 7 = 1200$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Po podwyżce o $20\\%$ bilet miesięczny kosztuje $144\\text{ zł}$. Ile złotych kosztował ten bilet przed podwyżką?",
+        "correctAnswere": "120",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Po podwyżce o $20\\%$ nowa cena stanowi $100\\% + 20\\% = 120\\%$ ceny początkowej."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zapisz równanie $1{,}2 \\cdot x = 144$ i oblicz $x = 144 : 1{,}2 = 1440 : 12 = 120$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "W szkole uczy się $220$ chłopców, którzy stanowią $55\\%$ wszystkich uczniów tej szkoły. Ilu uczniów uczy się łącznie w całej szkole?",
+        "correctAnswere": "400",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz liczbę wszystkich uczniów jako $x$. Wiemy, że $55\\% \\cdot x = 220$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Możesz podzielić obie strony przez $11$, aby otrzymać $5\\% \\cdot x = 20$, a następnie pomnożyć przez $20$, aby uzyskać $100\\%$, czyli $400$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Ania przeczytała $65\\%$ książki i do końca pozostało jej jeszcze $84$ stron. Ile stron ma cała książka?",
+        "correctAnswere": "240",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz, jaki procent książki nie został jeszcze przeczytany: $100\\% - 65\\% = 35\\%$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skoro $35\\%$ książki to $84$ strony, rozwiąż równanie $0{,}35 \\cdot x = 84$: $x = 84 : 0{,}35 = 8400 : 35 = 240$."
+          }
+        ]
+      }
+    ]
+  }
+}

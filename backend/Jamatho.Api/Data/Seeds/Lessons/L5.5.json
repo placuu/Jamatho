@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Procenty",
+    "description": "Zamiana procentów na ułamki, obliczanie procentu liczby, podwyżki, obniżki i diagramy."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Podwyżki i obniżki – również wielokrotne",
+    "content": "### Szybki sposób na podwyżkę i obniżkę (mnożnik procentowy)\nZamiast liczyć kwotę zmiany i dodawać ją lub odejmować w osobnym kroku, możesz obliczyć nową cenę **jednym mnożeniem**:\n* **Podwyżka o $p\\%$:** nowa wartość stanowi $(100\\% + p\\%)$ ceny początkowej.\n  * *Przykład:* podwyżka o $20\\%$ $\\rightarrow$ mnożymy cenę przez $120\\% = 1{,}2$.\n  * *Przykład:* podwyżka o $8\\%$ $\\rightarrow$ mnożymy cenę przez $108\\% = 1{,}08$.\n* **Obniżka o $p\\%$:** nowa wartość stanowi $(100\\% - p\\%)$ ceny początkowej.\n  * *Przykład:* obniżka o $15\\%$ $\\rightarrow$ mnożymy cenę przez $85\\% = 0{,}85$.\n  * *Przykład:* obniżka o $30\\%$ $\\rightarrow$ mnożymy cenę przez $70\\% = 0{,}7$.\n\n---\n\n### Podwyżki i obniżki wielokrotne – pułapka sumowania procentów!\n**ZAPAMIĘTAJ (Błąd nr 1 na egzaminie CKE):**\nProcentów przy kolejnych zmianach ceny **NIGDY nie wolno dodawać ani odejmować**! Dlaczego? Ponieważ **druga zmiana jest liczona od NOWEJ ceny** (już zmienionej po pierwszym etapie), a nie od ceny początkowej!\n\n* **Przykład klasycznej pułapki:** Towar kosztował $100\\text{ zł}$. Najpierw jego cenę **podniesiono o $10\\%$**, a potem **obniżono o $10\\%$**. Czy wróciła do $100\\text{ zł}$? **NIE!**\n  1. Po podwyżce o $10\\%$: $100\\text{ zł} \\cdot 1{,}1 = 110\\text{ zł}$.\n  2. Po obniżce o $10\\%$ (liczonej od $110\\text{ zł}$!): $110\\text{ zł} \\cdot 0{,}9 = 99\\text{ zł}$.\n  Cena końcowa wynosi $99\\text{ zł}$, czyli jest o $1\\%$ niższa od początkowej!\n* **Zasada uniwersalna:** Jeśli cena początkowa nie jest podana w treści zadania (np. *„cenę pewnego towaru obniżono o $20\\%$, a następnie podwyższono o $25\\%$”*), **przyjmyj za cenę początkową $100\\text{ zł}$** (lub $100\\%$) – wtedy wynik od razu wskaże procentową zmianę względem ceny wyjściowej!",
+    "workedExample": "### Przykład 1: Dwie kolejne obniżki ceny\nTelewizor kosztował $2000\\text{ zł}$. Najpierw jego cenę obniżono o $10\\%$, a po miesiącu nową cenę obniżono jeszcze o $20\\%$. Ile złotych kosztuje telewizor po obu obniżkach i o ile procent łącznie spadła jego cena?\n\n**Krok 1: Oblicz cenę po pierwszej obniżce (o $10\\%$)**\nPo obniżce o $10\\%$ cena stanowi $90\\%$ ceny początkowej:\n$$2000\\text{ zł} \\cdot 0{,}9 = 1800\\text{ zł}$$\n\n**Krok 2: Oblicz cenę po drugiej obniżce (o $20\\%$ od kwoty $1800\\text{ zł}$)**\nPo obniżce o $20\\%$ cena stanowi $80\\%$ aktualnej ceny:\n$$1800\\text{ zł} \\cdot 0{,}8 = 1440\\text{ zł}$$\nTelewizor kosztuje obecnie **$1440\\text{ zł}$**.\n\n**Krok 3: Oblicz łączną obniżkę procentową względem ceny początkowej**\nCena spadła z $2000\\text{ zł}$ do $1440\\text{ zł}$, czyli o $2000 - 1440 = 560\\text{ zł}$:\n$$\\frac{560}{2000} \\cdot 100\\% = \\frac{28}{100} \\cdot 100\\% = 28\\%$$\n*(Zauważ: dwie obniżki o $10\\%$ i $20\\%$ dały łącznie obniżkę o **$28\\%$**, a nie o $30\\%$!)*\n\n---\n\n### Przykład 2: Zadanie bez podanej ceny początkowej\nCenę roweru podwyższono o $20\\%$, a po sezonie obniżono o $25\\%$. Czy cena końcowa jest wyższa, czy niższa od początkowej i o ile procent?\n\n**Krok 1: Przyjmij wygodną cenę początkową: $100\\text{ zł}$**\n* Po podwyżce o $20\\%$: $100\\text{ zł} \\cdot 1{,}2 = 120\\text{ zł}$.\n* Po obniżce o $25\\%$ (od kwoty $120\\text{ zł}$): $120\\text{ zł} \\cdot 0{,}75 = 90\\text{ zł}$.\n\n**Krok 2: Porównaj cenę końcową ($90\\text{ zł}$) z ceną początkową ($100\\text{ zł}$)**\nCena końcowa jest **niższa** od początkowej o $100\\text{ zł} - 90\\text{ zł} = 10\\text{ zł}$, czyli dokładnie o **$10\\%$**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Laptop kosztował $3000\\text{ zł}$. Najpierw jego cenę obniżono o $10\\%$, a następnie nową cenę obniżono jeszcze o $10\\%$. Ile złotych kosztuje laptop po obu obniżkach?",
+        "correctAnswere": "2430",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Po pierwszej obniżce o $10\\%$ cena wynosi $3000 \\cdot 0{,}9 = 2700\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Drugą obniżkę o $10\\%$ policz od kwoty $2700\\text{ zł}$: $2700 \\cdot 0{,}9 = 2430\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Cenę pewnego towaru najpierw podwyższono o $20\\%$, a następnie obniżono o $20\\%$. O ile procent cena końcowa jest niższa od ceny początkowej? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przyjmij cenę początkową równą $100\\text{ zł}$. Po podwyżce o $20\\%$ cena wynosi $120\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Obniż cenę $120\\text{ zł}$ o $20\\%$: $120 \\cdot 0{,}8 = 96\\text{ zł}$. Różnica względem $100\\text{ zł}$ wynosi $4\\text{ zł}$, czyli $4\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Kurtka kosztowała $400\\text{ zł}$. Najpierw jej cenę podwyższono o $15\\%$, a po sezonie obniżono o $20\\%$. Ile złotych kosztuje kurtka po obu zmianach?",
+        "correctAnswere": "368",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Po podwyżce o $15\\%$ cena wynosi $400 \\cdot 1{,}15 = 460\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Teraz obniż kwotę $460\\text{ zł}$ o $20\\%$: $460 \\cdot 0{,}8 = 368\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Cenę towaru obniżono dwukrotnie: najpierw o $20\\%$, a następnie o $25\\%$. O ile procent łącznie obniżono cenę tego towaru względem ceny początkowej? Podaj samą liczbę bez znaku `%`.",
+        "correctAnswere": "40",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przyjmij cenę początkową równą $100\\text{ zł}$. Po pierwszej obniżce o $20\\%$ cena wynosi $80\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Po drugiej obniżce o $25\\%$ (czyli o $\\frac{1}{4}$ z $80\\text{ zł}$) cena wynosi $80 \\cdot 0{,}75 = 60\\text{ zł}$. Cena spadła ze $100\\text{ zł}$ do $60\\text{ zł}$, czyli o $40\\%$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Po dwóch kolejnych obniżkach – najpierw o $20\\%$, a potem o $10\\%$ – zegarek kosztuje $360\\text{ zł}$. Ile złotych kosztował ten zegarek przed pierwszą obniżką?",
+        "correctAnswere": "500",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Cofnij się o jeden krok: przed drugą obniżką (o $10\\%$) kwota $360\\text{ zł}$ stanowiła $90\\%$ ceny, więc cena pośrednia wynosiła $360 : 0{,}9 = 400\\text{ zł}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przed pierwszą obniżką (o $20\\%$) kwota $400\\text{ zł}$ stanowiła $80\\%$ ceny początkowej: $400 : 0{,}8 = 500\\text{ zł}$."
+          }
+        ]
+      }
+    ]
+  }
+}
