@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Wyrażenia algebraiczne",
+    "description": "Budowanie wyrażeń z literami, obliczanie ich wartości, redukcja wyrazów podobnych oraz działania na sumach algebraicznych."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Jednomiany i redukcja wyrazów podobnych",
+    "content": "### Czym jest jednomian i jak go uporządkować?\n**Jednomian** to najprostsze wyrażenie algebraiczne, w którym występują wyłącznie liczby, litery oraz **mnożenie** (np. $5x$, $-3a^2b$, $\\frac{1}{2}y$, a także sama liczba, np. $7$). Nie ma w nim dodawania, odejmowania ani dzielenia przez zmienną.\n\n**Porządkowanie jednomianu** polega na zapisaniu go w czytelnej, standardowej postaci:\n1. **Na samym początku** umieszczamy **jedną liczbę** (wymnażamy wszystkie liczby i ustalamy znak) – nazywamy ją **współczynnikiem liczbowym** jednomianu.\n2. **Następnie** zapisujemy litery w **kolejności alfabetycznej**, łącząc jednakowe litery w potęgi (np. $x \\cdot x = x^2$).\n* **Przykład:** Uporządkuj jednomian $3b \\cdot (-2a) \\cdot b$.\n  * Mnożymy liczby: $3 \\cdot (-2) = -6$ (to jest współczynnik liczbowy).\n  * Porządkujemy litery alfabetycznie: $a \\cdot b \\cdot b = ab^2$.\n  * Uporządkowany jednomian to: **$-6ab^2$**.\n\n---\n\n### Wyrazy podobne i ich redukcja\n**Wyrazy podobne** to jednomiany, które po uporządkowaniu mają **identyczną część literową** (te same litery w tych samych potęgach). Różnią się one wyłącznie współczynnikami liczbowymi:\n* **Przykłady wyrazów podobnych:** $4x^2$ i $-7x^2$ oraz $2ab$ i $5ba$ (ponieważ po uporządkowaniu $5ba = 5ab$!).\n* **To NIE SĄ wyrazy podobne:** $3x$ i $3x^2$ (inne potęgi przy $x$!) oraz $4a^2b$ i $4ab^2$.\n\n**Redukcja wyrazów podobnych** polega na dodaniu lub odjęciu ich współczynników liczbowych i przepisaniu wspólnej części literowej bez zmian:\n$$5x^2 + 3x - 2x^2 + 4x = (5 - 2)x^2 + (3 + 4)x = 3x^2 + 7x$$\n**ZAPAMIĘTAJ:** Nie łącz ze sobą wyrazów, które nie są podobne (np. zapisu $3x^2 + 7x$ nie da się już bardziej uprościć!). Jeśli dwa wyrazy mają przeciwne współczynniki (np. $4x$ i $-4x$), to **redukują się do zera** ($4x - 4x = 0$).",
+    "workedExample": "### Przykład 1: Porządkowanie jednomianów\nUporządkuj jednomiany i wskaż, które z nich są wyrazami podobnymi:\n$$A = 4x \\cdot (-3y) \\cdot x, \\qquad B = 5y \\cdot 2x^2, \\qquad C = -2x \\cdot 6y$$\n\n**Krok 1: Uporządkuj każdy jednomian osobno**\n* $A = 4 \\cdot (-3) \\cdot x \\cdot x \\cdot y = -12x^2y$\n* $B = 5 \\cdot 2 \\cdot x^2 \\cdot y = 10x^2y$\n* $C = -2 \\cdot 6 \\cdot x \\cdot y = -12xy$\n\n**Krok 2: Porównaj części literowe**\nJednomiany **$A$** oraz **$B$** są wyrazami podobnymi, ponieważ oba mają identyczną część literową **$x^2y$** (jednomian $C$ ma część literową $xy$, więc nie jest do nich podobny).\n\n---\n\n### Przykład 2: Redukcja wyrazów podobnych i obliczanie wartości\nUprość wyrażenie, a następnie oblicz jego wartość dla **$a = -3$**:\n$$4a^2 - 7a + 5 - 3a^2 + 9a - 8$$\n\n**Krok 1: Pogrupuj wyrazy podobne (pamiętaj o znakach stojących przed wyrazami!)**\n* Wyrazy z $a^2$: $4a^2 - 3a^2 = 1a^2 = a^2$\n* Wyrazy z $a$: $-7a + 9a = 2a$\n* Wyrazy wolne (same liczby): $5 - 8 = -3$\nOtrzymujemy uproszczone wyrażenie: $$a^2 + 2a - 3$$\n\n**Krok 2: Podstaw $a = -3$ (w nawiasie!) i oblicz wartość**\n$$(-3)^2 + 2 \\cdot (-3) - 3 = 9 - 6 - 3 = 0$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Jaki jest współczynnik liczbowy jednomianu $-3a \\cdot 4b \\cdot (-2a)$ po jego uporządkowaniu?",
+        "correctAnswere": "24",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Współczynnik liczbowy to wynik pomnożenia wszystkich liczb występujących w jednomianie."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż kolejno liczby: $(-3) \\cdot 4 \\cdot (-2) = (-12) \\cdot (-2) = 24$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Uporządkuj jednomian $2y \\cdot 3x \\cdot y^2$ (zapisz bez spacji, pamiętając o kolejności alfabetycznej liter, np. `5a^2b`).",
+        "correctAnswere": "6xy^3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż liczby: $2 \\cdot 3 = 6$, a litery ustaw alfabetycznie (najpierw $x$, potem $y$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Połącz potęgi tej samej litery: $y \\cdot y^2 = y^3$. Zapisz wynik w postaci `6xy^3`."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Zredukuj wyrazy podobne w wyrażeniu: $7x - 4y - 9x + 6y$ (wynik zapisz bez spacji, zaczynając od wyrazu z literą $x$, np. `3x-5y`).",
+        "correctAnswere": "-2x+2y",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Połącz osobno wyrazy z literą $x$: $7x - 9x = -2x$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Połącz osobno wyrazy z literą $y$: $-4y + 6y = +2y$. Zapisz oba składniki razem."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Uprość wyrażenie $5a^2 - 3a + 2 - 4a^2 + 3a - 7$, a następnie oblicz jego wartość dla $a = -4$.",
+        "correctAnswere": "11",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zredukuj wyrazy podobne: $5a^2 - 4a^2 = a^2$, wyrazy $-3a + 3a$ redukują się do $0$, a $2 - 7 = -5$. Wyrażenie upraszcza się do $a^2 - 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw $a = -4$ w nawiasie: $(-4)^2 - 5 = 16 - 5 = 11$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Który jednomian jest wyrazem podobnym do jednomianu $-4ba^2$? Wpisz `A`, jeśli jest to `7ab^2`, `B`, jeśli jest to `3a^2b`, lub `C`, jeśli jest to `-4ab`.",
+        "correctAnswere": "B",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Uporządkuj wyjściowy jednomian alfabetycznie: $-4ba^2 = -4a^2b$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Szukasz jednomianu, którego część literowa po uporządkowaniu to dokładnie $a^2b$."
+          }
+        ]
+      }
+    ]
+  }
+}

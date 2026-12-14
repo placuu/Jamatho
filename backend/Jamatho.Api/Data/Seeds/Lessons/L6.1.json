@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Wyrażenia algebraiczne",
+    "description": "Budowanie wyrażeń z literami, obliczanie ich wartości, redukcja wyrazów podobnych oraz działania na sumach algebraicznych."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Zapisywanie wyrażeń algebraicznych",
+    "content": "### Czym jest wyrażenie algebraiczne?\n**Wyrażenie algebraiczne** to zapis matematyczny, w którym obok liczb i znaków działań występują **litery** (zwane **zmiennymi**), np. $2x + 5$, $a^2 - b$, $\\frac{n + 1}{3}$. Litery zastępują nieznane lub zmieniające się liczby.\n\n**Ważne zasady zapisu (konwencja algebraiczna):**\n* **Pomijamy znak mnożenia** między liczbą a literą oraz między dwiema różnymi literami (zamiast $4 \\cdot x$ piszemy $4x$, a zamiast $a \\cdot b$ piszemy $ab$). **Uwaga:** znaku mnożenia nigdy nie pomijamy między dwiema liczbami!\n* **Liczba zawsze stoi przed literą** (piszemy $7a$, a nie $a7$).\n* **Jedynki nie zapisujemy:** zamiast $1x$ piszemy po prostu $x$, a zamiast $-1x$ piszemy $-x$.\n\n---\n\n### Słowniczek tłumaczeń z języka polskiego na język algebry\nNa egzaminie ósmoklasisty bardzo ważne jest dokładne czytanie treści zadań tekstowych:\n* **liczba o $5$ większa od $x$:** $x + 5$\n* **liczba o $5$ mniejsza od $x$:** $x - 5$ *(kolejność przy odejmowaniu ma kluczowe znaczenie!)*\n* **liczba $5$ razy większa od $x$:** $5x$\n* **liczba $5$ razy mniejsza od $x$ (jedna piąta liczby $x$):** $\\frac{x}{5}$ lub $\\frac{1}{5}x$\n* **liczba o $20\\%$ większa od $x$:** $1{,}2x$ *(ponieważ $100\\% + 20\\% = 120\\% = 1{,}2$)*\n* **liczba o $20\\%$ mniejsza od $x$:** $0{,}8x$ *(ponieważ $100\\% - 20\\% = 80\\% = 0{,}8$)*\n* **suma kwadratów liczb $a$ i $b$:** $a^2 + b^2$\n* **kwadrat sumy liczb $a$ i $b$:** $(a + b)^2$\n\n---\n\n### Zapisywanie własności liczb (klasyka dowodów na CKE!)\n**ZAPAMIĘTAJ (Wzory, które otwierają zadania na dowodzenie):**\n* **Dowolna liczba parzysta:** $2n$ *(gdzie $n$ jest liczbą całkowitą)*\n* **Dowolna liczba nieparzysta:** $2n + 1$ lub $2n - 1$\n* **Trzy kolejne liczby całkowite:** $n, \\ n + 1, \\ n + 2$ *(lub wygodniej: $n - 1, \\ n, \\ n + 1$)*\n* **Trzy kolejne liczby parzyste:** $2n, \\ 2n + 2, \\ 2n + 4$\n* **Liczba dwucyfrowa** o cyfrze dziesiątek $a$ i cyfrze jedności $b$: **$10a + b$** *(nigdy $ab$, bo $ab$ oznacza mnożenie!)*.",
+    "workedExample": "### Przykład 1: Tłumaczenie opisów słownych na wyrażenia algebraiczne\nZapisz za pomocą wyrażeń algebraicznych:\na) iloczyn liczby $a$ i różnicy liczb $b$ oraz $c$,\nb) kwadrat sumy liczb $x$ i $y$ pomniejszony o podwojony iloczyn tych liczb,\nc) cenę roweru po obniżce o $15\\%$, jeśli przed obniżką kosztował $k\\text{ zł}$.\n\n**Rozwiązanie:**\n* **a)** Najpierw zapisujemy różnicę liczb $b$ oraz $c$ w nawiasie: $(b - c)$, a następnie mnożymy ją przez $a$: **$a(b - c)$** *(bez nawiasu zapis $ab - c$ oznaczałby coś zupełnie innego!)*.\n* **b)** Suma liczb $x$ i $y$ to $(x + y)$, jej kwadrat to $(x + y)^2$, a podwojony iloczyn to $2xy$. Otrzymujemy: **$(x + y)^2 - 2xy$**.\n* **c)** Cena początkowa to $100\\% k$. Po obniżce o $15\\%$ zostaje $85\\%$ ceny początkowej, czyli **$0{,}85k$**.\n\n---\n\n### Przykład 2: Zapisywanie obwodu i pola figury za pomocą zmiennych\nProstokąt ma bok długości $x\\text{ cm}$, a jego drugi bok jest o $4\\text{ cm}$ dłuższy. Zapisz w jak najprostszej postaci obwód oraz pole tego prostokąta.\n\n**Krok 1: Zapisz długości obu boków prostokąta**\n* Pierwszy bok: $x$\n* Drugi bok (o $4\\text{ cm}$ dłuższy): $x + 4$\n\n**Krok 2: Zapisz wzór na obwód prostokąta**\n$$\\text{Obw} = 2 \\cdot x + 2 \\cdot (x + 4) = 2x + 2x + 8 = 4x + 8$$\n\n**Krok 3: Zapisz wzór na pole prostokąta**\n$$P = x(x + 4) = x^2 + 4x$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Zapisz w jak najprostszej postaci wyrażenie oznaczające liczbę o $30\\%$ większą od liczby $x$ (zapisz z przecinkiem bez spacji, np. `1,5x`).",
+        "correctAnswere": "1,3x",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Liczba $x$ to $100\\%x$. Zwiększenie jej o $30\\%$ daje $100\\% + 30\\% = 130\\%$ liczby $x$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zamień $130\\%$ na ułamek dziesiętny i dopisz zmienną $x$ bez znaku mnożenia."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Bilet ulgowy do muzeum kosztuje $x\\text{ zł}$, a bilet normalny jest od niego o $8\\text{ zł}$ droższy. Ile złotych trzeba zapłacić łącznie za $2$ bilety normalne i $3$ bilety ulgowe? Zapisz wyrażenie w najprostszej postaci (np. `4x+10`).",
+        "correctAnswere": "5x+16",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Cena jednego biletu normalnego to $(x + 8)\\text{ zł}$. Zapisz sumę kosztów: $2(x + 8) + 3x$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Opuść nawias i dodaj wyrazy z literą $x$: $2x + 16 + 3x = 5x + 16$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Zapisz sumę trzech kolejnych liczb naturalnych, z których najmniejszą jest $n$. Podaj wynik w jak najprostszej postaci (np. `2n+5`).",
+        "correctAnswere": "3n+3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Kolejne liczby naturalne różnią się o $1$, więc te trzy liczby to: $n$, $n + 1$ oraz $n + 2$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj wszystkie trzy wyrażenia do siebie: $n + (n + 1) + (n + 2)$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Jaka jest wartość dwucyfrowej liczby naturalnej, której cyfrą dziesiątek jest $x$, a cyfrą jedności jest $y$? Zapisz odpowiednie wyrażenie (np. `100a+b`).",
+        "correctAnswere": "10x+y",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Przypomnij sobie zapis dziesiętny liczby, np. $47 = 10 \\cdot 4 + 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż cyfrę dziesiątek ($x$) przez $10$ i dodaj cyfrę jedności ($y$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Który zapis poprawnie opisuje „różnicę kwadratów liczb $a$ i $b$”: wpisz `A`, jeśli jest to `(a-b)^2`, lub `B`, jeśli jest to `a^2-b^2`.",
+        "correctAnswere": "B",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zwróć uwagę na kolejność słów: najpierw występują „kwadraty liczb $a$ i $b$” ($a^2$ oraz $b^2$), a następnie ich „różnica”."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wyrażenie $(a - b)^2$ to „kwadrat różnicy”, natomiast „różnica kwadratów” to $a^2 - b^2$."
+          }
+        ]
+      }
+    ]
+  }
+}

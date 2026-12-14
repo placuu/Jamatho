@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Wyrażenia algebraiczne",
+    "description": "Budowanie wyrażeń z literami, obliczanie ich wartości, redukcja wyrazów podobnych oraz działania na sumach algebraicznych."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Mnożenie sum algebraicznych",
+    "content": "### Mnożenie sumy algebraicznej przez jednomian\nAby pomnożyć sumę algebraiczną przez jednomian, **mnożymy każdy wyraz tej sumy przez ten jednomian**, a następnie dodajemy otrzymane iloczyny (korzystamy z prawa rozdzielności mnożenia względem dodawania):\n$$a(b + c) = ab + ac \\qquad \\text{oraz} \\qquad a(b - c) = ab - ac$$\n* **Przykład 1:** $3x(2x - 5) = 3x \\cdot 2x + 3x \\cdot (-5) = 6x^2 - 15x$\n* **Przykład 2 (z ujemnym jednomianem przed nawiasem):**\n  $$-4a(a - 3b + 2) = -4a^2 + 12ab - 8a$$\n  *(Uważaj na znaki! Mnożenie przez liczbę ujemną zmienia znak każdego wyrazu w nawiasie na przeciwny).* \n\n---\n\n### Mnożenie dwóch sum algebraicznych („każdy przez każdy”)\nAby pomnożyć dwie sumy algebraiczne, **mnożymy każdy wyraz pierwszej sumy przez każdy wyraz drugiej sumy**, a na koniec redukujemy wyrazy podobne:\n$$(a + b)(c + d) = ac + ad + bc + bd$$\n* **Przykład:**\n  $$(x + 3)(x - 5) = x \\cdot x + x \\cdot (-5) + 3 \\cdot x + 3 \\cdot (-5) = x^2 - 5x + 3x - 15 = x^2 - 2x - 15$$\n\n---\n\n### Najważniejsze pułapki na egzaminie CKE!\n**ZAPAMIĘTAJ (Błędy, które kosztują punkty):**\n* **Kwadrat sumy i kwadrat różnicy:** Zapis $(x + 4)^2$ oznacza mnożenie nawiasu przez samego siebie, a **NIE** podniesienie do kwadratu osobno $x$ i osobno $4$!\n  $$(x + 4)^2 = (x + 4)(x + 4) = x^2 + 4x + 4x + 16 = x^2 + 8x + 16$$\n  $$(x - 3)^2 = (x - 3)(x - 3) = x^2 - 3x - 3x + 9 = x^2 - 6x + 9$$\n* **Minus przed iloczynem dwóch nawiasów:** Gdy odejmujesz iloczyn sum algebraicznych, np. $10 - (x + 2)(x - 3)$, najpierw wymnóż oba nawiasy **wewnątrz dużego nawiasu**, a dopiero w kolejnym kroku opuść nawias ze zmianą znaków:\n  $$10 - (x^2 - 3x + 2x - 6) = 10 - (x^2 - x - 6) = 10 - x^2 + x + 6 = -x^2 + x + 16$$",
+    "workedExample": "### Przykład 1: Mnożenie sum algebraicznych z redukcją wyrazów podobnych\nUprość wyrażenie: $$(2x - 3)(x + 4) - 2x(x - 1)$$\n\n**Krok 1: Wymnóż pierwszą parę nawiasów („każdy wyraz przez każdy”)**\n$$(2x - 3)(x + 4) = 2x \\cdot x + 2x \\cdot 4 - 3 \\cdot x - 3 \\cdot 4 = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12$$\n\n**Krok 2: Wymnóż drugi nawias przez jednomian $-2x$ (pamiętając o znaku minus!)**\n$$-2x(x - 1) = -2x \\cdot x - 2x \\cdot (-1) = -2x^2 + 2x$$\n\n**Krok 3: Połącz oba wyniki i zredukuj wyrazy podobne**\n$$(2x^2 + 5x - 12) + (-2x^2 + 2x) = (2x^2 - 2x^2) + (5x + 2x) - 12 = 7x - 12$$\n\n---\n\n### Przykład 2: Zastosowanie mnożenia sum w geometrii\nDany jest prostokąt o bokach długości $(x + 5)\\text{ cm}$ oraz $(x - 2)\\text{ cm}$ (gdzie $x > 2$). Zapisz w najprostszej postaci pole tego prostokąta i oblicz je dla $x = 6$.\n\n**Krok 1: Zapisz wzór na pole i wymnóż nawiasy**\n$$P = (x + 5)(x - 2) = x^2 - 2x + 5x - 10 = x^2 + 3x - 10$$\n\n**Krok 2: Oblicz pole dla $x = 6$**\n$$P = 6^2 + 3 \\cdot 6 - 10 = 36 + 18 - 10 = 44\\text{ cm}^2$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Wymnóż jednomian przez sumę algebraiczną: $4x(2x - 3)$ (wynik zapisz bez spacji, np. `5x^2-2x`).",
+        "correctAnswere": "8x^2-12x",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż czynnik $4x$ przez każdy wyraz w nawiasie: $4x \\cdot 2x$ oraz $4x \\cdot (-3)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pamiętaj, że $x \\cdot x = x^2$, więc $4x \\cdot 2x = 8x^2$ oraz $4x \\cdot (-3) = -12x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Uprość wyrażenie: $(x + 4)(x - 2)$ (wynik zapisz bez spacji, np. `x^2+5x-3`).",
+        "correctAnswere": "x^2+2x-8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego nawiasu: $x \\cdot x + x \\cdot (-2) + 4 \\cdot x + 4 \\cdot (-2)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymasz $x^2 - 2x + 4x - 8$. Zredukuj wyrazy podobne z literą $x$: $-2x + 4x = +2x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Rozpisz kwadrat sumy $(a + 5)^2$ w jak najprostszej postaci (zapisz bez spacji, np. `a^2+6a+9`).",
+        "correctAnswere": "a^2+10a+25",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zapisz potęgę jako iloczyn dwóch nawiasów: $(a + 5)(a + 5)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wymnóż każdy wyraz przez każdy: $a^2 + 5a + 5a + 25$ i dodaj wyrazy środkowe ($5a + 5a = 10a$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Uprość wyrażenie $(x + 3)(x - 3) - (x^2 - 5x)$, a następnie oblicz jego wartość dla $x = 4$.",
+        "correctAnswere": "11",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wymnóż pierwsze dwa nawiasy: $(x + 3)(x - 3) = x^2 - 3x + 3x - 9 = x^2 - 9$, a następnie opuść drugi nawias ze zmianą znaków: $x^2 - 9 - x^2 + 5x = 5x - 9$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw $x = 4$ do uproszczonego wyrażenia: $5 \\cdot 4 - 9 = 20 - 9 = 11$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Pole prostokąta o bokach długości $(2x + 1)$ i $(x + 3)$ po uproszczeniu ma postać $ax^2 + bx + c$. Ile wynosi suma $a + b + c$?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wymnóż oba nawiasy: $(2x + 1)(x + 3) = 2x^2 + 6x + x + 3 = 2x^2 + 7x + 3$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Odczytaj współczynniki: $a = 2$, $b = 7$ oraz $c = 3$. Dodaj je do siebie: $2 + 7 + 3 = 12$."
+          }
+        ]
+      }
+    ]
+  }
+}

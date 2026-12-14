@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Wyrażenia algebraiczne",
+    "description": "Budowanie wyrażeń z literami, obliczanie ich wartości, redukcja wyrazów podobnych oraz działania na sumach algebraicznych."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Obliczanie wartości liczbowej wyrażenia",
+    "content": "### Na czym polega obliczanie wartości liczbowej wyrażenia?\nObliczenie **wartości liczbowej wyrażenia algebraicznego** polega na zastąpieniu każdej litery (zmiennej) konkretną liczbą podaną w treści zadania, a następnie wykonaniu wszystkich działań zgodnie z ich prawidłową kolejnością.\n\n**Ważne kroki przed podstawieniem:**\n1. **Przywróć znak mnożenia:** między liczbą a literą oraz między dwiema literami stawiamy znak mnożenia (np. wyrażenie $3xy$ dla $x = 2$ i $y = 5$ zapisujemy jako $3 \\cdot 2 \\cdot 5 = 30$, a nie $325$!).\n2. **Najpierw uprość wyrażenie (jeśli to możliwe):** redukcja wyrazów podobnych przed podstawieniem liczb znacznie skraca rachunki i zmniejsza ryzyko pomyłki.\n\n---\n\n### Podstawianie liczb ujemnych i ułamków – kluczowe zasady bezpieczeństwa\n**ZAPAMIĘTAJ (Błąd nr 1 na egzaminie CKE):**\n* **Liczby ujemne ZAWSZE wpisujemy w nawiasie**, szczególnie przy potęgowaniu i po znaku minus!\n  * *Przykład 1 (potęgowanie):* Oblicz wartość $x^2$ dla $x = -4$.\n    Zapisujemy: $(-4)^2 = (-4) \\cdot (-4) = \\mathbf{16}$ *(gdybyś zapisał $-4^2$, wyszłoby $-16$, co jest błędem!)*.\n  * *Przykład 2 (minus przed zmienną):* Oblicz wartość $10 - x$ dla $x = -3$.\n    Zapisujemy: $10 - (-3) = 10 + 3 = \\mathbf{13}$.\n* **Ułamki w potęgach i mianownikach:** Przy podstawianiu ułamka zwykłego do potęgi również bierzemy go w nawias, np. dla $a = \\frac{2}{3}$ mamy $a^2 = \\left(\\frac{2}{3}\\right)^2 = \\frac{4}{9}$.\n* **Dzielenie przez ułamek:** Zamiast dzielić przez ułamek zwykły, pomnóż przez jego odwrotność (np. $\\frac{6}{x}$ dla $x = \\frac{1}{2}$ to $6 : \\frac{1}{2} = 6 \\cdot 2 = 12$).",
+    "workedExample": "### Przykład 1: Podstawianie liczb ujemnych do wyrażenia z potęgami\nOblicz wartość liczbową wyrażenia: $$2x^2 - 3xy + y^2$$ dla **$x = -2$** oraz **$y = 3$**.\n\n**Krok 1: Zastąp zmienne liczbami, wpisując ujemną liczbę $x = -2$ w nawiasy i wstawiając znaki mnożenia**\n$$2 \\cdot (-2)^2 - 3 \\cdot (-2) \\cdot 3 + 3^2$$\n\n**Krok 2: Oblicz potęgi (zgodnie z kolejnością wykonywania działań)**\n* $(-2)^2 = 4$\n* $3^2 = 9$\nOtrzymujemy: $$2 \\cdot 4 - 3 \\cdot (-2) \\cdot 3 + 9$$\n\n**Krok 3: Wykonaj mnożenia**\n* $2 \\cdot 4 = 8$\n* $3 \\cdot (-2) \\cdot 3 = -18$\nPodstawiamy: $$8 - (-18) + 9$$\n\n**Krok 4: Wykonaj dodawanie i odejmowanie**\n$$8 + 18 + 9 = 35$$\n\n---\n\n### Przykład 2: Podstawianie ułamków zwykłych\nOblicz wartość wyrażenia: $$\\frac{4a - 3b}{2a}$$ dla **$a = \\frac{1}{2}$** oraz **$b = -\\frac{2}{3}$**.\n\n**Krok 1: Oblicz osobno wartość licznika**\n$$4 \\cdot \\frac{1}{2} - 3 \\cdot \\left(-\\frac{2}{3}\\right) = 2 - (-2) = 2 + 2 = 4$$\n\n**Krok 2: Oblicz wartość mianownika**\n$$2 \\cdot \\frac{1}{2} = 1$$\n\n**Krok 3: Podziel licznik przez mianownik**\n$$\\frac{4}{1} = 4$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Oblicz wartość liczbową wyrażenia $5x - 3y + 7$ dla $x = 4$ oraz $y = -2$.",
+        "correctAnswere": "33",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Wstaw liczby w miejsce zmiennych, pamiętając o nawiasie dla liczby ujemnej: $5 \\cdot 4 - 3 \\cdot (-2) + 7$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Wykonaj mnożenie: $20 - (-6) + 7$, a następnie zastąp odejmowanie liczby ujemnej dodawaniem."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Ile wynosi wartość wyrażenia $-a^2 + 4a$ dla $a = -3$?",
+        "correctAnswere": "-21",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Uważaj na minus stojący przed $a^2$! Wstaw $-3$ w nawiasie: $-(-3)^2 + 4 \\cdot (-3)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Najpierw oblicz potęgę: $(-3)^2 = 9$, więc pierwszy składnik wynosi $-9$. Dodaj do tego $4 \\cdot (-3) = -12$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Oblicz wartość wyrażenia $\\frac{2x + 5}{x - 1}$ dla $x = -4$.",
+        "correctAnswere": "0,6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz osobno licznik: $2 \\cdot (-4) + 5 = -8 + 5 = -3$, oraz osobno mianownik: $-4 - 1 = -5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel licznik przez mianownik: $\\frac{-3}{-5} = \\frac{3}{5}$, co w postaci dziesiętnej wynosi $0{,}6$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Oblicz wartość wyrażenia $6k^2 - 8k$ dla $k = \\frac{1}{2}$ (zapisz wynik z przecinkiem, np. `1,5`).",
+        "correctAnswere": "-2,5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz najpierw kwadrat ułamka: $k^2 = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podstaw do wyrażenia: $6 \\cdot \\frac{1}{4} - 8 \\cdot \\frac{1}{2} = \\frac{6}{4} - 4 = 1{,}5 - 4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Pole trapezu obliczamy ze wzoru $P = \\frac{(a + b) \\cdot h}{2}$. Oblicz pole tego trapezu, jeśli $a = 5{,}5$, $b = 2{,}5$ oraz $h = 4$.",
+        "correctAnswere": "16",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Dodaj długości obu podstaw w nawiasie: $a + b = 5{,}5 + 2{,}5 = 8$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż sumę przez wysokość $h = 4$ i podziel przez $2$: $\\frac{8 \\cdot 4}{2}$."
+          }
+        ]
+      }
+    ]
+  }
+}
