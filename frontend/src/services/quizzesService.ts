@@ -37,7 +37,13 @@ export interface QuizDetails {
 export interface SubmitQuizAnswer {
   questionId: string;
   selectedAnswers: string[];
+  gapAnswers: GapAnswerInput[];
   selfAssessedPoints: number | null;
+}
+
+export interface GapAnswerInput {
+  gapIndex: number;
+  value: string;
 }
 
 export interface SubmitQuizPayload {
@@ -53,6 +59,7 @@ export interface QuestionResult {
   explanation: string | null;
   selectedAnswerIds: string[];
   correctAnswerIds: string[];
+  correctGapAnswers: string[];
 }
 
 export interface QuizResult {
