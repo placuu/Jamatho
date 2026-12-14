@@ -1,4 +1,4 @@
-import { Bell, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { getInitials } from '../utils/initials';
 
 interface HeaderProps {
@@ -36,15 +36,7 @@ export const Header = ({
       </div>
 
       <div className="flex items-center gap-3">
-        <button
-          type="button"
-          className="relative w-10 h-10 rounded-xl border-2 border-ink bg-white hover:bg-paper flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Powiadomienia"
-        >
-          <Bell className="w-4 h-4 text-ink" />
-          <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-pink border border-ink" />
-        </button>
-
+        
         <button
           type="button"
           onClick={onProfileClick}

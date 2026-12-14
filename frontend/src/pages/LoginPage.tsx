@@ -62,11 +62,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [registerEmail, setRegisterEmail] = useState('');
   const [registerPassword, setRegisterPassword] = useState('');
   const [registerConfirmPassword, setRegisterConfirmPassword] = useState('');
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showRegisterConfirmPassword, setShowRegisterConfirmPassword] = useState(false);
   const [uczen, setUczen] = useState<0 | 1>(1);
   const [registerError, setRegisterError] = useState('');
   const [isRegistering, setIsRegistering] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  
   //logowanie
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -622,32 +625,53 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 <label htmlFor="register-password" className="mb-1.5 block text-sm font-extrabold text-ink">
                   Hasło
                 </label>
-                <input
-                  id="register-password"
-                  type="password"
-                  value={registerPassword}
-                  onChange={(e) => setRegisterPassword(e.target.value)}
-                  placeholder="Utwórz hasło"
-                  autoComplete="new-password"
-                  required
-                  className="input-pop w-full h-12 px-4 text-ink text-sm font-bold placeholder:text-content-muted/60"
-                />
+                <div className="relative">
+                  <input
+                    id="register-password"
+                    type={showRegisterPassword ? 'text' : 'password'}
+                    value={registerPassword}
+                    onChange={(e) => setRegisterPassword(e.target.value)}
+                    placeholder="Utwórz hasło"
+                    autoComplete="new-password"
+                    required
+                    className="input-pop w-full h-12 pl-4 pr-12 text-ink text-sm font-bold placeholder:text-content-muted/60"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowRegisterPassword((visible) => !visible)}
+                    aria-label={showRegisterPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
+                  >
+                    {showRegisterPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
 
               <div>
+                
                 <label htmlFor="register-confirm-password" className="mb-1.5 block text-sm font-extrabold text-ink">
                   Powtórz hasło
                 </label>
+                <div className="relative">
                 <input
                   id="register-confirm-password"
-                  type="password"
+                  type={showRegisterConfirmPassword ? 'text' : 'password'}
                   value={registerConfirmPassword}
                   onChange={(e) => setRegisterConfirmPassword(e.target.value)}
                   placeholder="Powtórz hasło"
                   autoComplete="new-password"
                   required
-                  className="input-pop w-full h-12 px-4 text-ink text-sm font-bold placeholder:text-content-muted/60"
+                  className="input-pop w-full h-12 pl-4 pr-12 text-ink text-sm font-bold placeholder:text-content-muted/60"
                 />
+                  <button
+                    type="button"
+                    onClick={() => setShowRegisterConfirmPassword((visible) => !visible)}
+                    aria-label={showRegisterConfirmPassword ? 'Ukryj powtórzone hasło' : 'Pokaż powtórzone hasło'}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
+                  >
+                    {showRegisterConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
 
               {registerError && (
