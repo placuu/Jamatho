@@ -72,6 +72,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [isForgotOpen, setIsForgotOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotMessage, setForgotMessage] = useState('');
+  const [forgotError, setForgotError] = useState('');
   const [isSendingReset, setIsSendingReset] = useState(false);
 
   
@@ -244,18 +245,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const stepButtonLabel =
     step === 0 ? 'Pokaż krok 1' : step === 1 ? 'Pokaż krok 2' : 'Jeszcze raz';
 
-  const handleForgotSubmit = (e: React.FormEvent) => {
+  const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setForgotMessage('');
+    setForgotError('');
     setIsSendingReset(true);
 
-    //PODPINANKO
-    
-    setForgotMessage(
-    `Placeholder: Jeśli konto dla adresu ${forgotEmail.trim()} istnieje, wysłaliśmy link do zresetowania hasła.`
-    );
-    setIsSendingReset(false);
-  }
+    try {
+      const message = await usersService.forgotPassword({
+        email: forgotEmail.trim(),
+      });
+      setForgotMessage(message);
+    } catch (error) {
+      setForgotError(
+        error instanceof Error
+          ? error.message
+          : 'Nie udało się wysłać linku resetującego hasło.',
+      );
+    } finally {
+      setIsSendingReset(false);
+    }
+  };
+
 
   const openForgotModal = () => {
     setForgotEmail(email.includes('@') ? email : '');
@@ -617,6 +628,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 </div>
               )}
 
+              {forgotError && (
+                <p role="alert" className="text-sm font-bold text-red-600">
+                  {forgotError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 disabled={isSendingReset}
@@ -640,6 +657,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
           </div>
         </div>
       )}
+
 
       {isRegisterOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-[2px]">

@@ -19,6 +19,10 @@ export interface ChangePasswordDto {
   newPassword: string;
 }
 
+export interface ForgotPasswordDto {
+  email: string;
+}
+
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 const getToken = () => localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -81,5 +85,27 @@ export const usersService = {
     }
 
     return data?.message || 'Hasło zostało pomyślnie zmienione!';
+  },
+  async forgotPassword(dto: ForgotPasswordDto): Promise<string> {
+    const response = await fetch(`${API_URL}/api/auth/forgot-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(dto),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        data?.message || 'Nie udało się wysłać linku resetującego hasło.',
+      );
+    }
+
+    return (
+      data?.message ||
+      'Jeśli podany adres e-mail istnieje w bazie, wysłaliśmy na niego link do resetu hasła.'
+    );
   },
 };
