@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+  },
+  "lesson": {
+    "orderIndex": 5,
+    "title": "Proporcje, wielkości wprost proporcjonalne i podział proporcjonalny",
+    "content": "### Czym jest proporcja i jak ją rozwiązywać? („Mnożenie na krzyż”)\n**Proporcja** to równość dwóch ilorazów (ułamków), w której mianowniki są różne od zera:\n$$\\frac{a}{b} = \\frac{c}{d} \\iff a \\cdot d = b \\cdot c$$\n* **Zasada mnożenia na krzyż:** Iloczyn wyrazów skrajnych ($a$ i $d$) jest zawsze równy iloczynowi wyrazów środkowych ($b$ i $c$).\n* **ZAPAMIĘTAJ (Pułapka nawiasów!):** Gdy w liczniku lub mianowniku stoi wyrażenie złożone z dwóch wyrazów (np. $\\frac{x + 2}{5} = \\frac{3}{4}$), podczas mnożenia na krzyż **zawsze wpisuj je w nawiasie**:\n  $$4(x + 2) = 5 \\cdot 3 \\implies 4x + 8 = 15$$\n\n---\n\n### Wielkości wprost proporcjonalne\nDwie wielkości dodatnie są **wprost proporcjonalne**, gdy wraz ze wzrostem jednej z nich określoną liczbę razy **druga wielkość rośnie dokładnie tyle samo razy** (a gdy jedna maleje, druga maleje tyle samo razy). Iloraz odpowiadających sobie wartości jest zawsze stały ($\\frac{y}{x} = a$):\n* **Przykłady z życia:** liczba kupionych jednakowych zeszytów i kwota do zapłaty; droga przebyta ze stałą prędkością i czas jazdy; masa produktu i jego cena.\n* **Uwaga (To NIE jest proporcjonalność prosta!):** Liczba pracowników wykonujących tę samą pracę i czas jej wykonania (im więcej osób pracuje, tym krócej trwa praca – to są wielkości *odwrotnie* proporcjonalne) albo wiek człowieka i jego wzrost.\n\n---\n\n### Podział proporcjonalny (dzielenie w danym stosunku)\nAby podzielić pewną całość (np. kwotę pieniędzy, odcinek lub masę składników) w stosunku **$a : b$** (lub **$a : b : c$**):\n1. Oznacz pojedynczą „część” (porcję) jako **$x$**.\n2. Zapisz kolejne części jako **$ax$**, **$bx$** (i ewentualnie **$cx$**).\n3. Zsumuj wszystkie części i przyrównaj do całej dzielonej wielkości: $$ax + bx = \\text{całość}$$\n4. Oblicz wartość jednej części ($x$), a następnie pomnóż przez odpowiednią liczbę części.",
+    "workedExample": "### Przykład 1: Rozwiązywanie równania zapisanego w postaci proporcji\nRozwiąż równanie: $$\\frac{2x - 1}{4} = \\frac{x + 3}{3}$$\n\n**Krok 1: Zastosuj mnożenie na krzyż (pamiętaj o nawiasach wokół liczników!)**\n$$3(2x - 1) = 4(x + 3)$$\n\n**Krok 2: Opuść nawiasy po obu stronach równania**\n$$6x - 3 = 4x + 12$$\n\n**Krok 3: Przenieś niewiadome na lewą stronę, a liczby na prawą**\n$$6x - 4x = 12 + 3 \\implies 2x = 15 \\quad /: 2 \\implies x = 7{,}5$$\n\n---\n\n### Przykład 2: Podział proporcjonalny odcinka i kwoty\nOdcinek o długości $63\\text{ cm}$ podzielono na trzy części w stosunku **$2 : 3 : 4$**. Oblicz długość najdłuższej z otrzymanych części.\n\n**Krok 1: Oznacz jedną część jako $x$**\nKolejne części mają długości: **$2x$**, **$3x$** oraz **$4x$**.\n\n**Krok 2: Ułóż równanie na sumę wszystkich części i oblicz $x$**\n$$2x + 3x + 4x = 63$$\n$$9x = 63 \\quad /: 9 \\implies x = 7\\text{ cm}$$\n\n**Krok 3: Oblicz długość najdłuższej części ($4x$)**\n$$4x = 4 \\cdot 7\\text{ cm} = 28\\text{ cm}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Rozwiąż proporcję: $\\frac{x}{12} = \\frac{5}{4}$",
+        "correctAnswere": "15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż wyrazy na krzyż: $4 \\cdot x = 12 \\cdot 5$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Otrzymasz równanie $4x = 60$. Podziel obie strony przez $4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Rozwiąż równanie zapisane w postaci proporcji: $\\frac{x + 4}{6} = \\frac{x - 1}{3}$",
+        "correctAnswere": "6",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pomnóż na krzyż, ujmując liczniki w nawiasy: $3(x + 4) = 6(x - 1)$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Opuść nawiasy: $3x + 12 = 6x - 6$, a następnie przenieś wyrazy z $x$ na jedną stronę: $18 = 3x$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Za $4\\text{ kg}$ jabłek zapłacono $14\\text{ zł}$. Ile złotych trzeba zapłacić za $7\\text{ kg}$ takich samych jabłek? (Wynik zapisz z przecinkiem, np. `18,50` lub `18,5`).",
+        "correctAnswere": "24,5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Masa jabłek i kwota do zapłaty są wprost proporcjonalne. Ułóż proporcję: $\\frac{4}{14} = \\frac{7}{x}$ (lub oblicz cenę $1\\text{ kg}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż na krzyż: $4x = 14 \\cdot 7 = 98$, a następnie podziel $98$ przez $4$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Nagrodę pieniężną w wysokości $450\\text{ zł}$ podzielono między dwóch laureatów w stosunku $2 : 7$. Ile złotych otrzymał laureat, któremu przypadła większa część nagrody?",
+        "correctAnswere": "350",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oznacz jedną część jako $x$. Laureaci otrzymali odpowiednio $2x$ oraz $7x$, więc razem $2x + 7x = 450$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Z równania $9x = 450$ oblicz $x = 50\\text{ zł}$. Większa część nagrody wynosi $7x = 7 \\cdot 50$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Kąty wewnętrzne pewnego trójkąta mają miary w stosunku $1 : 2 : 3$. Ile stopni ma największy kąt tego trójkąta? Podaj samą liczbę bez symbolu stopni.",
+        "correctAnswere": "90",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Suma miar wszystkich kątów wewnętrznych w każdym trójkącie wynosi $180^\\circ$. Oznacz kąty jako $1x$, $2x$ oraz $3x$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozwiąż równanie $x + 2x + 3x = 180^\\circ \\implies 6x = 180^\\circ \\implies x = 30^\\circ$. Największy kąt ma miarę $3x$."
+          }
+        ]
+      }
+    ]
+  }
+}
