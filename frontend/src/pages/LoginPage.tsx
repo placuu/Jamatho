@@ -644,16 +644,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
               </button>
             </form>
 
-            <p className="mt-5 text-center text-sm font-semibold text-content-secondary">
-              Przypomniałeś sobie hasło?{' '}
-              <button
-                type="button"
-                onClick={closeForgotModal}
-                className="text-brand font-extrabold hover:underline cursor-pointer"
-              >
-                Wróć do logowania
-              </button>
-            </p>
+
           </div>
         </div>
       )}
