@@ -23,7 +23,7 @@ namespace Jamatho.Api.Services
             var questions = await _context.QuizQuestions
                 .AsNoTracking()
                 .Include(q => q.QuizAnswers)
-                .Where(q => questionsIds.Contains(q.Id))
+                .Where(q => questionsIds.Contains(q.Id))    
                 .ToDictionaryAsync(q => q.Id, cancellationToken);
 
             List<QuestionResultDto> questionResults = [];
@@ -114,6 +114,38 @@ namespace Jamatho.Api.Services
 
                 if (student != null)
                 {
+                    if (submitQuiz.QuizId.HasValue)
+                    {
+                        var existingAttempts = await _context.QuizAttempts
+                            .Include(a => a.AttemptDetails)
+                            .Where(a => a.StudentId == studentId && a.QuizId == submitQuiz.QuizId.Value)
+                            .ToListAsync(cancellationToken);
+
+                        if(existingAttempts.Count > 0)
+                        {
+                            _context.QuizAttempts.RemoveRange(existingAttempts);
+                        }
+
+                        var newAttempt = new QuizAttempt
+                        {
+                            StudentId = studentId,
+                            QuizId = submitQuiz.QuizId.Value,
+                            Score = totalEarned,
+                            TimeSpentSeconds = 0,
+                            CompletedAt = DateTime.UtcNow,
+                            AttemptDetails = questionResults.Select(qr => new QuizAttemptDetail
+                            {
+                                QuestionId = qr.QuestionId,
+                                QuizAnswerId = qr.SelectedAnswerIds.FirstOrDefault() == Guid.Empty
+                                    ? null
+                                    : qr.SelectedAnswerIds.FirstOrDefault(),
+                                AwardedPoints = qr.PointsEarned
+                            }).ToList(),
+                        };
+
+                        _context.QuizAttempts.Add(newAttempt);
+                    }
+
                     xpEarned = 10 + (totalEarned * 3) + (isPassed == true ? 25 : 0);
 
                     isLevelUp = _progressService.AddXp(student, xpEarned);
