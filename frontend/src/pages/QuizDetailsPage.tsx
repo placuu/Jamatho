@@ -1,9 +1,7 @@
 import { useEffect, useState, type FC } from 'react';
 import { ArrowBigLeft, CheckCheck, Clock3, FileText, Play, RotateCcw } from 'lucide-react';
 import {
-  QuestionCard,
-  selfPointsKey,
-} from '../components/quiz/QuestionCard';
+  QuestionCard} from '../components/quiz/QuestionCard';
 import { categoriesService } from '../services/categoriesService';
 import {
   quizzesService,
@@ -73,6 +71,7 @@ const buildAnswer = (
   ).sort((a, b) => a - b);
 
   let selectedAnswers: string[] = [];
+  let gapAnswers: { gapIndex: number; value: string }[] = [];
   let selfAssessedPoints: number | null = null;
 
   switch (question.questionType) {
@@ -92,21 +91,36 @@ const buildAnswer = (
         .map((group) => responses[`${question.id}-${group}`])
         .filter(Boolean);
       break;
-    case 'SELF_CHECK': {
-      const raw = responses[selfPointsKey(question.id)];
-      if (raw !== undefined && raw !== '') {
-        selfAssessedPoints = Math.min(
-          Math.max(Math.round(Number(raw)) || 0, 0),
-          question.points
-        );
-      }
+    case 'GAP_FILL': {
+      const template = question.questionText
+        .split(/\r?\n/)
+        .map((line) =>
+          line.trim().startsWith('Odpowiedź:')
+            ? line.replace(/^Odpowiedź:\s*/i, '')
+            : line
+        )
+        .join('\n');
+      const gapIndexes = Array.from(template.matchAll(/\{\{(\d+)\}\}/g))
+        .map((match) => Number(match[1]));
+
+      gapAnswers = Array.from(new Set(gapIndexes))
+        .sort((a, b) => a - b)
+        .map((gapIndex) => ({
+          gapIndex,
+          value: responses[`${question.id}-${gapIndex}`]?.trim() ?? '',
+        }));
       break;
     }
     default:
       if (responses[question.id]) selectedAnswers = [responses[question.id]];
   }
 
-  return { questionId: question.id, selectedAnswers, selfAssessedPoints };
+  return {
+    questionId: question.id,
+    selectedAnswers,
+    gapAnswers,
+    selfAssessedPoints,
+  };
 };
 
 export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({

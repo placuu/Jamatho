@@ -6,6 +6,7 @@ import {
 } from '../../services/quizzesService';
 import { ChoiceOption, type ChoiceStatus } from './ChoiceOption';
 import { QuestionText } from './QuestionText';
+import { GapFillQuestion } from './GapFillQuestion';
 
 /** Polska odmiana: 1 punkt, 2–4 punkty, 5+ punktów (z wyjątkiem 12–14) */
 export const formatPoints = (points: number): string => {
@@ -18,9 +19,6 @@ export const formatPoints = (points: number): string => {
 
   return isPlural2to4 ? 'punkty' : 'punktów';
 };
-
-/** Klucz w `responses` dla pola z punktami własnymi (SELF_CHECK) */
-export const selfPointsKey = (questionId: string) => `${questionId}-points`;
 
 /** Token wysyłany/odbierany dla pytań TRUE_FALSE */
 export const trueFalseToken = (answerId: string, value: string) =>
@@ -101,7 +99,13 @@ const getStatus = (
         </div>
       </div>
 
-      <QuestionText text={question.questionText} />
+      <QuestionText 
+        text={
+          question.questionType === 'GAP_FILL'
+            ? ''
+            : question.questionText
+            }
+      />
 
       {question.imageUrl && (
         <img
@@ -187,34 +191,15 @@ const getStatus = (
             </section>
           ))}
         </div>
-      ) : question.questionType === 'SELF_CHECK' ? (
-        <div className="mt-5 space-y-3">
-          <textarea
-            value={responses[question.id] ?? ''}
-            onChange={(event) => onAnswerChange(question.id, event.target.value)}
-            disabled={isChecked}
-            aria-label={`Odpowiedź do zadania ${index + 1}`}
-            placeholder="Wpisz odpowiedź lub obliczenia…"
-            rows={5}
-            className="w-full resize-y rounded-2xl border-2 border-border-light bg-paper p-4 text-sm font-semibold text-ink placeholder:text-content-muted focus:border-brand focus:outline-none disabled:opacity-70"
-          />
-          <label className="flex items-center gap-3 text-sm font-extrabold text-ink">
-            Ile punktów sobie przyznajesz?
-            <input
-              type="number"
-              min={0}
-              max={question.points}
-              step={1}
-              value={responses[selfPointsKey(question.id)] ?? ''}
-              onChange={(event) =>
-                onAnswerChange(selfPointsKey(question.id), event.target.value)
-              }
-              disabled={isChecked}
-              className="w-20 rounded-xl border-2 border-ink bg-white px-3 py-1.5 text-center focus:border-brand focus:outline-none disabled:opacity-70"
-            />
-            <span className="text-content-secondary">/ {question.points}</span>
-          </label>
-        </div>
+      ) : question.questionType === 'GAP_FILL' ? (
+        <GapFillQuestion
+          question={question}
+          index={index}
+          responses={responses}
+          isChecked={isChecked}
+          result={result}
+          onAnswerChange={onAnswerChange}
+        />
       ) : (
         <ol className="mt-5 space-y-3">
           {question.quizAnswers.map((answer, answerIndex) => {

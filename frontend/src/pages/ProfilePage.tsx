@@ -504,6 +504,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                     />
                     <button
                       type="button"
+                      tabIndex={-1}
                       onClick={() => setShowPasswords((prev) => ({ ...prev, current: !prev.current }))}
                       aria-label={showPasswords.current ? 'Ukryj obecne hasło' : 'Pokaż obecne hasło'}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted hover:text-ink"
