@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Obliczenia praktyczne",
+    "description": "Przeliczanie jednostek, obliczenia zegarowe i kalendarzowe, zakupy, skala na mapie oraz zadania z prędkością, drogą i czasem."
+  },
+  "lesson": {
+    "orderIndex": 3,
+    "title": "Obliczenia pieniężne i wagowe",
+    "content": "### Cena jednostkowa i opłacalność zakupów\nAby porównać, które opakowanie produktu bardziej się opłaca kupić (np. mała butelka czy duża), obliczamy **cenę jednostkową**, czyli cenę za **$1\\text{ kg}$**, **$1\\text{ l}$**, **$100\\text{ g}$** albo **$1\\text{ sztukę}$**:\n$$\\text{cena jednostkowa} = \\frac{\\text{cena opakowania}}{\\text{masa lub objętość opakowania}}$$\n* **Przykład:** Słoik miodu o masie $400\\text{ g}$ ($0{,}4\\text{ kg}$) kosztuje $18\\text{ zł}$. Ile kosztuje $1\\text{ kg}$ tego miodu?\n  $$18\\text{ zł} : 0{,}4 = 180 : 4 = \\mathbf{45\\text{ zł za } 1\\text{ kg}}$$\n* **Szybkie porównanie bez dzielenia do końca:** Czasami łatwiej sprowadzić oba opakowania do wspólnej masy (np. porównując paczkę $250\\text{ g}$ za $6\\text{ zł}$ z paczką $500\\text{ g}$ za $11\\text{ zł}$, wystarczy pomnożyć cenę mniejszej paczki przez $2$: dwie małe paczki to $500\\text{ g}$ za $12\\text{ zł}$, więc większa paczka jest tańsza!).\n\n---\n\n### Płatności gotówkowe, reszta i wydawanie monet\n* $1\\text{ zł} = 100\\text{ gr}$ ($1\\text{ gr} = 0{,}01\\text{ zł}$).\n* **Reszta** to różnica między wpłaconą kwotą a łącznym kosztem zakupów.\n* Przy zadaniach typu *„ile maksymalnie sztuk można kupić za daną kwotę”* zawsze **zaokrąglamy wynik dzielenia w dół do pełnej liczby całkowitej** (nie da się kupić ułamka biletu czy batonu!).\n\n---\n\n### Proste przeliczanie kursów walut\nKurs waluty (np. $1\\text{ euro} = 4{,}30\\text{ zł}$) mówi nam, ile złotych kosztuje jedna jednostka obcej waluty:\n* **Zamiana waluty obcej na złotówki:** mnożymy kwotę w walucie obcej przez kurs.\n  * *Przykład:* $20\\text{ euro} = 20 \\cdot 4{,}30\\text{ zł} = 86\\text{ zł}$.\n* **Zamiana złotówek na walutę obcą:** dzielimy kwotę w złotówkach przez kurs.\n  * *Przykład:* Za $215\\text{ zł}$ przy kursie $4{,}30\\text{ zł}$ kupimy $215 : 4{,}30 = 2150 : 43 = 50\\text{ euro}$.",
+    "workedExample": "### Przykład 1: Porównanie opłacalności zakupów\nW sklepie sok pomarańczowy sprzedawany jest w dwóch opakowaniach:\n* karton $1{,}5\\text{ l}$ w cenie $7{,}20\\text{ zł}$,\n* butelka $0{,}4\\text{ l}$ w cenie $2{,}20\\text{ zł}$.\nO ile złotych tańszy jest $1\\text{ litr}$ soku kupionego w dużym kartonie niż w małej butelce?\n\n**Krok 1: Oblicz cenę $1\\text{ litra}$ soku w dużym kartonie**\n$$7{,}20\\text{ zł} : 1{,}5 = 72 : 15 = 4{,}80\\text{ zł/l}$$\n\n**Krok 2: Oblicz cenę $1\\text{ litra}$ soku w małej butelce**\n$$2{,}20\\text{ zł} : 0{,}4 = 22 : 4 = 5{,}50\\text{ zł/l}$$\n\n**Krok 3: Oblicz różnicę cen za $1\\text{ litr}$**\n$$5{,}50\\text{ zł} - 4{,}80\\text{ zł} = 0{,}70\\text{ zł}$$\nLitr soku w dużym kartonie jest tańszy o **$0{,}70\\text{ zł}$** ($70\\text{ gr}$).\n\n---\n\n### Przykład 2: Zakupy na wagę i obliczanie reszty\nPani Anna kupiła $1{,}6\\text{ kg}$ pomidorów po $8{,}50\\text{ zł}$ za kilogram oraz $35\\text{ dag}$ żółtego sera po $32\\text{ zł}$ za kilogram. Ile reszty otrzymała z banknotu $50\\text{ zł}$?\n\n**Krok 1: Oblicz koszt pomidorów**\n$$1{,}6 \\cdot 8{,}50\\text{ zł} = 13{,}60\\text{ zł}$$\n\n**Krok 2: Zamień masę sera na kilogramy i oblicz jego koszt**\n$$35\\text{ dag} = 0{,}35\\text{ kg}$$\n$$0{,}35 \\cdot 32\\text{ zł} = 11{,}20\\text{ zł}$$\n\n**Krok 3: Zsumuj zakupy i odejmij od $50\\text{ zł}$**\n* Łączny koszt: $13{,}60\\text{ zł} + 11{,}20\\text{ zł} = 24{,}80\\text{ zł}$\n* Reszta: $50\\text{ zł} - 24{,}80\\text{ zł} = \\mathbf{25{,}20\\text{ zł}}$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Za $600\\text{ g}$ orzechów zapłacono $27\\text{ zł}$. Ile złotych kosztuje $1\\text{ kg}$ tych orzechów?",
+        "correctAnswere": "45",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień gramy na kilogramy: $600\\text{ g} = 0{,}6\\text{ kg}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel zapłaconą kwotę przez masę w kilogramach: $27 : 0{,}6 = 270 : 6 = 45\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Kawa mielona jest dostępna w paczce $250\\text{ g}$ za $14\\text{ zł}$ (oferta A) oraz w paczce $400\\text{ g}$ za $20\\text{ zł}$ (oferta B). Która oferta ma niższą cenę za kilogram? Wpisz `A` lub `B`.",
+        "correctAnswere": "B",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz cenę za $1\\text{ kg}$ w ofercie A ($250\\text{ g} = 0{,}25\\text{ kg}$, czyli $\\frac{1}{4}\\text{ kg}$): $14 \\cdot 4 = 56\\text{ zł/kg}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz cenę za $1\\text{ kg}$ w ofercie B ($400\\text{ g} = 0{,}4\\text{ kg}$): $20 : 0{,}4 = 200 : 4 = 50\\text{ zł/kg}$. Porównaj obie ceny."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Kasia kupiła $2{,}5\\text{ kg}$ bananów po $6{,}40\\text{ zł/kg}$ oraz $40\\text{ dag}$ cukierków po $25\\text{ zł/kg}$. Ile złotych reszty otrzymała z banknotu $50\\text{ zł}$?",
+        "correctAnswere": "24",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz koszt bananów ($2{,}5 \\cdot 6{,}40 = 16\\text{ zł}$) oraz koszt cukierków ($40\\text{ dag} = 0{,}4\\text{ kg}$, więc $0{,}4 \\cdot 25 = 10\\text{ zł}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj oba wydatki ($16 + 10 = 26\\text{ zł}$) i odejmij od kwoty $50\\text{ zł}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Jeden zeszyt kosztuje $3{,}80\\text{ zł}$. Ile maksymalnie takich zeszytów można kupić za $30\\text{ zł}$?",
+        "correctAnswere": "7",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel dostępną kwotę przez cenę jednego zeszytu: $30 : 3{,}80 = 300 : 38$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Sprawdź wielokrotności liczby $38$: $7 \\cdot 38 = 266$, natomiast $8 \\cdot 38 = 304$ (to już przekracza $300$). Zaokrąglij w dół."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Kantor wymiany walut sprzedaje euro po kursie $1\\text{ euro} = 4{,}25\\text{ zł}$. Ile złotych trzeba zapłacić za zakup $80\\text{ euro}$?",
+        "correctAnswere": "340",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Aby obliczyć koszt w złotówkach, pomnóż liczbę kupowanych euro przez kurs sprzedaży: $80 \\cdot 4{,}25$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rozpisz mnożenie: $80 \\cdot 4 = 320$ oraz $80 \\cdot 0{,}25 = 20$, a następnie dodaj oba wyniki."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Obliczenia praktyczne",
+    "description": "Przeliczanie jednostek, obliczenia zegarowe i kalendarzowe, zakupy, skala na mapie oraz zadania z prędkością, drogą i czasem."
+  },
+  "lesson": {
+    "orderIndex": 6,
+    "title": "Zadania na ruch jednostajny i wykresy",
+    "content": "### Prędkość średnia na całej trasie – największa pułapka CKE!\n**ZAPAMIĘTAJ (Błąd nr 1 na egzaminie!):**\nPrędkość średnia na całej trasie **NIE jest średnią arytmetyczną prędkości** (chyba że oba etapy trwały dokładnie tyle samo czasu)! Aby obliczyć prędkość średnią na całej trasie, **zawsze dzielimy CAŁKOWITĄ drogę przez CAŁKOWITY czas podróży (wliczając ewentualne postoje!)**:\n$$v_{\\text{śr}} = \\frac{s_{\\text{całkowita}}}{t_{\\text{całkowity}}} = \\frac{s_1 + s_2 + \\dots}{t_1 + t_2 + t_{\\text{postoju}} + \\dots}$$\n\n---\n\n### Zadania na spotkania i doganianie pojazdów\n* **1. Dwa obiekty jadą naprzeciw siebie (zbliżają się):**\n  Ich prędkości **dodajemy** ($v_{\\text{zbliżania}} = v_1 + v_2$). Spotkają się po czasie: $$t = \\frac{\\text{początkowa odległość między nimi}}{v_1 + v_2}$$\n* **2. Jeden obiekt goni drugi (jadą w tę samą stronę, $v_1 > v_2$):**\n  Prędkość doganiania to **różnica prędkości** ($v_{\\text{doganiania}} = v_1 - v_2$). Szybszy dogoni wolniejszego po czasie: $$t = \\frac{\\text{początkowa przewaga (dystans)}}{v_1 - v_2}$$\n\n---\n\n### Odczytywanie wykresów zależności drogi od czasu $s(t)$\nNa wykresie drogi od czasu na osi poziomej odczytujemy **czas ($t$)**, a na osi pionowej **przebyty dystans ($s$)** lub odległość od miejsca startu:\n* **Odcinek wznoszący się (ukośny w górę):** obiekt oddala się od startu ze stałą prędkością (im bardziej stromy odcinek, tym większa prędkość).\n* **Odcinek poziomy (równoległy do osi czasu):** droga się nie zmienia – obiekt **stoi w miejscu (ma postój / przerwę)**!\n* **Odcinek opadający (ukośny w dół):** obiekt zawrócił i wraca w stronę punktu startu.",
+    "workedExample": "### Przykład 1: Prędkość średnia z postojem na trasie\nRowerzysta przejechał pierwszy odcinek o długości $30\\text{ km}$ w czasie $1{,}5\\text{ h}$. Następnie zrobił $30\\text{ minut}$ przerwy na odpoczynek, po czym pokonał kolejne $18\\text{ km}$ w czasie $1\\text{ h}$. Oblicz średnią prędkość rowerzysty na całej trasie.\n\n**Krok 1: Oblicz całkowitą przebytą drogę**\n$$s_{\\text{całkowita}} = 30\\text{ km} + 0\\text{ km} + 18\\text{ km} = 48\\text{ km}$$\n\n**Krok 2: Oblicz całkowity czas podróży (pamiętaj o wliczeniu postoju!)**\nZamieniamy $30\\text{ min}$ postoju na godziny: $30\\text{ min} = 0{,}5\\text{ h}$.\n$$t_{\\text{całkowity}} = 1{,}5\\text{ h} + 0{,}5\\text{ h} + 1\\text{ h} = 3\\text{ h}$$\n\n**Krok 3: Podziel całkowitą drogę przez całkowity czas**\n$$v_{\\text{śr}} = \\frac{48\\text{ km}}{3\\text{ h}} = 16\\text{ km/h}$$\n\n---\n\n### Przykład 2: Spotkanie dwóch pojazdów jadących naprzeciw siebie\nZ dwóch miast oddalonych od siebie o $260\\text{ km}$ wyjechały jednocześnie naprzeciw siebie dwa samochody: pierwszy ze stałą prędkością $60\\text{ km/h}$, a drugi ze stałą prędkością $70\\text{ km/h}$. Po ilu godzinach samochody się spotkają i ile kilometrów przejedzie do chwili spotkania pierwszy samochód?\n\n**Krok 1: Oblicz prędkość zbliżania się pojazdów**\n$$v_{\\text{zbliżania}} = 60\\text{ km/h} + 70\\text{ km/h} = 130\\text{ km/h}$$\n\n**Krok 2: Oblicz czas do spotkania**\n$$t = \\frac{260\\text{ km}}{130\\text{ km/h}} = 2\\text{ h}$$\n\n**Krok 3: Oblicz drogę pierwszego samochodu**\n$$s_1 = 60\\text{ km/h} \\cdot 2\\text{ h} = 120\\text{ km}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Samochód przejechał $120\\text{ km}$ w czasie $1{,}5\\text{ h}$, a następnie kolejne $90\\text{ km}$ w czasie $1\\text{ h}$. Jaka była średnia prędkość samochodu (w $\\text{km/h}$) na całej trasie? Podaj samą liczbę.",
+        "correctAnswere": "84",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz całkowitą drogę ($120 + 90 = 210\\text{ km}$) oraz całkowity czas ($1{,}5 + 1 = 2{,}5\\text{ h}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel całkowitą drogę przez całkowity czas: $v_{\\text{śr}} = \\frac{210}{2{,}5} = \\frac{2100}{25} = 84\\text{ km/h}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Turysta wszedł na szczyt góry trasą o długości $6\\text{ km}$ z prędkością $3\\text{ km/h}$, a następnie natychmiast zszedł tą samą drogą w dół z prędkością $6\\text{ km/h}$. Ile wynosiła jego średnia prędkość (w $\\text{km/h}$) na całej trasie (w górę i w dół)? Podaj samą liczbę.",
+        "correctAnswere": "4",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz osobno czas wejścia ($t_1 = \\frac{6\\text{ km}}{3\\text{ km/h}} = 2\\text{ h}$) oraz czas zejścia ($t_2 = \\frac{6\\text{ km}}{6\\text{ km/h}} = 1\\text{ h}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Całkowita droga wynosi $6\\text{ km} + 6\\text{ km} = 12\\text{ km}$, a całkowity czas to $2\\text{ h} + 1\\text{ h} = 3\\text{ h}$. Podziel drogę przez czas."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Z dwóch miejscowości oddalonych od siebie o $96\\text{ km}$ wyruszyli jednocześnie naprzeciw siebie dwaj rowerzyści: pierwszy z prędkością $18\\text{ km/h}$, a drugi z prędkością $14\\text{ km/h}$. Po ilu godzinach rowerzyści się spotkają?",
+        "correctAnswere": "3",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Rowerzyści jadą naprzeciw siebie, więc z każdą godziną zbliżają się o sumę swoich prędkości: $18 + 14 = 32\\text{ km/h}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel początkową odległość między miejscowościami przez prędkość zbliżania: $96 : 32 = 3\\text{ h}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Pieszy wyruszył z domu o godzinie $10:00$ i szedł ze stałą prędkością $5\\text{ km/h}$. O godzinie $11:00$ z tego samego domu wyjechał za nim rowerzysta ze stałą prędkością $15\\text{ km/h}$. O której godzinie rowerzysta dogoni pieszego? (Zapisz godzinę w formacie `GG:MM`, np. `13:45`).",
+        "correctAnswere": "11:30",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "W chwili startu rowerzysty (o $11:00$) pieszy szedł już przez $1$ godzinę, więc miał przewagę równą $5\\text{ km}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Rowerzysta nadrabia dystans z prędkością $15 - 5 = 10\\text{ km/h}$. Dystans $5\\text{ km}$ nadrobi w czasie $t = \\frac{5}{10}\\text{ h} = 0{,}5\\text{ h} = 30\\text{ min}$ po swoim starcie."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Na wykresie zależności drogi od czasu wycieczki rowerowej odcinek między godziną $12:15$ a godziną $12:50$ jest linią poziomą na wysokości $18\\text{ km}$. Ile minut trwał postój rowerzysty?",
+        "correctAnswere": "35",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Poziomy odcinek na wykresie drogi od czasu oznacza, że przebyta droga nie rosła – rowerzysta miał wtedy postój."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz różnicę czasu między końcem a początkiem poziomego odcinka: od $12:15$ do $12:50$ upłynęło $35\\text{ min}$."
+          }
+        ]
+      }
+    ]
+  }
+}

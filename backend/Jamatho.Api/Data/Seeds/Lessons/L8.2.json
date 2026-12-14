@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Obliczenia praktyczne",
+    "description": "Przeliczanie jednostek, obliczenia zegarowe i kalendarzowe, zakupy, skala na mapie oraz zadania z prędkością, drogą i czasem."
+  },
+  "lesson": {
+    "orderIndex": 2,
+    "title": "Zegar i kalendarz",
+    "content": "### Obliczanie upływu czasu na zegarze\nPrzy obliczaniu czasu trwania podróży lub godziny zakończenia wydarzenia najbezpieczniej **liczyć etapami przez pełne godziny** (pamiętając, że każda godzina ma **$60$ minut**, a doba ma **$24$ godziny**):\n* **Przykład:** Pociąg odjechał o $14:42$, a dotarł do celu o $17:15$. Ile trwała podróż?\n  1. Od $14:42$ do $15:00$ upłynęło $18\\text{ min}$.\n  2. Od $15:00$ do $17:00$ upłynęły $2\\text{ h}$.\n  3. Od $17:00$ do $17:15$ upłynęło $15\\text{ min}$.\n  * Łącznie: $2\\text{ h} + (18\\text{ min} + 15\\text{ min}) = \\mathbf{2\\text{ h } 33\\text{ min}}$.\n\n---\n\n### Strefy czasowe\nZiemia podzielona jest na $24$ strefy czasowe. Gdy przemieszczamy się **na wschód**, dodajemy różnicę godzin (czas jest późniejszy), a gdy przemieszczamy się **na zachód**, odejmujemy różnicę godzin (czas jest wcześniejszy).\n* **Zasada zadań z lotami:** Zawsze obliczaj cały czas w **jednej wybranej strefie czasowej** (np. czasu polskiego), a dopiero na samym końcu przelicz godzinę lądowania na czas lokalny miejsca docelowego!\n\n---\n\n### Kalendarz – lata przestępne i dni tygodnia\n* **Długość roku:**\n  * **Rok zwykły** ma **$365$ dni** (luty ma $28$ dni).\n  * **Rok przestępny** ma **$366$ dni** (luty ma $29$ dni). Rokiem przestępnym jest rok, którego liczba **dzieli się przez $4$** (np. $2024, 2028$), z wyjątkiem pełnych stuleci niepodzielnych przez $400$ (np. $1900$ nie był przestępny, ale $2000$ był).\n* **Liczba dni w miesiącach (metoda knykci):**\n  * **$31$ dni:** styczeń, marzec, maj, lipiec, sierpień, październik, grudzień.\n  * **$30$ dni:** kwiecień, czerwiec, wrzesień, listopad.\n  * **$28$ lub $29$ dni:** luty.\n* **Określanie dnia tygodnia po upływie $n$ dni:**\n  Tydzień ma zawsze **$7$ dni**, więc co $7$ dni wypada ten sam dzień tygodnia! Aby ustalić dzień tygodnia za $n$ dni, **dzielimy $n$ z resztą przez $7$** – o tyle dni przesuwamy się w przód (lub w tył, gdy cofamy się w czasie), ile wynosi **reszta z dzielenia przez $7$**!",
+    "workedExample": "### Przykład 1: Strefy czasowe i czas lotu\nGdy w Warszawie jest godzina $12:00$, w Nowym Jorku jest godzina $6:00$ (różnica wynosi $6$ godzin). Samolot wystartował z Warszawy we wtorek o godzinie $15:30$ czasu warszawskiego, a lot trwał $9\\text{ h } 15\\text{ min}$. Która godzina czasu lokalnego była w Nowym Jorku w chwili lądowania samolotu?\n\n**Krok 1: Oblicz godzinę lądowania według czasu warszawskiego**\n$$15:30 + 9\\text{ h } 15\\text{ min} = 24:45 \\rightarrow \\text{środa, godzina } 0:45\\text{ czasu warszawskiego}$$\n\n**Krok 2: Przelicz na czas lokalny w Nowym Jorku (cofamy zegar o $6$ godzin)**\nOd godziny $0:45$ w środę cofamy się o $6$ godzin: najpierw o $45$ minut do północy ($24:00$ we wtorek), a potem jeszcze o $5\\text{ h } 15\\text{ min}$:\n$$24:00 - 5\\text{ h } 15\\text{ min} = 18:45\\text{ we wtorek}$$\nW chwili lądowania w Nowym Jorku był wtorek, godzina **$18:45$**.\n\n---\n\n### Przykład 2: Dzień tygodnia po upływie danej liczby dni\n10 maja pewnego roku wypadł w **czwartek**. Jaki dzień tygodnia wypadł 28 lipca tego samego roku?\n\n**Krok 1: Policz dokładnie, ile dni upłynęło między 10 maja a 28 lipca**\n* W maju (ma $31$ dni) zostało: $31 - 10 = 21$ dni.\n* Cały czerwiec: $30$ dni.\n* W lipcu do 28 dnia miesiąca: $28$ dni.\n* Łącznie upłynęło: $21 + 30 + 28 = 79$ dni.\n\n**Krok 2: Podziel liczbę dni z resztą przez $7$**\n$$79 : 7 = 11 \\text{ (reszta } 2\\text{)}$$\n*(Ponieważ $11 \\cdot 7 = 77$, a $79 - 77 = 2$).* \n\n**Krok 3: Przesuń dzień tygodnia o resztę ($2$ dni do przodu)**\nCzwartek $+ 2$ dni $\\rightarrow$ piątek ($+1$), **sobota** ($+2$). 28 lipca wypadła **sobota**.",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Spektakl teatralny rozpoczął się o godzinie $18:35$, a zakończył o $21:10$. Ile łącznie minut trwał ten spektakl?",
+        "correctAnswere": "155",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Policz czas etapami: od $18:35$ do $19:00$ jest $25\\text{ min}$, od $19:00$ do $21:00$ są $2\\text{ h}$ ($120\\text{ min}$), a od $21:00$ do $21:10$ jest $10\\text{ min}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj wszystkie minuty: $25 + 120 + 10 = 155\\text{ min}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Różnica czasu między Polską a Londynem wynosi $1$ godzinę (gdy w Warszawie jest $14:00$, w Londynie jest $13:00$). Samolot wystartował z Londynu o godzinie $11:40$ czasu londyńskiego, a lot do Warszawy trwał $2\\text{ h } 35\\text{ min}$. O której godzinie czasu warszawskiego wylądował samolot? (Zapisz godzinę w formacie `GG:MM`, np. `16:20`).",
+        "correctAnswere": "15:15",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz godzinę lądowania według czasu londyńskiego: $11:40 + 2\\text{ h } 35\\text{ min} = 13:75 = 14:15$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Czas w Warszawie jest o $1$ godzinę późniejszy niż w Londynie, więc dodaj $1\\text{ h}$: $14:15 + 1\\text{ h} = 15:15$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Dziś jest środa. Jaki dzień tygodnia będzie dokładnie za $100$ dni? (Wpisz nazwę dnia tygodnia małymi literami bez polskich znaków lub z polskimi znakami, np. `wtorek` lub `piatek`).",
+        "correctAnswere": "piątek",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Podziel $100$ z resztą przez $7$: $100 = 14 \\cdot 7 + 2$, więc reszta z dzielenia wynosi $2$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Przesuń się o $2$ dni do przodu od środy: środa $+ 1$ dzień to czwartek, a $+ 2$ dni to piątek."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Ile dni trwał pierwszy kwartał (styczeń, luty i marzec razem) w roku przestępnym $2024$?",
+        "correctAnswere": "91",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Styczeń ma $31$ dni, marzec ma $31$ dni, a w roku przestępnym luty ma $29$ dni."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj dni wszystkich trzech miesięcy: $31 + 29 + 31 = 91$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "1 marca pewnego roku wypadł w poniedziałek. W jakim dniu tygodnia wypadł 1 kwietnia tego samego roku? (Wpisz nazwę dnia tygodnia małymi literami, np. `sobota`).",
+        "correctAnswere": "czwartek",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Marzec ma $31$ dni, więc od 1 marca do 1 kwietnia upływa dokładnie $31$ dni."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel $31$ przez $7$: $31 = 4 \\cdot 7 + 3$ (reszta $3$). Od poniedziałku przesuwamy się o $3$ dni do przodu (wtorek, środa, czwartek)."
+          }
+        ]
+      }
+    ]
+  }
+}

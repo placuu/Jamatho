@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Obliczenia praktyczne",
+    "description": "Przeliczanie jednostek, obliczenia zegarowe i kalendarzowe, zakupy, skala na mapie oraz zadania z prędkością, drogą i czasem."
+  },
+  "lesson": {
+    "orderIndex": 4,
+    "title": "Skala na planie i mapie",
+    "content": "### Co oznacza skala? Skala liczbowa i mianowana\n**Skala** informuje, ile razy pomniejszono (lub powiększono) rzeczywiste wymiary obiektu na planie, rysunku technicznym lub mapie.\n* **Skala pomniejszająca (np. $1 : 50\\,000$):** oznacza, że $1\\text{ cm}$ na mapie odpowiada **$50\\,000\\text{ cm}$ w rzeczywistości**.\n* **Skala powiększająca (np. $5 : 1$):** oznacza, że obiekt narysowano $5$ razy większy niż w rzeczywistości ($5\\text{ cm}$ na rysunku to $1\\text{ cm}$ w rzeczywistości).\n\n**Zamiana skali liczbowej na skalę mianowaną (szybki trik na zera!):**\nAby wygodnie liczyć odległości w terenie, zamieniamy centymetry na metry lub kilometry, skreślając odpowiednią liczbę zer:\n* $1\\text{ m} = 100\\text{ cm}$ $\\rightarrow$ skreślamy **$2$ zera**, aby otrzymać metry!\n* $1\\text{ km} = 1000\\text{ m} = 100\\,000\\text{ cm}$ $\\rightarrow$ skreślamy **$5$ zer**, aby otrzymać kilometry!\n* *Przykłady:*\n  * Skala $1 : 200$ $\\rightarrow$ skreślamy $2$ zera $\\rightarrow$ **$1\\text{ cm} - 2\\text{ m}$**.\n  * Skala $1 : 300\\,000$ $\\rightarrow$ skreślamy $5$ zer $\\rightarrow$ **$1\\text{ cm} - 3\\text{ km}$**.\n\n---\n\n### Trzy główne typy zadań ze skalą\n1. **Obliczanie odległości rzeczywistej:** Mnożymy długość odcinka na mapie przez liczbę ze skali (lub korzystamy ze skali mianowanej), a wynik zamieniamy na metry lub kilometry.\n2. **Obliczanie odległości na mapie:** Zamieniamy odległość rzeczywistą na **centymetry** (albo korzystamy ze skali mianowanej) i dzielimy przez liczbę ze skali.\n3. **Wyznaczanie skali mapy:** Obie odległości (na mapie i w terenie) zamieniamy na **tę samą jednostkę (np. centymetry)**, zapisujemy w postaci ilorazu $\\text{mapa} : \\text{teren}$ i skracamy tak, aby po lewej stronie otrzymać jedynkę ($1 : \\dots$).\n\n---\n\n### Skala a pole powierzchni figury (Pułapka egzaminacyjna CKE!)\n**ZAPAMIĘTAJ:**\nJeśli wymiary działki (długość i szerokość) na planie w skali $1 : k$ są $k$ razy mniejsze niż w rzeczywistości, to **pole powierzchni tej działki w rzeczywistości jest aż $k^2$ razy większe** niż na planie!\n* *Przykład:* Na planie w skali $1 : 100$ pokój ma pole $12\\text{ cm}^2$. Ponieważ $1\\text{ cm}$ to $1\\text{ m}$, to $1\\text{ cm}^2$ na planie odpowiada $1\\text{ m} \\cdot 1\\text{ m} = 1\\text{ m}^2$ w rzeczywistości (czyli $100^2 = 10\\,000\\text{ cm}^2$!). Pokój ma więc powierzchnię **$12\\text{ m}^2$**.",
+    "workedExample": "### Przykład 1: Obliczanie odległości w terenie i na mapie\nMapa turystyczna jest wykonana w skali **$1 : 250\\,000$**.\na) Szlak górski ma na tej mapie długość $6\\text{ cm}$. Ile kilometrów ma ten szlak w rzeczywistości?\nb) Dwa schroniska dzieli w linii prostej odległość $20\\text{ km}$. Ile centymetrów wynosi odległość między nimi na tej mapie?\n\n**Krok wstępny: Zamień skalę liczbową na skalę mianowaną (skreśl $5$ zer)**\n$$1\\text{ cm} - 250\\,000\\text{ cm} = 2{,}5\\text{ km}$$\n\n**Podpunkt a) Odległość w rzeczywistości:**\n$$6 \\cdot 2{,}5\\text{ km} = 15\\text{ km}$$\n\n**Podpunkt b) Odległość na mapie:**\nDzielimy odległość w terenie przez liczbę kilometrów odpowiadającą $1\\text{ cm}$:\n$$20\\text{ km} : 2{,}5\\text{ km} = 200 : 25 = 8\\text{ cm}$$\n\n---\n\n### Przykład 2: Wyznaczanie skali mapy\nOdległość między dwoma miastami wynosi $36\\text{ km}$, a na mapie odcinek łączący te miasta ma długość $4{,}5\\text{ cm}$. W jakiej skali wykonano tę mapę?\n\n**Krok 1: Zamień obie odległości na centymetry ($1\\text{ km} = 100\\,000\\text{ cm}$)**\n* Odległość na mapie: $4{,}5\\text{ cm}$\n* Odległość w rzeczywistości: $36\\text{ km} = 3\\,600\\,000\\text{ cm}$\n\n**Krok 2: Ułóż stosunek $\\text{mapa} : \\text{rzeczywistość}$ i podziel obie strony przez $4{,}5$**\n$$4{,}5 : 3\\,600\\,000 \\quad /: 4{,}5$$\n$$1 : (3\\,600\\,000 : 4{,}5) = 1 : (36\\,000\\,000 : 45) = 1 : 800\\,000$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Odległość między dwoma miastami na mapie w skali $1 : 400\\,000$ wynosi $7\\text{ cm}$. Ile kilometrów wynosi rzeczywista odległość między tymi miastami?",
+        "correctAnswere": "28",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień skalę na mianowaną, skreślając $5$ zer: $1\\text{ cm}$ na mapie odpowiada $4\\text{ km}$ w terenie."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Pomnóż odległość na mapie przez $4\\text{ km}$: $7 \\cdot 4 = 28\\text{ km}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Rzeczywista długość ulicy wynosi $1{,}8\\text{ km}$. Ile centymetrów ma ta ulica na planie miasta wykonanym w skali $1 : 15\\,000$?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień długość ulicy na centymetry ($1\\text{ km} = 100\\,000\\text{ cm}$): $1{,}8\\text{ km} = 180\\,000\\text{ cm}$ (lub zamień skalę: $1\\text{ cm}$ to $150\\text{ m}$)."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel odległość w centymetrach przez liczbę ze skali: $180\\,000 : 15\\,000 = 180 : 15 = 12\\text{ cm}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Odcinek o długości $3\\text{ cm}$ na mapie odpowiada odległości $45\\text{ km}$ w terenie. Jaka jest skala tej mapy? Zapisz ją w formacie `1:liczba` bez spacji (np. `1:50000`).",
+        "correctAnswere": "1:1500000",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Najpierw oblicz, ilu kilometrom odpowiada $1\\text{ cm}$ na mapie: $45\\text{ km} : 3 = 15\\text{ km}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Zamień $15\\text{ km}$ na centymetry, dopisując $5$ zer ($15 \\cdot 100\\,000 = 1\\,500\\,000\\text{ cm}$)."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Na planie mieszkania w skali $1 : 50$ prostokątny salon ma wymiary $8\\text{ cm}$ na $10\\text{ cm}$. Ile metrów kwadratowych wynosi rzeczywista powierzchnia tego salonu?",
+        "correctAnswere": "20",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Oblicz rzeczywiste długości obu boków salonu w centymetrach, a następnie zamień je na metry: $8\\text{ cm} \\cdot 50 = 400\\text{ cm} = 4\\text{ m}$ oraz $10\\text{ cm} \\cdot 50 = 500\\text{ cm} = 5\\text{ m}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Oblicz pole prostokąta w metrach kwadratowych: $4\\text{ m} \\cdot 5\\text{ m} = 20\\text{ m}^2$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Drobny element mechanizmu zegarka narysowano w skali powiększającej $8 : 1$. Na rysunku technicznym element ten ma długość $3{,}6\\text{ cm}$. Ile milimetrów wynosi jego rzeczywista długość? (Wynik zapisz z przecinkiem, np. `2,4`).",
+        "correctAnswere": "4,5",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień długość na rysunku na milimetry: $3{,}6\\text{ cm} = 36\\text{ mm}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Skala $8 : 1$ oznacza, że obiekt na rysunku jest $8$ razy większy niż w rzeczywistości. Podziel długość z rysunku przez $8$: $36 : 8 = 4{,}5\\text{ mm}$."
+          }
+        ]
+      }
+    ]
+  }
+}

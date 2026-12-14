@@ -1,0 +1,89 @@
+{
+  "category": {
+    "name": "Obliczenia praktyczne",
+    "description": "Przeliczanie jednostek, obliczenia zegarowe i kalendarzowe, zakupy, skala na mapie oraz zadania z prędkością, drogą i czasem."
+  },
+  "lesson": {
+    "orderIndex": 1,
+    "title": "Przeliczanie jednostek długości, masy i czasu",
+    "content": "### Złota zasada zamiany jednostek\n* Gdy zamieniasz **jednostkę większą na mniejszą** (np. metry na centymetry) $\\rightarrow$ **mnożysz** (liczba rośnie).\n* Gdy zamieniasz **jednostkę mniejszą na większą** (np. gramy na kilogramy) $\\rightarrow$ **dzielisz** (liczba maleje).\n\n---\n\n### Jednostki długości i masy (system dziesiętny)\n**Jednostki długości:**\n* $1\\text{ km} = 1000\\text{ m}$ ($1\\text{ m} = 0{,}001\\text{ km}$)\n* $1\\text{ m} = 10\\text{ dm} = 100\\text{ cm} = 1000\\text{ mm}$\n* $1\\text{ dm} = 10\\text{ cm}$ ($1\\text{ cm} = 0{,}1\\text{ dm}$)\n* $1\\text{ cm} = 10\\text{ mm}$ ($1\\text{ mm} = 0{,}1\\text{ cm}$)\n\n**Jednostki masy:**\n* $1\\text{ t (tona)} = 1000\\text{ kg}$ ($1\\text{ kg} = 0{,}001\\text{ t}$)\n* $1\\text{ kg} = 100\\text{ dag} = 1000\\text{ g}$ ($1\\text{ dag} = 0{,}01\\text{ kg}$, $1\\text{ g} = 0{,}001\\text{ kg}$)\n* $1\\text{ dag} = 10\\text{ g}$ ($1\\text{ g} = 0{,}1\\text{ dag}$)\n\n---\n\n### Jednostki czasu – uwaga na system sześćdziesiątkowy!\n**ZAPAMIĘTAJ (Pułapka nr 1 na egzaminie CKE):**\nGodzina i minuta dzielą się na **$60$**, a nie na $100$! Dlatego **$1\\text{ h } 30\\text{ min}$ to $1{,}5\\text{ h}$, a NIE $1{,}3\\text{ h}$**!\n* $1\\text{ doba} = 24\\text{ h}$\n* $1\\text{ h} = 60\\text{ min} = 3600\\text{ s}$\n* $1\\text{ min} = 60\\text{ s}$\n* **Szybkie ułamki godziny (warto znać na pamięć):**\n  * $15\\text{ min} = \\frac{15}{60}\\text{ h} = \\frac{1}{4}\\text{ h} = 0{,}25\\text{ h}$\n  * $20\\text{ min} = \\frac{20}{60}\\text{ h} = \\frac{1}{3}\\text{ h}$\n  * $30\\text{ min} = \\frac{30}{60}\\text{ h} = \\frac{1}{2}\\text{ h} = 0{,}5\\text{ h}$\n  * $45\\text{ min} = \\frac{45}{60}\\text{ h} = \\frac{3}{4}\\text{ h} = 0{,}75\\text{ h}$\n  * $12\\text{ min} = \\frac{12}{60}\\text{ h} = \\frac{1}{5}\\text{ h} = 0{,}2\\text{ h}$",
+    "workedExample": "### Przykład 1: Zamiana i dodawanie różnych jednostek masy\nOblicz łączną masę zakupów: $1{,}4\\text{ kg}$ jabłek, $35\\text{ dag}$ sera oraz $450\\text{ g}$ winogron. Wynik podaj w kilogramach.\n\n**Krok 1: Zamień wszystkie masy na wspólną jednostkę (kilogramy)**\n* Jabłka: $1{,}4\\text{ kg}$\n* Ser: $35\\text{ dag} = \\frac{35}{100}\\text{ kg} = 0{,}35\\text{ kg}$\n* Winogrona: $450\\text{ g} = \\frac{450}{1000}\\text{ kg} = 0{,}45\\text{ kg}$\n\n**Krok 2: Dodaj otrzymane liczby**\n$$1{,}4\\text{ kg} + 0{,}35\\text{ kg} + 0{,}45\\text{ kg} = 2{,}2\\text{ kg}$$\n\n---\n\n### Przykład 2: Zamiana godzin i minut na godziny w postaci dziesiętnej oraz na minuty\na) Zapisz czas **$2\\text{ h } 24\\text{ min}$** w godzinach (w postaci ułamka dziesiętnego).\nb) Zapisz czas **$1{,}35\\text{ h}$** w minutach.\n\n**Podpunkt a) Zamiana na godziny:**\nDzielimy minuty przez $60$, aby zamienić je na część godziny:\n$$24\\text{ min} = \\frac{24}{60}\\text{ h} = \\frac{2}{5}\\text{ h} = 0{,}4\\text{ h}$$\nDodajemy pełne godziny: $2\\text{ h} + 0{,}4\\text{ h} = \\mathbf{2{,}4\\text{ h}}$.\n\n**Podpunkt b) Zamiana na minuty:**\nMnożymy liczbę godzin przez $60$:\n$$1{,}35\\text{ h} = 1{,}35 \\cdot 60\\text{ min} = \\mathbf{81\\text{ min}}$$",
+    "practiceProblems": [
+      {
+        "orderIndex": 1,
+        "questionText": "Zamień $3\\text{ km } 45\\text{ m}$ na metry (podaj samą liczbę).",
+        "correctAnswere": "3045",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Pamiętaj, że $1\\text{ km} = 1000\\text{ m}$, więc $3\\text{ km} = 3000\\text{ m}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj pozostałe metry: $3000\\text{ m} + 45\\text{ m} = 3045\\text{ m}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 2,
+        "questionText": "Ile kilogramów waży łącznie paczka o masie $2{,}3\\text{ kg}$, słoik o masie $65\\text{ dag}$ oraz tabliczka czekolady o masie $150\\text{ g}$? (Wynik zapisz z przecinkiem, np. `4,5`).",
+        "correctAnswere": "3,1",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień dekagramy i gramy na kilogramy: $65\\text{ dag} = 0{,}65\\text{ kg}$ oraz $150\\text{ g} = 0{,}15\\text{ kg}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj wszystkie trzy masy: $2{,}3 + 0{,}65 + 0{,}15 = 3{,}1\\text{ kg}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 3,
+        "questionText": "Zapisz czas $1\\text{ h } 48\\text{ min}$ w godzinach w postaci ułamka dziesiętnego (zapisz z przecinkiem, np. `2,5`).",
+        "correctAnswere": "1,8",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień $48\\text{ min}$ na ułamek godziny, dzieląc przez $60$: $\\frac{48}{60} = \\frac{4}{5} = 0{,}8\\text{ h}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Dodaj pełną godzinę do części ułamkowej: $1 + 0{,}8 = 1{,}8\\text{ h}$."
+          }
+        ]
+      },
+      {
+        "orderIndex": 4,
+        "questionText": "Film przyrodniczy trwał $1{,}45\\text{ h}$. Ile dokładnie minut trwał ten film?",
+        "correctAnswere": "87",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Aby zamienić godziny na minuty, pomnóż liczbę godzin przez $60$: $1{,}45 \\cdot 60$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Możesz też rozbić czas na $1\\text{ h} = 60\\text{ min}$ oraz $0{,}45 \\cdot 60\\text{ min} = 27\\text{ min}$, a następnie dodać oba wyniki."
+          }
+        ]
+      },
+      {
+        "orderIndex": 5,
+        "questionText": "Wstążkę o długości $4{,}2\\text{ m}$ pocięto na jednakowe kawałki o długości $35\\text{ cm}$ każdy. Ile takich kawałków otrzymano?",
+        "correctAnswere": "12",
+        "hints": [
+          {
+            "stepOrder": 1,
+            "hintText": "Zamień długość całej wstążki na centymetry: $4{,}2\\text{ m} = 4{,}2 \\cdot 100\\text{ cm} = 420\\text{ cm}$."
+          },
+          {
+            "stepOrder": 2,
+            "hintText": "Podziel długość całej wstążki przez długość jednego kawałka: $420 : 35 = 12$."
+          }
+        ]
+      }
+    ]
+  }
+}

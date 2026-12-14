@@ -1,86 +1,86 @@
 {
   "category": {
-    "name": "Równania",
-    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
+    "name": "Wyrażenia algebraiczne",
+    "description": "Budowanie wyrażeń z literami, obliczanie ich wartości, redukcja wyrazów podobnych oraz działania na sumach algebraicznych."
   },
   "lesson": {
     "orderIndex": 4,
-    "title": "Przekształcanie wzorów",
-    "content": "### Na czym polega przekształcanie wzorów?\n**Przekształcanie wzoru** polega na takim przekształceniu podanej równości, aby wskazana litera (niewiadoma) znalazła się **sama po jednej stronie znaku równości**, a po drugiej stronie znajdowały się wyłącznie pozostałe zmienne i liczby.\n\n**Złota zasada:**\nWzór traktujemy **dokładnie tak samo jak zwykłe równanie** – wykonujemy te same działania obustronnie (dodajemy, odejmujemy, mnożymy lub dzielimy przez wyrażenia różne od zera), traktując wszystkie inne litery tak jak znane liczby!\n\n---\n\n### Algorytm przekształcania wzoru w 4 krokach\n1. **Pozbądź się mianowników (ułamków):** Jeśli we wzorze jest kreska ułamkowa (np. $P = \\frac{a \\cdot h}{2}$), pomnóż obie strony wzoru przez mianownik.\n2. **Opuść nawiasy** (jeśli wyznaczana litera znajduje się wewnątrz nawiasu, np. $P = \\frac{(a + b)h}{2}$).\n3. **Przenieś wyrazy:** Przenieś wszystko, co zawiera wyznaczaną literę, na jedną stronę, a resztę wyrazów na drugą (zmieniając znaki przy przenoszeniu!).\n4. **Podziel przez czynnik stojący przy wyznaczanej literze:** Jeśli przy szukanej zmiennej stoi iloczyn innych liter lub liczb (np. $a \\cdot h = 2P$ i szukasz $h$), podziel obie strony przez to, co stoi przy $h$ (czyli przez $a$).\n\n---\n\n### Najważniejsze wzory z fizyki i geometrii na egzaminie\n* **Droga, prędkość, czas:** $s = v \\cdot t \\implies v = \\frac{s}{t}$ oraz $t = \\frac{s}{v}$\n* **Pole trójkąta:** $P = \\frac{1}{2}ah \\implies 2P = ah \\implies h = \\frac{2P}{a}$\n* **Pole trapezu:** $P = \\frac{(a + b)h}{2} \\implies 2P = (a + b)h \\implies h = \\frac{2P}{a + b}$ oraz $a = \\frac{2P}{h} - b$",
-    "workedExample": "### Przykład 1: Wyznaczanie wysokości ze wzoru na pole trapezu\nZe wzoru na pole trapezu: $$P = \\frac{(a + b) \\cdot h}{2}$$ wyznacz długość podstawy **$a$**.\n\n**Krok 1: Pomnóż obie strony równania przez mianownik ($2$)**\n$$2P = (a + b) \\cdot h$$\n\n**Krok 2: Podziel obie strony przez $h$ (aby uwolnić nawias z literą $a$)**\n$$\\frac{2P}{h} = a + b$$\n*(Alternatywnie możesz wymnożyć nawias: $2P = ah + bh \\implies 2P - bh = ah \\implies a = \\frac{2P - bh}{h}$ – obie postacie są w pełni poprawne!)*\n\n**Krok 3: Przenieś $b$ na drugą stronę (ze zmianą znaku)**\n$$a = \\frac{2P}{h} - b$$\n\n---\n\n### Przykład 2: Przekształcanie wzoru z fizyki (praca i moc)\nZe wzoru $W = F \\cdot s + E$ wyznacz siłę **$F$**.\n\n**Krok 1: Przenieś wyraz $E$ na lewą stronę ze zmianą znaku**\n$$W - E = F \\cdot s$$\n\n**Krok 2: Podziel obie strony przez $s$ (ponieważ $F$ jest pomnożone przez $s$)**\n$$F = \\frac{W - E}{s}$$",
+    "title": "Dodawanie i odejmowanie sum algebraicznych",
+    "content": "### Czym jest suma algebraiczna?\n**Suma algebraiczna** to wyrażenie powstające przez dodawanie lub odejmowanie jednomianów (np. $3x^2 - 5x + 4$ lub $2a - 7b$). Jednomiany tworzące sumę nazywamy jej **wyrazami** – każdy wyraz zabieramy wraz ze znakiem, który stoi bezpośrednio przed nim.\n\n---\n\n### Zasady opuszczania nawiasów (plus i minus przed nawiasem)\nAby dodać lub odjąć sumy algebraiczne, najpierw **opuszczamy nawiasy**, a następnie **redukujemy wyrazy podobne**:\n\n* **1. Znak PLUS (lub brak znaku) przed nawiasem:**\n  Opuszczamy nawias, **przepisując wszystkie wyrazy z wnętrza nawiasu BEZ ZMIANY znaków**:\n  $$3x + (2x - 5) = 3x + 2x - 5 = 5x - 5$$\n* **2. Znak MINUS przed nawiasem:**\n  Opuszczamy nawias wraz ze znakiem minus stojącym przed nim, a **wszystkim wyrazom wewnątrz nawiasu ZMIENIAMY ZNAKI NA PRZECIWNE** ($+$ na $-$, a $-$ na $+$):\n  $$6x - (4x - 7) = 6x - 4x + 7 = 2x + 7$$\n  *(Uwaga: jeśli pierwszy wyraz w nawiasie nie ma zapisanego znaku, np. $4x$, oznacza to $+4x$, więc po opuszczeniu nawiasu z minusem staje się on $-4x$!).*\n\n---\n\n### Odejmowanie całych wyrażeń w zadaniach tekstowych\n**ZAPAMIĘTAJ (Pułapka egzaminacyjna!):**\nGdy w zadaniu masz odjąć jedną sumę algebraiczną od drugiej (np. *„odejmij sumę $2x - 3$ od sumy $5x + 4$”*), **zawsze wpisuj odejmowane wyrażenie w nawiasie**:\n$$(5x + 4) - (2x - 3) = 5x + 4 - 2x + 3 = 3x + 7$$\nBrak nawiasu spowodowałby, że minus zadziałałby tylko na pierwszy wyraz ($2x$), a nie na całe wyrażenie!",
+    "workedExample": "### Przykład 1: Opuszczanie nawiasów z plusem i minusem\nUprość wyrażenie: $$(4x^2 - 3x + 5) - (2x^2 - 6x + 1) + (x - 4)$$\n\n**Krok 1: Opuść wszystkie trzy nawiasy**\n* Pierwszy nawias (brak znaku przed nim $\\rightarrow$ przepisujemy bez zmian): $4x^2 - 3x + 5$\n* Drugi nawias (minus przed nawiasem $\\rightarrow$ zmieniamy wszystkie znaki w środku): $-2x^2 + 6x - 1$\n* Trzeci nawias (plus przed nawiasem $\\rightarrow$ przepisujemy bez zmian): $+x - 4$\nOtrzymujemy: $$4x^2 - 3x + 5 - 2x^2 + 6x - 1 + x - 4$$\n\n**Krok 2: Zredukuj wyrazy podobne**\n* Wyrazy z $x^2$: $4x^2 - 2x^2 = 2x^2$\n* Wyrazy z $x$: $-3x + 6x + x = 4x$\n* Wyrazy wolne: $5 - 1 - 4 = 0$\nWynik końcowy: **$2x^2 + 4x$**.\n\n---\n\n### Przykład 2: Zadanie tekstowe z różnicą sum algebraicznych\nObwód trójkąta wynosi $7a + 5$. Jeden z boków ma długość $2a - 1$, a drugi $3a + 4$. Zapisz w najprostszej postaci długość trzeciego boku tego trójkąta.\n\n**Krok 1: Odejmij sumę dwóch znanych boków od obwodu (pamiętaj o nawiasach!)**\n$$\\text{trzeci bok} = (7a + 5) - (2a - 1) - (3a + 4)$$\n\n**Krok 2: Opuść nawiasy, zmieniając znaki w odejmowanych wyrażeniach**\n$$7a + 5 - 2a + 1 - 3a - 4$$\n\n**Krok 3: Zredukuj wyrazy podobne**\n$$(7a - 2a - 3a) + (5 + 1 - 4) = 2a + 2$$",
     "practiceProblems": [
       {
         "orderIndex": 1,
-        "questionText": "Ze wzoru na pole rombu $P = \\frac{e \\cdot f}{2}$ wyznacz przekątną $f$ (zapisz prawą stronę wzoru bez spacji, np. `2P/a`).",
-        "correctAnswere": "2P/e",
+        "questionText": "Uprość wyrażenie: $(5x + 3) + (2x - 8)$ (wynik zapisz bez spacji, np. `4x-1`).",
+        "correctAnswere": "7x-5",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Pomnóż obie strony wzoru przez $2$, aby pozbyć się mianownika: $2P = e \\cdot f$."
+            "hintText": "Przed drugim nawiasem stoi znak plus, więc opuść oba nawiasy bez zmiany znaków: $5x + 3 + 2x - 8$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Podziel obie strony równania przez $e$, aby zostawić samo $f$ po jednej stronie."
+            "hintText": "Dodaj osobno wyrazy z literą $x$ ($5x + 2x$) oraz wyrazy wolne ($3 - 8$)."
           }
         ]
       },
       {
         "orderIndex": 2,
-        "questionText": "Ze wzoru na obwód prostokąta $L = 2a + 2b$ wyznacz długość boku $b$ (zapisz prawą stronę wzoru bez spacji z użyciem nawiasu, np. `(L-2x)/2`, lub po rozdzieleniu ułamka, np. `L/2-x`).",
-        "correctAnswere": "(L-2a)/2",
+        "questionText": "Uprość wyrażenie: $(8a - 5) - (3a - 9)$ (wynik zapisz bez spacji, np. `2a+7`).",
+        "correctAnswere": "5a+4",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Przenieś wyraz $2a$ na lewą stronę równania ze zmianą znaku: $L - 2a = 2b$."
+            "hintText": "Przed drugim nawiasem stoi minus, więc opuszczając nawias, zmień znaki wyrazów w środku: $8a - 5 - 3a + 9$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Podziel obie strony równania przez $2$, zapisując cały licznik w nawiasie: `(L-2a)/2`."
+            "hintText": "Zredukuj wyrazy podobne: $8a - 3a = 5a$ oraz $-5 + 9 = +4$."
           }
         ]
       },
       {
         "orderIndex": 3,
-        "questionText": "W fizyce wzór na przyspieszenie ma postać $a = \\frac{v - v_0}{t}$. Wyznacz ze wzoru prędkość końcową $v$ (zapisz prawą stronę wzoru bez spacji, np. `x*y+z` lub `xy+z`).",
-        "correctAnswere": "at+v_0",
+        "questionText": "Odejmij sumę algebraiczną $4y - 7$ od sumy algebraicznej $6y - 2$. Zapisz wynik w najprostszej postaci (bez spacji, np. `3y+1`).",
+        "correctAnswere": "2y+5",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Pomnóż obie strony wzoru przez czas $t$: $a \\cdot t = v - v_0$."
+            "hintText": "Zapisz różnicę z użyciem nawiasów: $(6y - 2) - (4y - 7)$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Przenieś $-v_0$ na lewą stronę ze zmianą znaku na plus: $at + v_0 = v$."
+            "hintText": "Opuść nawiasy, pamiętając o zmianie znaków w drugim nawiasie: $6y - 2 - 4y + 7$."
           }
         ]
       },
       {
         "orderIndex": 4,
-        "questionText": "Ze wzoru $K = 3m - 4n$ wyznacz wielkość $n$ (zapisz prawą stronę wzoru bez spacji w postaci ułamka z nawiasem, np. `(3x-Y)/4`).",
-        "correctAnswere": "(3m-K)/4",
+        "questionText": "Uprość wyrażenie $(3x^2 - 4x + 6) - (3x^2 - 6x + 2)$, a następnie oblicz jego wartość dla $x = -3$.",
+        "correctAnswere": "-2",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Aby uniknąć dzielenia przez liczbę ujemną, przenieś $-4n$ na lewą stronę (jako $+4n$), a $K$ na prawą stronę (jako $-K$): $4n = 3m - K$."
+            "hintText": "Opuść nawiasy: $3x^2 - 4x + 6 - 3x^2 + 6x - 2$. Wyrazy $3x^2$ i $-3x^2$ się redukują, więc otrzymujesz $2x + 4$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Podziel obie strony przez $4$, ujmując licznik w nawias: `(3m-K)/4`."
+            "hintText": "Podstaw $x = -3$ do uproszczonego wyrażenia: $2 \\cdot (-3) + 4 = -6 + 4 = -2$."
           }
         ]
       },
       {
         "orderIndex": 5,
-        "questionText": "Dane jest równanie $y = \\frac{x}{3} + 5$. Wyznacz zmienną $x$ (zapisz prawą stronę wzoru bez spacji z użyciem nawiasu, np. `2(y-4)`).",
-        "correctAnswere": "3(y-5)",
+        "questionText": "Obwód prostokąta jest równy $10x + 6$, a jeden z jego boków ma długość $2x + 1$. Jaką długość ma drugi bok tego prostokąta? Zapisz wyrażenie w najprostszej postaci (bez spacji, np. `4x+5`).",
+        "correctAnswere": "3x+2",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Przenieś liczbę $5$ na lewą stronę równania ze zmianą znaku: $y - 5 = \\frac{x}{3}$."
+            "hintText": "Suma dwóch sąsiednich boków prostokąta to połowa jego obwodu: $(10x + 6) : 2 = 5x + 3$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Pomnóż obie strony przez $3$, pamiętając o ujęciu całej różnicy $(y - 5)$ w nawias."
+            "hintText": "Od połowy obwodu odejmij długość pierwszego boku: $(5x + 3) - (2x + 1) = 5x + 3 - 2x - 1$."
           }
         ]
       }
