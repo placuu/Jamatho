@@ -69,7 +69,7 @@ namespace Jamatho.Api.Controllers
                             OrderIndex = pp.OrderIndex,
                             QuestionText = pp.QuestionText,
                             CorrectAnswere = pp.CorrectAnswere,
-                            ImageUrl = (pp.ImageUrl == null) ? null : pp.ImageUrl, 
+                            ImageUrl = pp.ImageUrl, 
                             PracticeHints = pp.PracticeHints
                                 .OrderBy(ph => ph.StepOrder)
                                 .Select(ph => new PracticeHintDto
