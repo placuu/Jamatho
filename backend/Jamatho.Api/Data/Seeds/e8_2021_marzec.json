@@ -448,7 +448,7 @@
     },
     {
       "questionNumber": 17,
-      "category": "Obliczenia praktyczne",
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
       "questionType": "GAP_FILL",
       "questionText": "Na rysunku pokazano plan dwóch dróg, którymi Ula chodzi do szkoły.\n\nPrzyjmij, że Ula porusza się ze stałą prędkością $4\\ \\frac{\\text{km}}{\\text{h}}$. Oblicz, o ile minut krócej Ula idzie do szkoły drogą $B$ niż drogą $A$.\n\nOdpowiedź: Ula idzie do szkoły drogą $B$ o {{1}} minut krócej niż drogą $A$.",
       "imageUrl": "e8_2021_marzec_q17.png",

@@ -488,7 +488,7 @@
     },
     {
       "questionNumber": 17,
-      "category": "Obliczenia praktyczne",
+      "category": "Geometria płaska: kąty, trójkąty i twierdzenie Pitagorasa",
       "questionType": "GAP_FILL",
       "questionText": "Adam mieszka w miejscowości Bocianowo, a jego kolega Bartek w miejscowości Żabno. Adam umówił się z Bartkiem w Żabnie na godzinę $18:00$. Wyjechał z Bocianowa na skuterze o godzinie $17:20$. Średnia prędkość jazdy Adama była równa $25\\ \\frac{\\text{km}}{\\text{h}}$. Na kwadratowej siatce Adam przedstawił schemat trasy, którą jechał.\n\nO której godzinie Adam dotarł na spotkanie z Bartkiem?\n\nOdpowiedź: Adam dotarł na spotkanie z Bartkiem o godzinie {{1}}.",
       "imageUrl": "e8_2021_maj_q17.png",

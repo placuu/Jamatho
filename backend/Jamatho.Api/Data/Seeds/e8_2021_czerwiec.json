@@ -222,7 +222,7 @@
       "category": "Procenty",
       "questionType": "YES_NO_REASON",
       "questionText": "Czekolada o masie $20\\text{ dag}$ przed promocją kosztowała $9,60\\text{ zł}$. Producent czekolady przygotował dwie promocje.\n\nCzy dla klienta kupującego $120\\text{ dag}$ czekolady bardziej opłacalna jest promocja II niż I? Wybierz odpowiedź i jej uzasadnienie",
-      "imageUrl": null,
+      "imageUrl": "e8_2021_czerwiec_q08.png",
       "points": 1,
       "explanation": "Obliczamy koszt $1\\text{ dag}$ czekolady (lub koszt zakupu $120\\text{ dag}$) w obu promocjach:\n- W promocji I czekolada ma masę $1,2 \\cdot 20\\text{ dag} = 24\\text{ dag}$ i kosztuje $9,60\\text{ zł}$, więc $1\\text{ dag}$ kosztuje $9,60\\text{ zł} : 24 = 0,40\\text{ zł}$ (zakup $120\\text{ dag}$ to $5$ czekolad za $48,00\\text{ zł}$).\n- W promocji II czekolada ma masę $20\\text{ dag}$ i kosztuje $0,8 \\cdot 9,60\\text{ zł} = 7,68\\text{ zł}$, więc $1\\text{ dag}$ kosztuje $7,68\\text{ zł} : 20 = 0,384\\text{ zł}$ (zakup $120\\text{ dag}$ to $6$ czekolad za $46,08\\text{ zł}$).\nBardziej opłacalna jest więc promocja II, ponieważ w niej $1\\text{ dag}$ czekolady kosztuje mniej niż w promocji I.",
       "answers": [
