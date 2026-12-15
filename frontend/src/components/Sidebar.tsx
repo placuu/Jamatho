@@ -16,7 +16,8 @@ export type DashboardNavItem =
   | 'pulpit'
   | 'tematy'
   | 'baza'
-  | 'arkusze';
+  | 'arkusze'
+  | 'wzory';
 
 interface SidebarProps {
   activeNav: DashboardNavItem;
@@ -124,6 +125,10 @@ export const Sidebar: FC<SidebarProps> = ({
           <div className="mt-2.5 space-y-1.5">
             <button
               type="button"
+              onClick={() => {
+                onNavigate('wzory');
+                onClose();
+              }}
               className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-bold text-content-secondary hover:text-ink hover:bg-paper transition-colors cursor-pointer"
             >
               <Sigma className="w-4 h-4" />

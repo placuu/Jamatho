@@ -17,6 +17,7 @@ import { DashboardLayout } from '../layouts/DashboardLayout';
 import { QuizDetailsPage } from './QuizDetailsPage';
 import { ProfilePage } from './ProfilePage';
 import { TopicsPage } from './TopicsPage';
+import { WzoryDefinicjePage } from './WzoryDefinicjePage';
 import type { DashboardNavItem } from '../components/Sidebar';
 import { categoriesService } from '../services/categoriesService';
 import type {
@@ -59,6 +60,7 @@ const DASHBOARD_NAV_ITEMS: DashboardNavItem[] = [
   'tematy',
   'baza',
   'arkusze',
+  'wzory',
 ];
 
 const isDashboardNavItem = (
@@ -317,6 +319,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     tematy: 'Tematy',
     baza: 'Baza zadań',
     arkusze: 'Arkusze egzaminacyjne',
+    wzory: 'Wzory i definicje',
     postepy: 'Moje postępy',
   }[activeNav];
   // Pobieramy z currentUser (jeśli backend zwraca te pola) lub ustawiamy domyślne wartości
@@ -603,6 +606,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
     setSelectedQuizId(null);
   };
 
+  const handleBackToDashboard = () => {
+    setDashboardUrl('pulpit', null);
+    setActiveNav('pulpit');
+    setShowProfile(false);
+    setSelectedCategory(null);
+    setSelectedQuestionCategoryId(null);
+    setSelectedLessonId(null);
+    setSelectedLesson(null);
+    setSelectedQuizId(null);
+  };
+
   return (
     <DashboardLayout
       title={
@@ -622,7 +636,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
       onLogout={onLogout}
       onProfileClick={handleOpenProfile}
     >
-      {showProfile ? (
+      {activeNav === 'wzory' ? (
+        <WzoryDefinicjePage
+          onBackToDashboard={handleBackToDashboard}
+        />
+      ) : showProfile ? (
         <ProfilePage
           onClose={handleCloseProfile}
           onUsernameChange={handleUsernameChange}
