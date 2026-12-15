@@ -75,6 +75,7 @@ export const TopicCategories: FC<TopicCategoriesProps> = ({
                 className={`flex flex-col justify-between rounded-2xl border-[2.5px] bg-white text-left transition-all hover:-translate-y-1 ${
                   isFull ? 'p-6' : 'p-4'
                 } ${
+                  isCompleted ? 'border-accent-mint shadow-[4px_4px_0_0_#10B981]' :
                   isActive
                     ? 'border-brand shadow-[4px_4px_0_0_#3157D5]'
                     : 'border-ink shadow-pop-sm'
