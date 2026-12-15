@@ -1,6 +1,7 @@
 import type { FC } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import type { Category } from '../services/categoriesService';
+import { cardBg } from '../theme/cardColors';
 
 interface TopicCategoriesProps {
   categories: Category[];
@@ -9,6 +10,46 @@ interface TopicCategoriesProps {
   variant: 'compact' | 'full';
   onSelectCategory: (category: Category) => void;
 }
+
+/** Pasek postępu: segmenty (1 segment = 1 lekcja), a przy dużej liczbie lekcji ciągły */
+const LessonsProgress: FC<{ done: number; total: number; percent: number }> = ({
+  done,
+  total,
+  percent,
+}) =>
+  total > 0 && total <= 12 ? (
+    <div className="flex flex-1 flex-wrap items-center gap-2">
+      {Array.from({ length: total }, (_, i) => {
+        const isDone = i < done;
+        const isCurrent = i === done;
+
+        if (isDone) {
+          return (
+            <span
+              key={i}
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-emerald-400 text-ink shadow-pop-sm"
+            >
+              <Check className="h-3 w-3 stroke-[3.5]" />
+            </span>
+          );
+        }
+
+          return (
+            <span
+              key={i}
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white shadow-pop-sm"
+            />
+          ); 
+      })}
+    </div>
+  ) : (
+    <div className="h-4 flex-1 overflow-hidden rounded-full border-2 border-ink bg-white">
+      <div
+        className="h-full rounded-full bg-ink transition-all duration-300"
+        style={{ width: `${percent}%` }}
+      />
+    </div>
+  );
 
 export const TopicCategories: FC<TopicCategoriesProps> = ({
   categories,
@@ -24,8 +65,8 @@ export const TopicCategories: FC<TopicCategoriesProps> = ({
 
   return (
     <section>
-      <div className="mb-4">
-        <h2 className="font-display text-xl font-extrabold text-ink">Twoje tematy</h2>
+      <div className="mb-5">
+        <h2 className="font-display text-2xl font-extrabold text-ink">Twoje tematy</h2>
         <p className="text-xs font-bold text-content-secondary">
           Wszystko, czego potrzebujesz na egzaminie. Krok po kroku.
         </p>
@@ -37,7 +78,7 @@ export const TopicCategories: FC<TopicCategoriesProps> = ({
             (number) => (
               <div
                 key={number}
-                className="h-36 animate-pulse rounded-2xl border-[2.5px] border-ink/20 bg-white/70"
+                className="h-48 animate-pulse rounded-3xl border-[2.5px] border-ink/20 bg-white/70"
               />
             )
           )}
@@ -72,76 +113,86 @@ export const TopicCategories: FC<TopicCategoriesProps> = ({
                 key={category.id}
                 type="button"
                 onClick={() => onSelectCategory(category)}
-                className={`flex flex-col justify-between rounded-2xl border-[2.5px] bg-white text-left transition-all hover:-translate-y-1 ${
-                  isFull ? 'p-6' : 'p-4'
-                } ${
-                  isCompleted ? 'border-accent-mint shadow-[4px_4px_0_0_#10B981]' :
-                  isActive
-                    ? 'border-brand shadow-[4px_4px_0_0_#3157D5]'
-                    : 'border-ink shadow-pop-sm'
-                }`}
+                className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-[3px] border-ink text-left text-ink shadow-pop transition-all hover:-translate-y-1 hover:shadow-pop-lg active:translate-y-0.5 active:shadow-pop-sm ${cardBg(
+                  index
+                )} ${isFull ? 'min-h-56 p-6' : 'min-h-48 p-5'}`}
               >
-                <div>
+                {/* dekoracyjne kółka */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/40"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-14 -left-10 h-32 w-32 rounded-full bg-white/25"
+                />
+
+                <div className="relative">
                   <div className="flex items-start justify-between gap-2">
                     <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-xl border-2 border-ink font-display text-sm font-extrabold ${
-                        isCompleted
-                          ? 'bg-mint text-ink'
-                          : isActive
-                            ? 'bg-brand text-white'
-                            : 'bg-paper text-ink'
-                      }`}
-                    >
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl border-[2.5px] border-ink bg-white font-display text-2xl font-extrabold leading-none shadow-pop-sm transition-transform group-hover:rotate-0
+                        ${['-rotate-3', 'rotate-4', '-rotate-5', 'rotate-3', '-rotate-4'][index % 5]}`
+                        }>
                       {index + 1}
                     </span>
+
                     {isCompleted ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-ink bg-mint/40 px-2 py-0.5 text-[11px] font-extrabold text-ink">
-                        <Check className="h-3 w-3 stroke-3" />
+                      <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-ink px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
+                        <Check className="h-3.5 w-3.5 stroke-3" />
                         Ukończono
                       </span>
                     ) : isActive ? (
-                      <span className="rounded-full border border-brand bg-brand-light px-2.5 py-0.5 text-[11px] font-extrabold text-brand">
+                      <span className="rounded-full border-2 border-ink bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-ink">
                         W trakcie
                       </span>
                     ) : (
-                      <span className="rounded-full border border-border-light bg-paper px-2.5 py-0.5 text-[11px] font-extrabold text-content-secondary">
+                      <span className="rounded-full border-2 border-dashed border-ink bg-white/60 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-ink">
                         Rozpocznij
                       </span>
                     )}
                   </div>
 
                   <h3
-                    className={`mt-3.5 font-display font-extrabold leading-snug text-ink ${
-                      isFull ? 'text-lg' : 'text-base'
+                    className={`mt-4 font-display font-extrabold leading-tight ${
+                      isFull ? 'text-2xl' : 'text-xl'
                     }`}
                   >
                     {category.name}
                   </h3>
                   {category.description && (
-                    <p className="mt-1 line-clamp-1 text-xs font-semibold text-content-secondary">
+                    <p
+                      className={`mt-1.5 text-xs font-bold text-ink/80 ${
+                        isFull ? 'line-clamp-2' : 'line-clamp-1'
+                      }`}
+                    >
                       {category.description}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5">
-                  <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold">
-                    <span className="text-content-secondary">
+                <div className="relative mt-6">
+                  <div className="mb-2 flex items-end justify-between gap-3">
+                    <span className="text-xs font-extrabold">
                       {category.completedLessons} z {category.lessonsCount} lekcji
                     </span>
-                    <span className={isCompleted ? 'text-emerald-700' : 'text-ink'}>
+                    <span className="font-display text-2xl font-extrabold leading-none">
                       {percent}%
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full border border-ink bg-paper">
-                    <div
-                      className={`h-full rounded-full transition-all duration-300 ${
-                        isCompleted ? 'bg-mint' : 'bg-brand'
-                      }`}
-                      style={{ width: `${percent}%` }}
+
+                  <div className="flex items-center gap-3">
+                    <LessonsProgress
+                      done={category.completedLessons}
+                      total={category.lessonsCount}
+                      percent={percent}
                     />
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white transition-transform group-hover:translate-x-0.5"
+                    >
+                      <ArrowRight className="h-4 w-4 stroke-3" />
+                    </span>
                   </div>
-                  
                 </div>
               </button>
             );

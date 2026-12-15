@@ -90,8 +90,10 @@ export const QuestionCategoryList: FC<QuestionCategoryListProps> = ({
                 className={`flex flex-col justify-between rounded-2xl border-[2.5px] bg-white text-left transition-all hover:-translate-y-1 ${
                   isCompact ? 'p-4' : 'p-6'
                 } ${
-                  isActive
-                    ? 'border-brand shadow-[4px_4px_0_0_#3157D5]'
+                  isCompleted
+                    ? 'bg-mint border-accent-mint shadow-[4px_4px_0_0_var(--color-accent-mint)]'
+                    : isActive
+                    ? 'bg-brand-light border-brand shadow-[4px_4px_0_0_var(--color-brand)]'
                     : 'border-ink shadow-pop-sm'
                 }`}
               >
@@ -142,7 +144,7 @@ export const QuestionCategoryList: FC<QuestionCategoryListProps> = ({
                     <span className="text-content-secondary">
                       {category.completedQuestions} z {category.questionCount} zadań
                     </span>
-                    <span className={isCompleted ? 'text-emerald-700' : 'text-ink'}>
+                    <span className={'text-ink'}>
                       {completedPercent}%
                     </span>
                   </div>

@@ -324,10 +324,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   }[activeNav];
   // Pobieramy z currentUser (jeśli backend zwraca te pola) lub ustawiamy domyślne wartości
   const userXp = currentUser?.experience ?? 0;
-  const userLevel = currentUser?.level ?? Math.floor(userXp / 500) + 1;
+  const userLevel = currentUser?.level ?? Math.floor(userXp / 100) + 1;
 
   // Obliczenie postępu w ramach aktualnego poziomu (np. 500 XP na każdy poziom)
-  const xpPerLevel = 500;
+  const xpPerLevel = 100;
   const xpInCurrentLevel = userXp % xpPerLevel;
   const xpToNextLevel = xpPerLevel - xpInCurrentLevel;
   const levelProgressPercent = Math.min(

@@ -12,6 +12,7 @@
   --color-pink: #FF8AC0;
   --color-mint: #4ADE9F;
   --color-lilac: #C4B5FD;
+  --color-sky: #9CC5FF;
   --color-paper: #F1F0FF;
 
   --color-accent-purple: #7C3AED;
@@ -35,6 +36,7 @@
   --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
   --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
 }
+
 
 @layer base {
   * { box-sizing: border-box; }
