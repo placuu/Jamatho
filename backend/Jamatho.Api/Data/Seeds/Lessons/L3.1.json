@@ -26,7 +26,7 @@
       },
       {
         "orderIndex": 2,
-        "questionText": "Oblicz różnicę między kwadratem liczby $-6$ a sześcianem liczby $-2$: $(-6)^2 - (-2)^3$",
+        "questionText": "Oblicz różnicę między kwadratem liczby $-6$ a sześcianem liczby $-2$: ",
         "correctAnswere": "44",
         "hints": [
           {
