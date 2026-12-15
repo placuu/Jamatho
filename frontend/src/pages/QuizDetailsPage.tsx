@@ -5,6 +5,7 @@ import {
 import { categoriesService } from '../services/categoriesService';
 import {
   quizzesService,
+  type QuestionResult,
   type QuizDetails,
   type QuizQuestion,
   type QuizResult,
@@ -23,6 +24,13 @@ interface QuizDetailsPageProps {
 interface QuizDraft {
   responses: Record<string, string>;
   isStarted: boolean;
+}
+
+interface BankQuestionResult{
+  result: QuestionResult;
+  xpEarned: number;
+  isLevelUp: boolean;
+  newLevel: number;
 }
 
 const quizDraftKey = (quizId: string) => `quiz-progress:${quizId}`;
@@ -141,8 +149,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [activeQuestionResult, setactiveQuestionResult] = useState<QuizResult['questionResults'][number] | undefined > (undefined);
-
+  const [bankResults, setBankResults] = useState<Record<string, BankQuestionResult>>({});
 
 
   const totalPoints =
@@ -161,6 +168,15 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   ? quiz?.quizQuestions[currentQuestionIndex]
   : undefined;
 
+  const activeBankResult = activeQuestion ? bankResults[activeQuestion.id] : undefined;
+
+  const goToQuestion = (index: number) => {
+    if (!quiz) return;
+    setSubmitError(null);
+    setCurrentQuestionIndex(Math.min(Math.max(index, 0), quiz.quizQuestions.length -1));
+    scrollToTop();
+  }
+
   const handleSubmit = async () => {
     if (!quiz) return;
     try {
@@ -174,10 +190,20 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
       });
       onProgressUpdate(checked.totalXp, checked.newLevel);
 
-      const singleResult = checked.questionResults.find(
+      const questionResult = checked.questionResults.find(
         (r) => r.questionId === activeQuestion.id
       );
-      setactiveQuestionResult(singleResult);
+      if(questionResult){
+        setBankResults((current)=>({
+          ...current,
+          [activeQuestion.id]: {
+            result: questionResult,
+            xpEarned: checked.xpEarned,
+            isLevelUp: checked.isLevelUp,
+            newLevel: checked.newLevel,
+          },
+        }));
+      }
         return;
       }
       const checked = await quizzesService.submitQuiz({
@@ -213,6 +239,8 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
       setIsStarted(false);
       setResponses({});
       setResult(null);
+      setBankResults({});
+      setCurrentQuestionIndex(0);
       setSubmitError(null);
       setQuiz(null);
       try {
@@ -412,6 +440,35 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
               </p>
             ) : isQuestionBank && activeQuestion ? (
               <div className="space-y-5">
+                {/* Strzałki nad zadaniem */}
+                <div className="flex items-center justify-between gap-3 rounded-2xl border-[2.5px] border-ink bg-white px-4 py-3 shadow-pop-sm">
+                <button
+                  type="button"
+                  onClick={() => goToQuestion(currentQuestionIndex - 1)}
+                  disabled={currentQuestionIndex === 0}
+                  aria-label="Poprzednie zadanie"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                >
+                  <ArrowBigLeft className="h-4 w-4 fill-current" />
+                  <span className="hidden sm:inline">Poprzednie</span>
+                </button>
+
+                <span className="font-display text-2xl font-extrabold text-ink">
+                  Zadanie {currentQuestionIndex + 1} z {quiz.quizQuestions.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => goToQuestion(currentQuestionIndex + 1)}
+                  disabled={currentQuestionIndex >= quiz.quizQuestions.length - 1}
+                  aria-label="Następne zadanie"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                >
+                  <span className="hidden sm:inline">Następne</span>
+                  <ArrowBigRight className="h-4 w-4 fill-current" />
+                </button>
+              </div>
+              <div className="relative">
                 <QuestionCard
                   key={activeQuestion.id}
                   question={activeQuestion}
@@ -419,68 +476,49 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
                   responses={responses}
                   onAnswerChange={handleAnswerChange}
                   sourceTitle={activeQuestion.sourceTitle ?? quiz.title}
-                  result={activeQuestionResult}
+                  result={activeBankResult?.result}
                 />
 
-                {/* Pasek ze strzałkami i przyciskiem sprawdzenia bieżącego zadania */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[2.5px] border-ink bg-white px-4 py-3 shadow-pop-sm">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitError(null);
-                      setCurrentQuestionIndex((i) => Math.max(0, i - 1));
-                    }}
-                    disabled={currentQuestionIndex === 0}
-                    aria-label="Poprzednie zadanie"
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 cursor-pointer"
-                  >
-                    <ArrowBigLeft className="h-4 w-4 fill-current" />
-                    <span className="hidden sm:inline">Poprzednie</span>
-                  </button>
-
-                  {!activeQuestionResult ? (
-                    <button
-                      type="button"
-                      onClick={handleSubmit}
-                      disabled={isSubmitting}
-                      className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 cursor-pointer"
-                    >
-                      <CheckCheck className="h-4 w-4" />
-                      {isSubmitting ? 'Sprawdzanie…' : 'Sprawdź zadanie'}
-                    </button>
-                  ) : (
-                    <span className="font-display text-sm font-extrabold text-ink">
-                      Zadanie {currentQuestionIndex + 1} z {quiz.quizQuestions.length}
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitError(null);
-                      setCurrentQuestionIndex((i) =>
-                        Math.min(quiz.quizQuestions.length - 1, i + 1)
-                      );
-                    }}
-                    disabled={currentQuestionIndex >= quiz.quizQuestions.length - 1}
-                    aria-label="Następne zadanie"
-                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 cursor-pointer"
-                  >
-                    <span className="hidden sm:inline">Następne</span>
-                    <ArrowBigRight className="h-4 w-4 fill-current" />
-                  </button>
-                </div>
-
-                {submitError && (
+                {activeBankResult && activeBankResult.xpEarned > 0 && (
                   <div
-                    role="alert"
-                    className="rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-center text-sm font-extrabold text-red-700"
+                    role="status"
+                    className="pointer-events-none absolute -top-3.5 right-30 z-10 inline-flex w-fit rotate-3 items-center gap-2 rounded-2xl border-[2.5px] border-ink bg-sun px-3.5 py-1.5 font-display text-xs sm:text-sm font-extrabold text-ink shadow-pop-sm"
                   >
-                    {submitError}
+                    <span className='text-xl'>+{activeBankResult.xpEarned} XP</span>
+                    {activeBankResult.isLevelUp && (
+                      <span className="rounded-lg bg-white px-2 py-0.5 text-m">
+                        Poziom {activeBankResult.newLevel} 🎉
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
-            ) : (
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-center text-sm font-extrabold text-red-700"
+                >
+                  {submitError}
+                </div>
+              )}
+
+              {/* Pod zadaniem: przycisk sprawdzenia albo zdobyte XP */}
+              {!activeBankResult ? (
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={handleSubmit}
+                    disabled={isSubmitting}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
+                  >
+                    <CheckCheck className="h-4 w-4" />
+                    {isSubmitting ? 'Sprawdzanie…' : 'Sprawdź zadanie'}
+                  </button>
+                </div>
+              ): ''}
+            </div>
+          ) : (
               <>
                 <div className="space-y-5">
                   {quiz.quizQuestions.map((question, index) => (
