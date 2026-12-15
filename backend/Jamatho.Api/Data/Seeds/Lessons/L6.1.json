@@ -83,7 +83,22 @@
             "hintText": "Wyrażenie $(a - b)^2$ to „kwadrat różnicy”, natomiast „różnica kwadratów” to $a^2 - b^2$."
           }
         ]
-      }
+      },
+      {
+      "orderIndex": 6,
+      "questionText": "W koszyku są piłeczki w trzech kolorach: fioletowym, białym i czarnym. Piłeczek fioletowych jest $x$. Piłeczek białych jest $4$ razy więcej niż fioletowych i o $3$ mniej niż czarnych. Zapisz w najprostszej postaci łączną liczbę wszystkich piłeczek w koszyku (wynik zapisz bez spacji, np. `5x+2`).",
+      "correctAnswere": "9x+3",
+      "hints": [
+        {
+          "stepOrder": 1,
+          "hintText": "Piłeczek fioletowych jest $x$, a białych $4$ razy więcej, czyli $4x$. Skoro białych jest o $3$ mniej niż czarnych, to czarnych jest o $3$ więcej niż białych, czyli $4x + 3$."
+        },
+        {
+          "stepOrder": 2,
+          "hintText": "Dodaj liczby piłeczek wszystkich trzech kolorów: $x + 4x + (4x + 3) = 9x + 3$."
+        }
+      ]
+    }
     ]
   }
 }

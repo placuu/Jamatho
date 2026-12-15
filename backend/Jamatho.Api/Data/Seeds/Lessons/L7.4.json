@@ -1,86 +1,86 @@
 {
   "category": {
-    "name": "Potęgi",
-    "description": "Działania na potęgach o tych samych podstawach, porównywanie i notacja wykładnicza."
+    "name": "Równania",
+    "description": "Rozwiązywanie równań liniowych, przekształcanie wzorów, proporcje oraz zadania tekstowe z równaniami."
   },
   "lesson": {
     "orderIndex": 4,
-    "title": "Porównywanie potęg i działania łączne",
-    "content": "### Jak porównywać potęgi o dużych wykładnikach?\nNa egzaminie ósmoklasisty nikt nie oczekuje, że obliczysz w pamięci wartość np. $2^{30}$ czy $3^{20}$. Aby porównać dwie potęgi, musisz przekształcić je tak, aby miały **wspólną podstawę** albo **wspólny wykładnik**:\n\n**1. Sprowadzanie do wspólnej podstawy:**\n* Jeśli podstawy są identyczne i większe od $1$, **większa jest ta potęga, która ma większy wykładnik** (np. $2^{30} > 2^{28}$).\n* *Przykład:* Porównaj $8^{10}$ i $4^{16}$. Zapisujemy obie liczby jako potęgi dwójki:\n  $$8^{10} = (2^3)^{10} = 2^{30} \\qquad \\text{oraz} \\qquad 4^{16} = (2^2)^{16} = 2^{32}$$\n  Ponieważ $30 < 32$, więc $8^{10} < 4^{16}$.\n\n**2. Sprowadzanie do wspólnego wykładnika:**\n* Jeśli nie da się sprowadzić liczb do wspólnej podstawy (np. $2^{30}$ i $3^{20}$), szukamy **największego wspólnego dzielnika wykładników** ($\text{NWD}(30, 20) = 10$) i wyciągamy go jako zewnętrzny wykładnik:\n  $$2^{30} = (2^3)^{10} = 8^{10} \\qquad \\text{oraz} \\qquad 3^{20} = (3^2)^{10} = 9^{10}$$\n  Gdy wykładniki są takie same (i dodatnie), **większa jest ta potęga, która ma większą podstawę**. Skoro $8 < 9$, to $8^{10} < 9^{10}$, czyli $2^{30} < 3^{20}$.\n\n---\n\n### Pułapki przy porównywaniu potęg\n**ZAPAMIĘTAJ:**\n* **Podstawa z przedziału między $0$ a $1$ (ułamki właściwe):** Gdy podstawa jest mniejsza od $1$ (np. $\\frac{1}{2}$ lub $0{,}3$), zasada odwraca się! Im większy wykładnik, tym **mniejsza** jest wartość potęgi, np. $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$, a $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$, więc $\\left(\\frac{1}{2}\\right)^2 > \\left(\\frac{1}{2}\\right)^3$.\n* **Liczby ujemne:** Przed porównaniem zawsze sprawdź znak każdej potęgi! Każda potęga o wartości dodatniej jest większa od każdej potęgi o wartości ujemnej (np. $(-2)^{10} > (-2)^{11}$, bo pierwsza liczba jest dodatnia, a druga ujemna).",
-    "workedExample": "### Przykład 1: Porównywanie potęg o różnych podstawach i wykładnikach\nUstaw w kolejności rosnącej (od najmniejszej do największej) liczby: $a = 5^{20}$, $b = 3^{30}$, $c = 2^{40}$.\n\n**Krok 1: Znajdź wspólny czynnik w wykładnikach**\nWykładniki to $20, 30$ oraz $40$. Ich największym wspólnym dzielnikiem jest **$10$**.\n\n**Krok 2: Zapisz każdą liczbę z wykładnikiem zewnętrznym równym $10$**\n* $a = 5^{20} = (5^2)^{10} = 25^{10}$\n* $b = 3^{30} = (3^3)^{10} = 27^{10}$\n* $c = 2^{40} = (2^4)^{10} = 16^{10}$\n\n**Krok 3: Porównaj podstawy w nawiasach**\nPonieważ $16 < 25 < 27$, zachodzi: $16^{10} < 25^{10} < 27^{10}$, czyli:\n$$2^{40} < 5^{20} < 3^{30}$$\n\n---\n\n### Przykład 2: Działania łączne na potęgach\nOblicz wartość wyrażenia: $$\\frac{6^5 \\cdot 2^3}{3^5 \\cdot 16}$$\n\n**Krok 1: Rozłóż złożone podstawy na czynniki pierwsze ($6 = 2 \\cdot 3$ oraz $16 = 2^4$)**\n$$\\frac{(2 \\cdot 3)^5 \\cdot 2^3}{3^5 \\cdot 2^4} = \\frac{2^5 \\cdot 3^5 \\cdot 2^3}{3^5 \\cdot 2^4}$$\n\n**Krok 2: Pogrupuj potęgi o tych samych podstawach i skróć**\n* Potęgi trójki: $3^5$ w liczniku i $3^5$ w mianowniku skracają się do $1$.\n* Potęgi dwójki: $\\frac{2^5 \\cdot 2^3}{2^4} = \\frac{2^8}{2^4} = 2^{8 - 4} = 2^4 = 16$.",
+    "title": "Przekształcanie wzorów",
+    "content": "### Na czym polega przekształcanie wzorów?\n**Przekształcanie wzoru** polega na takim przekształceniu podanej równości, aby wskazana litera (niewiadoma) znalazła się **sama po jednej stronie znaku równości**, a po drugiej stronie znajdowały się wyłącznie pozostałe zmienne i liczby.\n\n**Złota zasada:**\nWzór traktujemy **dokładnie tak samo jak zwykłe równanie** – wykonujemy te same działania obustronnie (dodajemy, odejmujemy, mnożymy lub dzielimy przez wyrażenia różne od zera), traktując wszystkie inne litery tak jak znane liczby!\n\n---\n\n### Algorytm przekształcania wzoru w 4 krokach\n1. **Pozbądź się mianowników (ułamków):** Jeśli we wzorze jest kreska ułamkowa (np. $P = \\frac{a \\cdot h}{2}$), pomnóż obie strony wzoru przez mianownik.\n2. **Opuść nawiasy** (jeśli wyznaczana litera znajduje się wewnątrz nawiasu, np. $P = \\frac{(a + b)h}{2}$).\n3. **Przenieś wyrazy:** Przenieś wszystko, co zawiera wyznaczaną literę, na jedną stronę, a resztę wyrazów na drugą (zmieniając znaki przy przenoszeniu!).\n4. **Podziel przez czynnik stojący przy wyznaczanej literze:** Jeśli przy szukanej zmiennej stoi iloczyn innych liter lub liczb (np. $a \\cdot h = 2P$ i szukasz $h$), podziel obie strony przez to, co stoi przy $h$ (czyli przez $a$).\n\n---\n\n### Najważniejsze wzory z fizyki i geometrii na egzaminie\n* **Droga, prędkość, czas:** $s = v \\cdot t \\implies v = \\frac{s}{t}$ oraz $t = \\frac{s}{v}$\n* **Pole trójkąta:** $P = \\frac{1}{2}ah \\implies 2P = ah \\implies h = \\frac{2P}{a}$\n* **Pole trapezu:** $P = \\frac{(a + b)h}{2} \\implies 2P = (a + b)h \\implies h = \\frac{2P}{a + b}$ oraz $a = \\frac{2P}{h} - b$",
+    "workedExample": "### Przykład 1: Wyznaczanie wysokości ze wzoru na pole trapezu\nZe wzoru na pole trapezu: $$P = \\frac{(a + b) \\cdot h}{2}$$ wyznacz długość podstawy **$a$**.\n\n**Krok 1: Pomnóż obie strony równania przez mianownik ($2$)**\n$$2P = (a + b) \\cdot h$$\n\n**Krok 2: Podziel obie strony przez $h$ (aby uwolnić nawias z literą $a$)**\n$$\\frac{2P}{h} = a + b$$\n*(Alternatywnie możesz wymnożyć nawias: $2P = ah + bh \\implies 2P - bh = ah \\implies a = \\frac{2P - bh}{h}$ – obie postacie są w pełni poprawne!)*\n\n**Krok 3: Przenieś $b$ na drugą stronę (ze zmianą znaku)**\n$$a = \\frac{2P}{h} - b$$\n\n---\n\n### Przykład 2: Przekształcanie wzoru z fizyki (praca i moc)\nZe wzoru $W = F \\cdot s + E$ wyznacz siłę **$F$**.\n\n**Krok 1: Przenieś wyraz $E$ na lewą stronę ze zmianą znaku**\n$$W - E = F \\cdot s$$\n\n**Krok 2: Podziel obie strony przez $s$ (ponieważ $F$ jest pomnożone przez $s$)**\n$$F = \\frac{W - E}{s}$$",
     "practiceProblems": [
       {
         "orderIndex": 1,
-        "questionText": "Która z liczb jest większa: $27^6$ czy $9^8$? Zapisz odpowiedź w postaci takiej jak w treści zadania (`27^6` lub `9^8`).",
-        "correctAnswere": "27^6",
+        "questionText": "Ze wzoru na pole rombu $P = \\frac{e \\cdot f}{2}$ wyznacz przekątną $f$ (zapisz prawą stronę wzoru bez spacji, np. `2P/a`).",
+        "correctAnswere": "2P/e",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Sprowadź obie liczby do wspólnej podstawy $3$: $27 = 3^3$ oraz $9 = 3^2$."
+            "hintText": "Pomnóż obie strony wzoru przez $2$, aby pozbyć się mianownika: $2P = e \\cdot f$."
           },
           {
             "stepOrder": 2,
-            "hintText": "$27^6 = (3^3)^6 = 3^{18}$, natomiast $9^8 = (3^2)^8 = 3^{16}$. Ponieważ $3^{18} > 3^{16}$, większa jest liczba $27^6$."
+            "hintText": "Podziel obie strony równania przez $e$, aby zostawić samo $f$ po jednej stronie."
           }
         ]
       },
       {
         "orderIndex": 2,
-        "questionText": "Która z liczb jest większa: $4^{15}$ czy $3^{20}$? Zapisz odpowiedź w postaci `4^15` lub `3^20`.",
-        "correctAnswere": "3^20",
+        "questionText": "Ze wzoru na obwód prostokąta $L = 2a + 2b$ wyznacz długość boku $b$ (zapisz prawą stronę wzoru bez spacji z użyciem nawiasu, np. `(L-2x)/2`, lub po rozdzieleniu ułamka, np. `L/2-x`).",
+        "correctAnswere": "(L-2a)/2",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Sprowadź obie potęgi do wspólnego wykładnika równego $\\text{NWD}(15, 20) = 5$."
+            "hintText": "Przenieś wyraz $2a$ na lewą stronę równania ze zmianą znaku: $L - 2a = 2b$."
           },
           {
             "stepOrder": 2,
-            "hintText": "$4^{15} = (4^3)^5 = 64^5$, natomiast $3^{20} = (3^4)^5 = 81^5$. Ponieważ $81 > 64$, większa jest liczba $3^{20}$."
+            "hintText": "Podziel obie strony równania przez $2$, zapisując cały licznik w nawiasie: `(L-2a)/2`."
           }
         ]
       },
       {
         "orderIndex": 3,
-        "questionText": "Oblicz wartość wyrażenia: $\\frac{10^6}{2^5 \\cdot 5^6}$",
-        "correctAnswere": "2",
+        "questionText": "W fizyce wzór na przyspieszenie ma postać $a = \\frac{v - v_0}{t}$. Wyznacz ze wzoru prędkość końcową $v$ (zapisz prawą stronę wzoru bez spacji, np. `x*y+z` lub `xy+z`).",
+        "correctAnswere": "at+v_0",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Rozpisz licznik jako iloczyn: $10^6 = (2 \\cdot 5)^6 = 2^6 \\cdot 5^6$."
+            "hintText": "Pomnóż obie strony wzoru przez czas $t$: $a \\cdot t = v - v_0$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Skróć $5^6$ w liczniku i mianowniku, a następnie podziel potęgi dwójki: $\\frac{2^6}{2^5} = 2^{6 - 5} = 2$."
+            "hintText": "Przenieś $-v_0$ na lewą stronę ze zmianą znaku na plus: $at + v_0 = v$."
           }
         ]
       },
       {
         "orderIndex": 4,
-        "questionText": "Ile cyfr ma w zapisie dziesiętnym liczba $2^9 \\cdot 5^7$?",
-        "correctAnswere": "8",
+        "questionText": "Ze wzoru $K = 3m - 4n$ wyznacz wielkość $n$ (zapisz prawą stronę wzoru bez spacji w postaci ułamka z nawiasem, np. `(3x-Y)/4`).",
+        "correctAnswere": "(3m-K)/4",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Rozbij $2^9$ na $2^2 \\cdot 2^7$, aby połączyć potęgę dwójki z potęgą piątki: $2^2 \\cdot (2^7 \\cdot 5^7)$."
+            "hintText": "Aby uniknąć dzielenia przez liczbę ujemną, przenieś $-4n$ na lewą stronę (jako $+4n$), a $K$ na prawą stronę (jako $-K$): $4n = 3m - K$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Otrzymasz $4 \\cdot 10^7 = 40\\,000\\,000$. Czwórka i siedem zer daje łącznie $8$ cyfr."
+            "hintText": "Podziel obie strony przez $4$, ujmując licznik w nawias: `(3m-K)/4`."
           }
         ]
       },
       {
         "orderIndex": 5,
-        "questionText": "Oblicz wartość wyrażenia: $\\frac{12^4}{3^4 \\cdot 2^6}$",
-        "correctAnswere": "4",
+        "questionText": "Dane jest równanie $y = \\frac{x}{3} + 5$. Wyznacz zmienną $x$ (zapisz prawą stronę wzoru bez spacji z użyciem nawiasu, np. `2(y-4)`).",
+        "correctAnswere": "3(y-5)",
         "hints": [
           {
             "stepOrder": 1,
-            "hintText": "Rozłóż podstawę w liczniku: $12^4 = (3 \\cdot 4)^4 = 3^4 \\cdot 4^4 = 3^4 \\cdot (2^2)^4 = 3^4 \\cdot 2^8$."
+            "hintText": "Przenieś liczbę $5$ na lewą stronę równania ze zmianą znaku: $y - 5 = \\frac{x}{3}$."
           },
           {
             "stepOrder": 2,
-            "hintText": "Skróć $3^4$ w liczniku i mianowniku, a następnie oblicz $\\frac{2^8}{2^6} = 2^{8 - 6} = 2^2 = 4$."
+            "hintText": "Pomnóż obie strony przez $3$, pamiętając o ujęciu całej różnicy $(y - 5)$ w nawias."
           }
         ]
       }
