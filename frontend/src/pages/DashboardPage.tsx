@@ -557,10 +557,27 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onLogout }) => {
   const handleCompleteLesson = async () => {
     if (!selectedLesson || selectedLesson.isCompleted || isCompletingLesson) return;
 
+    const solvedProblemIds = selectedLesson.practiceProblems
+      .filter((problem) => {
+        if (!checkedPractice[problem.id]) return false;
+
+        const userAnswer = (practiceAnswers[problem.id] ?? '')
+          .trim()
+          .replace(',', '.')
+          .toLowerCase();
+        const correctAnswer = problem.correctAnswere
+          .trim()
+          .replace(',', '.')
+          .toLowerCase();
+
+        return userAnswer !== '' && userAnswer === correctAnswer;
+      })
+      .map((problem) => problem.id);
+
     try {
       setIsCompletingLesson(true);
       setLessonCompletionError(null);
-      const completion = await categoriesService.completeLesson(selectedLesson.id);
+      const completion = await categoriesService.completeLesson(selectedLesson.id, solvedProblemIds);
       setLessonCompletion(completion);
       updateUserProgress({
         experience: completion.experience,

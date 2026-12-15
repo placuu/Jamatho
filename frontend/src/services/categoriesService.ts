@@ -50,6 +50,7 @@ export interface PracticeProblem {
   orderIndex: number;
   questionText: string;
   correctAnswere: string;
+  imageUrl: string | null;  
   practiceHints: PracticeHint[];
 }
 
@@ -171,7 +172,7 @@ const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     return response.json();
   },
 
-  async completeLesson(lessonId: string): Promise<CompleteLessonResult> {
+  async completeLesson(lessonId: string, solvedProblemIds: string[] = []): Promise<CompleteLessonResult> {
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     const response = await fetch(
       `${API_URL}/api/lesson/${encodeURIComponent(lessonId)}/complete`,
@@ -181,6 +182,7 @@ const token = localStorage.getItem('token') || sessionStorage.getItem('token');
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
+        body: JSON.stringify({ solvedProblemIds }),
       }
     );
 
