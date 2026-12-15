@@ -12,8 +12,8 @@ January 10, 2027
 |---------|-------------|
 | Kid accounts | Register, login |
 | 4 math categories | Arithmetic, Geometry, Fractions & Decimals, Algebra |
-| 1 lesson per category (MVP) | Explanation + step-by-step worked example |
-| Practice problems | With hints, step-by-step guidance |
+| ≥1 lesson per category (MVP) | Explanation + step-by-step worked example (8 lessons seeded per category on `develop`) |
+| Practice problems | With hints, step-by-step guidance — API implemented on `develop` |
 | End-of-lesson test | 5–10 questions, score shown at end |
 | Progress tracking | Completed lessons, scores, time spent per kid |
 | Parent dashboard | View child's progress summary |

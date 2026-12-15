@@ -12,6 +12,11 @@ Guidance for AI agents working on this repository.
   /Jamatho.AppHost/      # Aspire orchestration (API + Postgres + pgAdmin)
   /Jamatho.ServiceDefaults/ # Shared Aspire service defaults
   Jamatho.slnx           # Solution file
+/frontend/         # React SPA (scaffolded: package.json, tsconfig, branches)
+  package.json         # Node.js + npm dependencies
+  tsconfig*.json       # TypeScript configuration
+  src/pages/           # UI pages (login-page, register, dashboard, user-profil, formulas-page on develop branches)
+  src/services/        # API service clients
 ```
 
 ## Backend (.NET)
@@ -24,7 +29,7 @@ Guidance for AI agents working on this repository.
 
 ## Frontend
 
-- SPA (React) — not yet scaffolded.
+- SPA (React) — scaffolded (`package.json`, TypeScript config). UI branches exist (`frontend/login-page`, `frontend/register`, `frontend/dashboard`, `frontend/user-profil`, `frontend/formulas-page`) but not yet merged to main.
 
 ## Database
 
