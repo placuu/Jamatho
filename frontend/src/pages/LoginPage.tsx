@@ -496,6 +496,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   />
                   <button
                     type="button"
+                    tabIndex={-1}
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
                     className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
@@ -754,6 +755,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                   />
                   <button
                     type="button"
+                    tabIndex={-1}
                     onClick={() => setShowRegisterPassword((visible) => !visible)}
                     aria-label={showRegisterPassword ? 'Ukryj hasło' : 'Pokaż hasło'}
                     className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
@@ -781,6 +783,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 />
                   <button
                     type="button"
+                    tabIndex={-1}
                     onClick={() => setShowRegisterConfirmPassword((visible) => !visible)}
                     aria-label={showRegisterConfirmPassword ? 'Ukryj powtórzone hasło' : 'Pokaż powtórzone hasło'}
                     className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
