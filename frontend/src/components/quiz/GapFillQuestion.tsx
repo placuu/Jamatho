@@ -136,7 +136,7 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
                   }`}
                 />
                 {isChecked && !isGapCorrect && suggestion && (
-                  <span className="rounded-lg border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-xs font-extrabold text-emerald-800">
+                  <span className="rounded-xl border-2 border-emerald-600 bg-emerald-50 px-2.5 py-0.5 text-sm font-extrabold text-emerald-800">
                     {suggestion}
                   </span>
                 )}

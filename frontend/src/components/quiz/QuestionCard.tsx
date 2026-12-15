@@ -69,8 +69,8 @@ const getStatus = (
       className={`rounded-3xl border-[2.5px] bg-white p-5 sm:p-7 shadow-pop-sm ${
         result
           ? result.isCorrect
-            ? 'border-emerald-500'
-            : 'border-red-400'
+            ? 'border-emerald-500 shadow-accent-mint'
+            : 'border-red-400 shadow-accent-pink'
           : 'border-ink'
       }`}
     >
