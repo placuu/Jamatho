@@ -21,6 +21,7 @@ namespace Jamatho.Api.Models.DTOs
         public int OrderIndex { get; set; }
         public string QuestionText { get; set; } = null!;
         public string CorrectAnswere { get; set; } = null!;
+        public string? ImageUrl { get; set; }
         public List<PracticeHintDto> PracticeHints { get; set; } = [];
     }
 
