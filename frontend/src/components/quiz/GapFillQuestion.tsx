@@ -22,14 +22,15 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
   result,
   onAnswerChange,
 }) => {
-  const template = question.questionText
-    .split(/\r?\n/)
-    .map((line) =>
-      line.trim().startsWith('Odpowiedź:')
-        ? line.replace(/^Odpowiedź:\s*/i, '')
-        : line
-    )
-    .join('\n');
+  // Rozdzielamy treść zadania od części po słowie kluczowym "Odpowiedź:"
+  const splitMatch = question.questionText.split(/(?:^|\r?\n)\s*Odpowiedź:\s*/i);
+  const hasAnswerMarker = splitMatch.length > 1;
+
+  const promptText = hasAnswerMarker ? splitMatch[0].trim() : '';
+  const template = hasAnswerMarker
+    ? splitMatch.slice(1).join('\n').trim()
+    : question.questionText;
+
   const parts = template.split(/(\{\{\d+\}\})/g);
 
   // Wyciągamy numery wszystkich luk występujących w tekście (np. [1, 2, 3])
@@ -87,56 +88,62 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
   }
 
   return (
-    <div className="mt-5 rounded-2xl border-2 border-border-light bg-paper p-4 sm:p-5">
-      <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-content-secondary">
-        Odpowiedź
-      </p>
-      <div className="text-sm sm:text-base font-semibold leading-loose text-ink">
-        {parts.map((part, partIndex) => {
-          const match = part.match(/^\{\{(\d+)\}\}$/);
-          if (!match) {
+    <div>
+      {/* Treść zadania przed "Odpowiedź:" renderowana normalnie jak w innych pytaniach */}
+      {promptText && <QuestionText text={promptText} />}
+
+      {/* Ramka tylko ze zdaniem do wypełnienia */}
+      <div className="mt-5 rounded-2xl border-2 border-border-light bg-paper p-4 sm:p-5">
+        <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-content-secondary">
+          Odpowiedź
+        </p>
+        <div className="text-sm sm:text-base font-semibold leading-loose text-ink">
+          {parts.map((part, partIndex) => {
+            const match = part.match(/^\{\{(\d+)\}\}$/);
+            if (!match) {
+              return (
+                <QuestionText
+                  key={partIndex}
+                  text={part}
+                  className="inline! whitespace-normal!"
+                />
+              );
+            }
+
+            const gapNumber = Number(match[1]);
+            const responseKey = `${question.id}-${gapNumber}`;
+            const userValue = responses[responseKey] ?? '';
+            const evaluation = gapEvaluations.get(gapNumber);
+            const isGapCorrect = evaluation?.isCorrect ?? false;
+            const suggestion = evaluation?.suggestion ?? '';
+
             return (
-              <QuestionText
-                key={partIndex}
-                text={part}
-                className="inline! whitespace-normal!"
-              />
+              <span key={partIndex} className="mx-1 inline-flex items-baseline gap-1.5">
+                <input
+                  type="text"
+                  value={userValue}
+                  onChange={(event) => onAnswerChange(responseKey, event.target.value)}
+                  disabled={isChecked}
+                  aria-label={`Zadanie ${index + 1}, luka ${gapNumber}`}
+                  placeholder={`(${gapNumber})`}
+                  style={{ width: `${Math.max(4, userValue.length + 2)}ch` }}
+                  className={`min-w-14 max-w-56 rounded-xl border-2 px-2.5 py-0.5 text-center text-sm font-extrabold transition-colors focus:outline-none ${
+                    !isChecked
+                      ? 'border-ink bg-white text-ink focus:border-brand'
+                      : isGapCorrect
+                        ? 'border-emerald-600 bg-mint text-ink'
+                        : 'border-red-600 bg-red-100 text-red-900'
+                  }`}
+                />
+                {isChecked && !isGapCorrect && suggestion && (
+                  <span className="rounded-lg border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-xs font-extrabold text-emerald-800">
+                    {suggestion}
+                  </span>
+                )}
+              </span>
             );
-          }
-
-          const gapNumber = Number(match[1]);
-          const responseKey = `${question.id}-${gapNumber}`;
-          const userValue = responses[responseKey] ?? '';
-          const evaluation = gapEvaluations.get(gapNumber);
-          const isGapCorrect = evaluation?.isCorrect ?? false;
-          const suggestion = evaluation?.suggestion ?? '';
-
-          return (
-            <span key={partIndex} className="mx-1 inline-flex items-baseline gap-1.5">
-              <input
-                type="text"
-                value={userValue}
-                onChange={(event) => onAnswerChange(responseKey, event.target.value)}
-                disabled={isChecked}
-                aria-label={`Zadanie ${index + 1}, luka ${gapNumber}`}
-                placeholder={`(${gapNumber})`}
-                style={{ width: `${Math.max(4, userValue.length + 2)}ch` }}
-                className={`min-w-14 max-w-56 rounded-xl border-2 px-2.5 py-0.5 text-center text-sm font-extrabold transition-colors focus:outline-none ${
-                  !isChecked
-                    ? 'border-ink bg-white text-ink focus:border-brand'
-                    : isGapCorrect
-                      ? 'border-emerald-600 bg-mint text-ink'
-                      : 'border-red-600 bg-red-100 text-red-900'
-                }`}
-              />
-              {isChecked && !isGapCorrect && suggestion && (
-                <span className="rounded-lg border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-xs font-extrabold text-emerald-800">
-                  {suggestion}
-                </span>
-              )}
-            </span>
-          );
-        })}
+          })}
+        </div>
       </div>
     </div>
   );

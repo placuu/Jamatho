@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from 'react';
-import { ArrowBigLeft, CheckCheck, Clock3, FileText, Play, RotateCcw } from 'lucide-react';
+import { ArrowBigLeft, ArrowBigRight, CheckCheck, Clock3, FileText, Play, RotateCcw } from 'lucide-react';
 import {
   QuestionCard} from '../components/quiz/QuestionCard';
 import { categoriesService } from '../services/categoriesService';
@@ -140,6 +140,10 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   const [result, setResult] = useState<QuizResult | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [activeQuestionResult, setactiveQuestionResult] = useState<QuizResult['questionResults'][number] | undefined > (undefined);
+
+
 
   const totalPoints =
     quiz?.quizQuestions.reduce((sum, question) => sum + question.points, 0) ?? 0;
@@ -153,11 +157,29 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  const activeQuestion = isQuestionBank
+  ? quiz?.quizQuestions[currentQuestionIndex]
+  : undefined;
+
   const handleSubmit = async () => {
     if (!quiz) return;
     try {
       setIsSubmitting(true);
       setSubmitError(null);
+
+      if(isQuestionBank && activeQuestion){
+        const checked = await quizzesService.submitQuiz({
+        quizId: null,
+        answers: [buildAnswer(activeQuestion,responses)],
+      });
+      onProgressUpdate(checked.totalXp, checked.newLevel);
+
+      const singleResult = checked.questionResults.find(
+        (r) => r.questionId === activeQuestion.id
+      );
+      setactiveQuestionResult(singleResult);
+        return;
+      }
       const checked = await quizzesService.submitQuiz({
         quizId: categoryId ? null : quiz.id,
         answers: quiz.quizQuestions.map((q) => buildAnswer(q, responses)),
@@ -246,6 +268,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   }, [categoryId, draftId, quizId]);
 
   useEffect(() => {
+    if(!quiz || isQuestionBank) return;
     if (!quiz) return;
 
     const key = quizDraftKey(draftId);
@@ -312,12 +335,12 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
                   {quiz.timeLimitMinutes} min
                 </span>
               )}
-              <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
+              {!isQuestionBank && (<><span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
                 {quiz.quizQuestions.length} zadań
               </span>
               <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
                 {totalPoints} punktów
-              </span>
+              </span></>)}
               {!categoryId && (
                 <span className="rounded-xl border-2 border-ink bg-white px-3 py-2 text-ink">
                   Próg zaliczenia: {quiz.passingScore}%
@@ -382,57 +405,124 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
           )}
 
           {(isQuestionBank || isStarted) && (
-            <>
+          <>
+            {quiz.quizQuestions.length === 0 ? (
+              <p className="rounded-2xl border-2 border-ink bg-white p-6 text-center text-sm font-bold text-content-secondary">
+                Brak zadań w tej kategorii.
+              </p>
+            ) : isQuestionBank && activeQuestion ? (
               <div className="space-y-5">
-                {quiz.quizQuestions.length === 0 ? (
-                  <p className="rounded-2xl border-2 border-ink bg-white p-6 text-center text-sm font-bold text-content-secondary">
-                    Brak zadań w tej kategorii.
-                  </p>
-                ) : quiz.quizQuestions.map((question, index) => (
-                  <QuestionCard
-                    key={question.id}
-                    question={question}
-                    index={index}
-                    responses={responses}
-                    onAnswerChange={handleAnswerChange}
-                    sourceTitle={
-                      question.sourceTitle ??
-                      (isQuestionBank ? quiz.title : undefined)
-                    }
-                    result={result?.questionResults.find(
-                      (r) => r.questionId === question.id
-                    )}
-                  />
-                ))}
-              </div>
+                <QuestionCard
+                  key={activeQuestion.id}
+                  question={activeQuestion}
+                  index={currentQuestionIndex}
+                  responses={responses}
+                  onAnswerChange={handleAnswerChange}
+                  sourceTitle={activeQuestion.sourceTitle ?? quiz.title}
+                  result={activeQuestionResult}
+                />
 
-              {!result && quiz.quizQuestions.length > 0 && (
-                <div className="flex flex-col items-center gap-3 pb-6">
-                  {submitError && (
-                    <div
-                      role="alert"
-                      className="rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700"
-                    >
-                      {submitError}
-                    </div>
-                  )}
+                {/* Pasek ze strzałkami i przyciskiem sprawdzenia bieżącego zadania */}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-[2.5px] border-ink bg-white px-4 py-3 shadow-pop-sm">
                   <button
                     type="button"
-                    onClick={handleSubmit}
-                    disabled={isSubmitting}
-                    className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-6 py-3.5 font-display text-base font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
+                    onClick={() => {
+                      setSubmitError(null);
+                      setCurrentQuestionIndex((i) => Math.max(0, i - 1));
+                    }}
+                    disabled={currentQuestionIndex === 0}
+                    aria-label="Poprzednie zadanie"
+                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 cursor-pointer"
                   >
-                    <CheckCheck className="h-5 w-5" />
-                    {isSubmitting
-                      ? 'Sprawdzanie…'
-                      : isQuestionBank
-                        ? 'Sprawdź zadania'
-                        : 'Sprawdź egzamin'}
+                    <ArrowBigLeft className="h-4 w-4 fill-current" />
+                    <span className="hidden sm:inline">Poprzednie</span>
+                  </button>
+
+                  {!activeQuestionResult ? (
+                    <button
+                      type="button"
+                      onClick={handleSubmit}
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-5 py-2.5 font-display text-sm font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0 cursor-pointer"
+                    >
+                      <CheckCheck className="h-4 w-4" />
+                      {isSubmitting ? 'Sprawdzanie…' : 'Sprawdź zadanie'}
+                    </button>
+                  ) : (
+                    <span className="font-display text-sm font-extrabold text-ink">
+                      Zadanie {currentQuestionIndex + 1} z {quiz.quizQuestions.length}
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitError(null);
+                      setCurrentQuestionIndex((i) =>
+                        Math.min(quiz.quizQuestions.length - 1, i + 1)
+                      );
+                    }}
+                    disabled={currentQuestionIndex >= quiz.quizQuestions.length - 1}
+                    aria-label="Następne zadanie"
+                    className="inline-flex items-center gap-1.5 rounded-xl border-2 border-ink bg-paper px-3.5 py-2 text-sm font-extrabold text-ink transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 cursor-pointer"
+                  >
+                    <span className="hidden sm:inline">Następne</span>
+                    <ArrowBigRight className="h-4 w-4 fill-current" />
                   </button>
                 </div>
-              )}
-            </>
-          )}
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-center text-sm font-extrabold text-red-700"
+                  >
+                    {submitError}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="space-y-5">
+                  {quiz.quizQuestions.map((question, index) => (
+                    <QuestionCard
+                      key={question.id}
+                      question={question}
+                      index={index}
+                      responses={responses}
+                      onAnswerChange={handleAnswerChange}
+                      sourceTitle={question.sourceTitle}
+                      result={result?.questionResults.find(
+                        (r) => r.questionId === question.id
+                      )}
+                    />
+                  ))}
+                </div>
+
+                {!result && (
+                  <div className="flex flex-col items-center gap-3 pb-6">
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="rounded-2xl border-2 border-red-400 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700"
+                      >
+                        {submitError}
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleSubmit}
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-2 rounded-xl border-[2.5px] border-ink bg-sun px-6 py-3.5 font-display text-base font-extrabold text-ink shadow-pop-sm transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
+                    >
+                      <CheckCheck className="h-5 w-5" />
+                      {isSubmitting ? 'Sprawdzanie…' : 'Sprawdź egzamin'}
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </>
+        )}
         </>
       ) : null}
     </div>
