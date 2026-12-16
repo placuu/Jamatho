@@ -3,6 +3,7 @@ import { User, Link, Lock, Check, X, ArrowBigRight, ArrowBigLeft, RefreshCw, Eye
 import { usersService, type UserProfile, type UpdateUserProfileDto } from '../services/usersService';
 import { parentStudentService } from '../services/parentStudentService';
 import { getInitials } from '../utils/initials';
+import { updateStoredUser } from '../utils/authStorage';
 
 interface ProfilePageProps {
   onClose: () => void;
@@ -85,17 +86,10 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
       onUsernameChange?.(updated.username);
 
       // Synchronizacja z localStorage
-      const saved = localStorage.getItem('user') || sessionStorage.getItem('user');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          const merged = { ...parsed, username: updated.username, email: updated.email };
-          const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
-          storage.setItem('user', JSON.stringify(merged));
-        } catch {
-          // ignore
-        }
-      }
+      updateStoredUser({
+        username: updated.username,
+        email: updated.email,
+      })
 
       setSaveSuccess(true);
       setIsEditing(false);
