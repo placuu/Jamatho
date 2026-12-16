@@ -262,7 +262,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
                       <button
                         type="button"
                         tabIndex={-1}
-                        onClick={() => setShowPasswords((prev) => ({ ...prev, confirm: !prev.confirm }))}
+                        onClick={() => setShowPasswords((prev) => ({ ...prev, new: !prev.new }))}
                         aria-label={showPasswords ? 'Ukryj hasło' : 'Pokaż hasło'}
                         className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
                       >
