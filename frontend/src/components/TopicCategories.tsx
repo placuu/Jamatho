@@ -21,7 +21,6 @@ const LessonsProgress: FC<{ done: number; total: number; percent: number }> = ({
     <div className="flex flex-1 flex-wrap items-center gap-2">
       {Array.from({ length: total }, (_, i) => {
         const isDone = i < done;
-        const isCurrent = i === done;
 
         if (isDone) {
           return (
