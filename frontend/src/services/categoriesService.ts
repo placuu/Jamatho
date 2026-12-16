@@ -89,11 +89,11 @@ export const categoriesService = {
   getLessonById: (id: string) =>
     get<LessonDetails>(`/api/lesson/${encodeURIComponent(id)}`, 'Nie udało się pobrać szczegółów lekcji.'), 
   
-  async completeLesson(lessonId: string, solvedProblemsIds: string[] = []){
+  async completeLesson(lessonId: string, solvedProblemIds: string[] = []){
     try{
       return await request<CompleteLessonResult>(
         `/api/lesson/${encodeURIComponent(lessonId)}/complete`,
-        { method: 'POST', body: { solvedProblemsIds }, useServerMessage: false,
+        { method: 'POST', body: { solvedProblemIds }, useServerMessage: false,
         errorMessage: 'Nie udało się zapisać ukończenia lekcji'}
       );
     } catch (err) {

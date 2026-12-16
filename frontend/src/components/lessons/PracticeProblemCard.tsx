@@ -34,7 +34,14 @@ export const PracticeProblemCard: FC<PracticeProblemCardProps> = ({
       </p>
       <LessonText text={problem.questionText} />
 
-      <div className="flex flex-wrap gap-2">
+     <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!answer.trim()) return;
+          onCheck();
+        }}
+        className="flex flex-wrap gap-2"
+      >
         <input
           type="text"
           value={answer}
@@ -44,14 +51,13 @@ export const PracticeProblemCard: FC<PracticeProblemCardProps> = ({
           className="min-w-0 flex-1 rounded-xl border-2 border-border-light bg-paper px-3 py-2 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
         />
         <button
-          type="button"
-          onClick={onCheck}
+          type="submit"
           disabled={!answer.trim()}
           className="rounded-xl border-2 border-ink bg-sun px-4 py-2 text-sm font-extrabold text-ink disabled:cursor-not-allowed disabled:opacity-50"
         >
           Sprawdź
         </button>
-      </div>
+      </form>
 
       {isChecked && (
         <p
