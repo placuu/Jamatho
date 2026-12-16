@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { setDashboardUrl } from './utils/dashboardUrl';
 
 export default function App() {
   const [isResetPasswordPage, setIsResetPasswordPage] = useState<boolean>(() => {
@@ -14,18 +15,7 @@ export default function App() {
     );
   });
 
-  const resetDashboardLocation = () => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('section');
-    url.searchParams.delete('quizId');
-    url.searchParams.delete('profile');
-    url.hash = '';
-    window.history.replaceState(
-      window.history.state,
-      '',
-      `${url.pathname}${url.search}${url.hash}`
-    );
-  };
+  
 
   const handleBackToLogin = () => {
     window.history.replaceState(window.history.state, '', '/');
@@ -38,12 +28,12 @@ export default function App() {
     localStorage.removeItem('user');
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('user');
-    resetDashboardLocation();
+    setDashboardUrl('pulpit', null, 'replace');
     setIsLoggedIn(false);
   };
 
   const handleLoginSuccess = () => {
-    resetDashboardLocation();
+    setDashboardUrl('pulpit', null, 'replace');
     setIsLoggedIn(true);
   };
 
