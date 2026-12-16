@@ -112,10 +112,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
             displayName: registerUsername.trim() || null,
           });
 
-    saveToken(result.token, true);
+    saveToken(result.token);
     try {
-      const user = await usersService.getMe();
-      saveUser(user);
+      saveUser(await usersService.getMe());
     } catch {
       clearSession();
       throw new Error(

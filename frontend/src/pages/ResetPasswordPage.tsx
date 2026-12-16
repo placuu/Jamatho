@@ -6,6 +6,8 @@ import {
   EyeOff,
   X,
 } from 'lucide-react';
+import { useAsyncAction } from '../hooks/useAsyncAction';
+import { authService } from '../services/authService';
 
 interface ResetPasswordPageProps {
   onBackToLogin?: () => void;
@@ -38,8 +40,6 @@ const Mascot: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-const API_URL = import.meta.env.VITE_API_URL;
-
 export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLogin }) => {
   const token = useMemo(
     () => new URLSearchParams(window.location.search).get('token')?.trim() ?? '',
@@ -54,8 +54,6 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
     new: false,
     confirm: false,
   })
-  const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const hasMinLenght = passwordValues.newPassword.length >=8;
@@ -77,77 +75,19 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
     window.location.href = '/';
   };
 
+  const reset = useAsyncAction();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    if (!token) return reset.setError('Brak tokenu resetującego w linku. Otwórz ponownie link z wiadomości e-mail.');
 
-    if (!token) {
-      setError('Brak tokenu resetującego w linku. Otwórz ponownie link z wiadomości e-mail.');
-      return;
-    }
-
-    if (!isPasswordValid) {
-      setError('Nowe hasło nie spełnia wszystkich wymagań.');
-      return;
-    }
-
-    if (passwordValues.newPassword !== passwordValues.confirmPassword) {
-      setError('Hasła nie są takie same.');
-      return;
-    }
-
-    if (!API_URL) {
-      setError('Brak konfiguracji adresu API. Ustaw VITE_API_URL.');
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch(`${API_URL.replace(/\/$/, '')}/api/auth/reset-password`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          token,
-          newPassword: passwordValues.newPassword,
-        }),
-      });
-
-      if (!response.ok) {
-        const responseText = await response.text();
-        let errorMessage = responseText || 'Nie udało się zmienić hasła. Link mógł wygasnąć.';
-
-        try {
-          const errorBody: unknown = JSON.parse(responseText);
-          if (typeof errorBody === 'string') {
-            errorMessage = errorBody;
-          } else if (
-            errorBody &&
-            typeof errorBody === 'object' &&
-            'title' in errorBody &&
-            typeof errorBody.title === 'string'
-          ) {
-            errorMessage = errorBody.title;
-          }
-        } catch {
-          // Odpowiedź tekstowa z backendu
-        }
-
-        throw new Error(errorMessage);
-      }
-      setPasswordValues({ newPassword:'',confirmPassword:'' });
-      setShowPasswords({ new: false, confirm: false });
+    if (!isPasswordValid) return reset.setError('Nowe hasło nie spełnia wszystkich wymagań.');
+    const done = await reset.run(async () =>{
+      await authService.resetPassword(token, passwordValues.newPassword);
+      return true;
+    }, 'Wystąpił nieoczekiwany błąd');
+    if (done){
+      setPasswordValues({ newPassword: '', confirmPassword:'' });
       setIsSuccess(true);
-    } catch (err) {
-      setError(
-        err instanceof TypeError
-          ? 'Nie udało się połączyć z API. Sprawdź adres, CORS i certyfikat HTTPS.'
-          : err instanceof Error
-            ? err.message
-            : 'Wystąpił nieoczekiwany błąd.',
-      );
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -263,7 +203,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
                         type="button"
                         tabIndex={-1}
                         onClick={() => setShowPasswords((prev) => ({ ...prev, new: !prev.new }))}
-                        aria-label={showPasswords ? 'Ukryj hasło' : 'Pokaż hasło'}
+                        aria-label={showPasswords.new ? 'Ukryj hasło' : 'Pokaż hasło'}
                         className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
                       >
                         {showPasswords.new ? (
@@ -346,18 +286,18 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
                         </div>
                         )}
 
-                  {error && (
+                  {reset.error && (
                     <p role="alert" className="text-sm font-bold text-red-600">
-                      {error}
+                      {reset.error}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={reset.isPending}
                     className="w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer mt-3 disabled:opacity-60 disabled:cursor-wait"
                   >
-                    <span>{isSubmitting ? 'Zapisywanie…' : 'Zmień hasło'}</span>
+                    <span>{reset.isPending ? 'Zapisywanie…' : 'Zmień hasło'}</span>
                     <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
                   </button>
                 </form>
