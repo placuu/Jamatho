@@ -7,7 +7,7 @@ interface SectionHeroProps {
 }
 
 export const SectionHero: FC<SectionHeroProps> = ({ badge, title, description }) => (
-  <section className="mb-8 rounded-3xl border-[3px] border-ink bg-brand p-6 sm:p-8 text-white shadow-pop-lg">
+  <section className="mb-8 pop-hero p-6 sm:p-8">
     <div className="max-w-3xl">
       <span className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 bg-white/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">
         {badge}

@@ -3,7 +3,7 @@ import { ArrowBigRight, Check } from "lucide-react";
 import { MathView } from "../MathView";
 
 export const NextStepBanner: FC = () => (
-              <section className="bg-brand rounded-3xl border-[3px] border-ink shadow-pop-lg p-6 sm:p-7 text-white relative overflow-hidden">
+              <section className="pop-hero p-6 sm:p-7 text-white relative overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                   {/* Lewa część baneru */}
                   <div className="md:col-span-7 space-y-4">

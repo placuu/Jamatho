@@ -264,7 +264,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
         </div>
       ) : quiz ? (
         <>
-          <header className="rounded-3xl border-[3px] border-ink bg-brand p-6 text-white shadow-pop-lg sm:p-8">
+          <header className="pop-hero p-6 sm:p-8">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-blue-100">
               <FileText className="h-4 w-4" />
               {isQuestionBank ? 'Rozwiąż zadania' : 'Rozwiąż arkusz'}

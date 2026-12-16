@@ -69,6 +69,10 @@ background-size: 200px 200px;
 @layer components {
   .font-display { font-family: var(--font-display); }
 
+  .pop-hero {
+    @apply rounded-3xl border-[3px] border-ink bg-brand text-white shadow-pop-lg;
+  }
+
   /* karta z formularzem */
   .jamatho-card {
     background-color: #fff;

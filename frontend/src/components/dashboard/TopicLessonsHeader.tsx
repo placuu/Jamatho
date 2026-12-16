@@ -23,7 +23,7 @@ export const TopicLessonsHeader: FC<TopicLessonsHeaderProps> = ({
       <ArrowBigLeft className="h-4 w-4 fill-current" />
       {backLabel}
     </button>
-    <div className="flex flex-col justify-between gap-4 rounded-3xl border-[3px] border-ink bg-brand p-6 text-white shadow-pop-lg sm:flex-row sm:items-center">
+    <div className="flex flex-col justify-between gap-4 pop-hero p-6 sm:flex-row sm:items-center">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-white">{title}</h1>
         {description && (
