@@ -170,7 +170,9 @@ namespace Jamatho.Api.Services
                 IsLevelUp = isLevelUp,
                 NewLevel = newLevel,
                 CurrentStreak = currentStreak,
-                QuestionResults = questionResults
+                QuestionResults = questionResults,
+                CurrentLevelXp = StudentProgressService.GetCurrentLevelXp(totalXp),
+                NextLevelXp = StudentProgressService.GetNextLevelXp(),
             };
         }
 

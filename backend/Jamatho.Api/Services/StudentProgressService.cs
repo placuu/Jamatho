@@ -1,9 +1,12 @@
 ﻿using Jamatho.Api.Models.Entities;
+using MimeKit.Tnef;
 
 namespace Jamatho.Api.Services
 {
     public class StudentProgressService
     {
+        public const int XpPerLevel = 100;
+
         public void UpdateStreak(Student student)
         {
             var today = DateTime.UtcNow.Date;
@@ -30,9 +33,12 @@ namespace Jamatho.Api.Services
         {
             int previousLevel = student.Level;
             student.Experience += xpToAdd;
-            student.Level = (student.Experience / 100) + 1;
+            student.Level = (student.Experience / XpPerLevel) + 1;
 
             return student.Level > previousLevel;
         }
+
+        public static int GetCurrentLevelXp(int totalExperience) => totalExperience % XpPerLevel;
+        public static int GetNextLevelXp() => XpPerLevel;
     }
 }

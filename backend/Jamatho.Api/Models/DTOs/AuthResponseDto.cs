@@ -10,5 +10,7 @@
         public int Streak { get; set; }
         public int Experience { get; set; }
         public int Level { get; set; }
+        public int CurrentLevelXp { get; set; }
+        public int NextLevelXp { get; set; }
     }
 }

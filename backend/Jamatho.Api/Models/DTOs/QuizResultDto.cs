@@ -14,6 +14,8 @@
         public int NewLevel { get; set; }
         public bool IsLevelUp { get; set; }
         public int CurrentStreak { get; set; }
+        public int CurrentLevelXp { get; set; }
+        public int NextLevelXp { get; set; }
     }
 
     public class QuestionResultDto
