@@ -40,7 +40,6 @@ export interface SubmitQuizAnswer {
   questionId: string;
   selectedAnswers: string[];
   gapAnswers: GapAnswerInput[];
-  selfAssessedPoints: number | null;
 }
 
 export interface GapAnswerInput {

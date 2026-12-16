@@ -15,7 +15,7 @@ import {
 } from '../../utils/quiz';
 
 /** Polska odmiana: 1 punkt, 2–4 punkty, 5+ punktów (z wyjątkiem 12–14) */
-export const formatPoints = (points: number): string => {
+const formatPoints = (points: number): string => {
   if (points === 1) return 'punkt';
 
   const lastDigit = points % 10;

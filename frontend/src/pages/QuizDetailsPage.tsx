@@ -38,7 +38,6 @@ const buildAnswer = (
 
   let selectedAnswers: string[] = [];
   let gapAnswers: { gapIndex: number; value: string }[] = [];
-  let selfAssessedPoints: number | null = null;
 
   switch (question.questionType) {
     case 'TRUE_FALSE':
@@ -76,7 +75,6 @@ const buildAnswer = (
     questionId: question.id,
     selectedAnswers,
     gapAnswers,
-    selfAssessedPoints,
   };
 };
 
