@@ -1,3 +1,5 @@
+import { ApiError, request } from "./apiClient";
+
 export interface Category {
   id: string;
   name: string;
@@ -72,128 +74,33 @@ export interface CompleteLessonResult {
   streak: number;
 }
 
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const get = <T>(path: string, errorMessage: string) =>
+  request<T>(path, { errorMessage, useServerMessage: false});
 
 
 export const categoriesService = {
-  async getQuestionCategories(): Promise<QuestionCategory[]> {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const response = await fetch(`${API_URL}/api/categories/questions`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error('Nie udało się pobrać kategorii zadań.');
-    }
-
-    return response.json();
-  },
-
-  async getQuestionsByCategory(categoryId: string): Promise<CategoryQuestion[]> {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const response = await fetch(
-      `${API_URL}/api/questions/category/${encodeURIComponent(categoryId)}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Nie udało się pobrać zadań dla wybranej kategorii.');
-    }
-
-    return response.json();
-  },
-
-  async getCategories(): Promise<Category[]> {
-const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-
-    const response = await fetch(`${API_URL}/api/categories`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        // Token jest kluczowy, żeby GetCurrentUserId() w kontrolerze zwróciło CompletedLessons dla ucznia
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error('Nie udało się pobrać listy tematów.');
-    }
-
-    return response.json();
-  },
-
-  async getLessonsByCategory(categoryId: string): Promise<LessonCard[]> {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const response = await fetch(
-      `${API_URL}/api/lesson/category/${encodeURIComponent(categoryId)}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Nie udało się pobrać lekcji dla wybranego tematu.');
-    }
-
-    return response.json();
-  },
-
-  async getLessonById(lessonId: string): Promise<LessonDetails> {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const response = await fetch(
-      `${API_URL}/api/lesson/${encodeURIComponent(lessonId)}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Nie udało się pobrać szczegółów lekcji.');
-    }
-
-    return response.json();
-  },
-
-  async completeLesson(lessonId: string, solvedProblemIds: string[] = []): Promise<CompleteLessonResult> {
-    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    const response = await fetch(
-      `${API_URL}/api/lesson/${encodeURIComponent(lessonId)}/complete`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ solvedProblemIds }),
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(
-        response.status === 401 || response.status === 403
-          ? 'Zaloguj się jako uczeń, aby oznaczyć lekcję jako ukończoną.'
-          : 'Nie udało się zapisać ukończenia lekcji.'
+  getCategories: () => get<Category[]>('/api/categories', 'Nie udało się pobrać listy tematów'),
+  getQuestionCategories: () =>
+    get<QuestionCategory[]>(`/api/categories/questions`, 'Nie udało się pobrać kategorii zadań'),
+  getQuestionsByCategory: (id: string) =>
+    get<CategoryQuestion[]>(`/api/questions/category/${encodeURIComponent(id)}`, 'Nie udało się pobrać zadań dla danej kategorii.'),
+  getLessonsByCategory: (id: string) =>
+    get<LessonCard[]>(`/api/lesson/category/${encodeURIComponent(id)}`, 'Nie udało się pobrać lekcji dla danej kategorii.'), 
+  getLessonById: (id: string) =>
+    get<LessonDetails>(`/api/lesson/${encodeURIComponent(id)}`, 'Nie udało się pobrać szczegółów lekcji.'), 
+  
+  async completeLesson(lessonId: string, solvedProblemsIds: string[] = []){
+    try{
+      return await request<CompleteLessonResult>(
+        `/api/lesson/${encodeURIComponent(lessonId)}/complete`,
+        { method: 'POST', body: { solvedProblemsIds }, useServerMessage: false,
+        errorMessage: 'Nie udało się zapisać ukończenia lekcji'}
       );
+    } catch (err) {
+    if (err instanceof ApiError && (err.status === 401 || err.status === 403)){
+      throw new ApiError('Zaloguj się jako uczeń, aby oznaczyć lekcję jako zakończoną', err.status);
+    } 
+    throw err;
     }
-
-    return response.json();
   },
 };
