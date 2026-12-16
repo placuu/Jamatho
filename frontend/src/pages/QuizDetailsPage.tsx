@@ -12,6 +12,7 @@ import {
   type SubmitQuizAnswer,
 } from '../services/quizzesService';
 import { answerKey, getAnswerGroups, parseGapFill, toQuizQuestion, type Responses } from '../utils/quiz';
+import { clearQuizDraft, readQuizDraft, useQuizDraftSync } from '../hooks/useQuizDraft';
 
 interface QuizDetailsPageProps {
   quizId: string;
@@ -22,58 +23,16 @@ interface QuizDetailsPageProps {
   onProgressUpdate: (experience: number, level: number) => void;
 }
 
-interface QuizDraft {
-  responses: Responses;
-  isStarted: boolean;
-}
-
 interface BankQuestionResult{
   result: QuestionResult;
   xpEarned: number;
   isLevelUp: boolean;
   newLevel: number;
 }
-
-const quizDraftKey = (quizId: string) => `quiz-progress:${quizId}`;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-
-const isStringRecord = (value: unknown): value is Record<string, string> =>
-  isRecord(value) && Object.values(value).every((item) => typeof item === 'string');
-
-const readQuizDraft = (quizId: string): QuizDraft | null => {
-  const key = quizDraftKey(quizId);
-  const savedDraft = localStorage.getItem(key);
-  if (!savedDraft) return null;
-
-  let parsedDraft: unknown;
-  try {
-    parsedDraft = JSON.parse(savedDraft);
-  } catch {
-    localStorage.removeItem(key);
-    return null;
-  }
-
-  if (
-    !isRecord(parsedDraft) ||
-    !isStringRecord(parsedDraft.responses) ||
-    typeof parsedDraft.isStarted !== 'boolean'
-  ) {
-    localStorage.removeItem(key);
-    return null;
-  }
-
-  return {
-    responses: parsedDraft.responses,
-    isStarted: parsedDraft.isStarted,
-  };
-};
-
 /** Zamienia stan formularza na format oczekiwany przez API */
 const buildAnswer = (
   question: QuizQuestion,
-  responses: Record<string, string>
+  responses: Responses,
 ): SubmitQuizAnswer => {
   const groups = getAnswerGroups(question);
 
@@ -200,7 +159,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
         quizId: categoryId ? null : quiz.id,
         answers: quiz.quizQuestions.map((q) => buildAnswer(q, responses)),
       });
-      localStorage.removeItem(quizDraftKey(draftId));
+      clearQuizDraft(draftId);
       onProgressUpdate(checked.totalXp, checked.newLevel);
       setResult(checked);
       scrollToTop();
@@ -214,7 +173,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   };
 
   const handleRetry = () => {
-    localStorage.removeItem(quizDraftKey(draftId));
+    clearQuizDraft(draftId);
     setResult(null);
     setResponses({});
     setSubmitError(null);
@@ -252,7 +211,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
           details = await quizzesService.getQuizById(quizId);
         }
         if (isMounted) {
-          const draft = readQuizDraft(draftId);
+          const draft = isQuestionBank ? null : readQuizDraft(draftId);
           setResponses(draft?.responses ?? {});
           setIsStarted(draft?.isStarted ?? false);
           setQuiz(details);
@@ -273,27 +232,9 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [categoryId, draftId, quizId]);
+  }, [categoryId, draftId, isQuestionBank, quizId]);
 
-  useEffect(() => {
-    if(!quiz || isQuestionBank) return;
-    if (!quiz) return;
-
-    const key = quizDraftKey(draftId);
-    if (result) {
-      localStorage.removeItem(key);
-      return;
-    }
-
-    const hasProgress =
-      isStarted || Object.values(responses).some((value) => value.length > 0);
-
-    if (hasProgress) {
-      localStorage.setItem(key, JSON.stringify({ responses, isStarted }));
-    } else {
-      localStorage.removeItem(key);
-    }
-  }, [draftId, isStarted, quiz, responses, result]);
+  useQuizDraftSync(draftId, responses, isStarted, Boolean(quiz) && !isQuestionBank && !result);
 
   const passed = result
   ? (result.isPassed ?? result.percentage >= (quiz?.passingScore ?? 0))
