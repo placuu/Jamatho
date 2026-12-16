@@ -76,6 +76,8 @@ namespace Jamatho.Api.Controllers
                 Experience = student.Experience,
                 Streak = student.Streak,
                 Level = student.Level,
+                CurrentLevelXp = StudentProgressService.GetCurrentLevelXp(student.Experience),
+    NextLevelXp = StudentProgressService.GetNextLevelXp(),
             });
         }
 
@@ -137,6 +139,8 @@ namespace Jamatho.Api.Controllers
                     Experience = student.Experience,
                     Streak = student.Streak,
                     Level = student.Level,
+                    CurrentLevelXp = StudentProgressService.GetCurrentLevelXp(student.Experience),
+                    NextLevelXp = StudentProgressService.GetNextLevelXp()
                 });
             }
 
