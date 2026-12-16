@@ -87,7 +87,7 @@ export const quizzesService = {
     get<QuizDetails>(`/api/quizzes/${encodeURIComponent(id)}`, 'Nie udało się pobrać arkusza.'),
 
   submitQuiz: (payload: SubmitQuizPayload) =>
-    request<QuizResult>(`/api/quizzes/submit`,{
+    request<QuizResult>('/api/quizzes/submit',{
       method: 'POST',
       body: payload,
       errorMessage: 'Nie udało się sprawdzić egzaminu.',
