@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getStoredUser, updateStoredUser } from '../utils/authStorage'
 
 export interface DashboardUser {
   username?: string;
@@ -11,10 +12,7 @@ export interface DashboardUser {
 type ProgressUpdate = Pick<DashboardUser, 'experience' | 'level'> &
   Partial<Pick<DashboardUser, 'streak'>>;
 
-const getStoredUser = (): DashboardUser | null => {
-  const savedUser = localStorage.getItem('user') || sessionStorage.getItem('user');
-  return savedUser ? (JSON.parse(savedUser) as DashboardUser) : null;
-};
+
 
 const XP_PER_LEVEL = 100;
 
@@ -26,12 +24,7 @@ export const useCurrentUser = () => {
 
   const updateProgress = (updates: ProgressUpdate) => {
     setCurrentUser((current) => ({ ...current, ...updates }));
-
-    const userStorage = localStorage.getItem('user') ? localStorage : sessionStorage;
-    const savedUser = userStorage.getItem('user');
-    if (savedUser) {
-      userStorage.setItem('user', JSON.stringify({ ...JSON.parse(savedUser), ...updates }));
-    }
+    updateStoredUser(updates);
   };
 
   const xp = currentUser?.experience ?? 0;
