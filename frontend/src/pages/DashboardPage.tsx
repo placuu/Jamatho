@@ -238,6 +238,7 @@ export const DashboardPage: FC<DashboardPageProps> = ({ onLogout }) => {
       activeNav={activeNav}
       displayName={displayName}
       roleLabel={roleLabel}
+      showStreak={user.currentUser?.role !== 'Parent'}
       streak={user.currentUser?.streak || 0}
       onNavigate={handleNavigate}
       onLogout={onLogout}

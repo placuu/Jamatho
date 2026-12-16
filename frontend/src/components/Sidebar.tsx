@@ -23,6 +23,7 @@ interface SidebarProps {
   activeNav: DashboardNavItem;
   displayName: string;
   roleLabel: string;
+  showStreak: boolean;
   streak: number;
   onNavigate: (item: DashboardNavItem) => void;
   onClose: () => void;
@@ -41,6 +42,7 @@ export const Sidebar: FC<SidebarProps> = ({
   activeNav,
   displayName,
   roleLabel,
+  showStreak,
   streak,
   onNavigate,
   onClose,
@@ -139,7 +141,7 @@ export const Sidebar: FC<SidebarProps> = ({
       </div>
 
       <div className="space-y-3 pt-4">
-        {roleLabel==='Konto ucznia' && (<div
+        {showStreak && (<div
           style={{
             backgroundColor: `hsl(${hue}, 95%, ${lightness}%)`,
             borderColor: `hsl(${hue}, 85%, ${lightness - 18}%)`,
