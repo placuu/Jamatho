@@ -7,6 +7,12 @@ import {
 import { ChoiceOption, type ChoiceStatus } from './ChoiceOption';
 import { QuestionText } from './QuestionText';
 import { GapFillQuestion } from './GapFillQuestion';
+import {
+  answerKey,
+  getAnswerGroups,
+  optionLetter,
+  type Responses,
+} from '../../utils/quiz';
 
 /** Polska odmiana: 1 punkt, 2–4 punkty, 5+ punktów (z wyjątkiem 12–14) */
 export const formatPoints = (points: number): string => {
@@ -20,14 +26,10 @@ export const formatPoints = (points: number): string => {
   return isPlural2to4 ? 'punkty' : 'punktów';
 };
 
-/** Token wysyłany/odbierany dla pytań TRUE_FALSE */
-export const trueFalseToken = (answerId: string, value: string) =>
-  `${answerId}:${value}`;
-
 interface QuestionCardProps {
   question: QuizQuestion;
   index: number;
-  responses: Record<string, string>;
+  responses: Responses;
   onAnswerChange: (key: string, value: string) => void;
   sourceTitle?: string;
   result?: QuestionResult;
@@ -41,9 +43,7 @@ export const QuestionCard: FC<QuestionCardProps> = ({
   sourceTitle,
   result,
 }) => {
-  const answerGroups = Array.from(
-    new Set(question.quizAnswers.map((answer) => answer.subQuestionGroup))
-  ).sort((a, b) => a - b);
+  const answerGroups = getAnswerGroups(question);
   const isGroupedChoice =
     question.questionType === 'DOUBLE_CHOICE' ||
     question.questionType === 'YES_NO_REASON';
@@ -53,16 +53,16 @@ export const QuestionCard: FC<QuestionCardProps> = ({
   const correctIds = new Set(result?.correctAnswerIds ?? []);
   const questionNumber = question.questionNumber ?? index + 1;
 
-/** Zielone = poprawna opcja, czerwone = zaznaczona, ale błędna */
-const getStatus = (
-  isCorrectOption: boolean,
-  checked: boolean
-): ChoiceStatus | undefined => {
-  if (!result) return undefined;
-  if (isCorrectOption) return 'correct';
-  if (checked) return 'wrong';
-  return undefined;
-};
+  /** Zielone = poprawna opcja, czerwone = zaznaczona, ale błędna */
+  const getStatus = (
+    isCorrectOption: boolean,
+    checked: boolean
+  ): ChoiceStatus | undefined => {
+    if (!result) return undefined;
+    if (isCorrectOption) return 'correct';
+    if (checked) return 'wrong';
+    return undefined;
+  };
 
   return (
     <article
@@ -99,12 +99,8 @@ const getStatus = (
         </div>
       </div>
 
-      <QuestionText 
-        text={
-          question.questionType === 'GAP_FILL'
-            ? ''
-            : question.questionText
-            }
+      <QuestionText
+        text={question.questionType === 'GAP_FILL' ? '' : question.questionText}
       />
 
       {question.imageUrl && (
@@ -129,7 +125,8 @@ const getStatus = (
                         { value: 'P', label: 'Prawda' },
                         { value: 'F', label: 'Fałsz' },
                       ].map(({ value, label }) => {
-                        const checked = responses[`${question.id}-${group}`] === value;
+                        const key = answerKey(question.id, group);
+                        const checked = responses[key] === value;
                         return (
                           <ChoiceOption
                             key={value}
@@ -141,9 +138,7 @@ const getStatus = (
                               value === 'P' ? correctIds.has(answer.id) : !correctIds.has(answer.id),
                               checked
                             )}
-                            onChange={() =>
-                              onAnswerChange(`${question.id}-${group}`, value)
-                            }
+                            onChange={() => onAnswerChange(key, value)}
                           >
                             {label}
                           </ChoiceOption>
@@ -170,18 +165,17 @@ const getStatus = (
                 {question.quizAnswers
                   .filter((answer) => answer.subQuestionGroup === group)
                   .map((answer, answerIndex) => {
-                    const checked = responses[`${question.id}-${group}`] === answer.id;
+                    const key = answerKey(question.id, group);
+                    const checked = responses[key] === answer.id;
                     return (
                       <ChoiceOption
                         key={answer.id}
                         name={`question-${question.id}-group-${group}`}
-                        badge={String.fromCharCode(65 + answerIndex)}
+                        badge={optionLetter(answerIndex)}
                         checked={checked}
                         disabled={isChecked}
                         status={getStatus(correctIds.has(answer.id), checked)}
-                        onChange={() =>
-                          onAnswerChange(`${question.id}-${group}`, answer.id)
-                        }
+                        onChange={() => onAnswerChange(key, answer.id)}
                       >
                         <QuestionText text={answer.answerText} />
                       </ChoiceOption>
@@ -208,7 +202,7 @@ const getStatus = (
               <li key={answer.id}>
                 <ChoiceOption
                   name={`question-${question.id}`}
-                  badge={String.fromCharCode(65 + answerIndex)}
+                  badge={optionLetter(answerIndex)}
                   checked={checked}
                   disabled={isChecked}
                   status={getStatus(correctIds.has(answer.id), checked)}

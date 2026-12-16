@@ -11,6 +11,7 @@ import {
   type QuizResult,
   type SubmitQuizAnswer,
 } from '../services/quizzesService';
+import { answerKey, getAnswerGroups, parseGapFill, toQuizQuestion, type Responses } from '../utils/quiz';
 
 interface QuizDetailsPageProps {
   quizId: string;
@@ -22,7 +23,7 @@ interface QuizDetailsPageProps {
 }
 
 interface QuizDraft {
-  responses: Record<string, string>;
+  responses: Responses;
   isStarted: boolean;
 }
 
@@ -74,9 +75,7 @@ const buildAnswer = (
   question: QuizQuestion,
   responses: Record<string, string>
 ): SubmitQuizAnswer => {
-  const groups = Array.from(
-    new Set(question.quizAnswers.map((a) => a.subQuestionGroup))
-  ).sort((a, b) => a - b);
+  const groups = getAnswerGroups(question);
 
   let selectedAnswers: string[] = [];
   let gapAnswers: { gapIndex: number; value: string }[] = [];
@@ -86,7 +85,7 @@ const buildAnswer = (
     case 'TRUE_FALSE':
       // wysyłamy ID zdań oznaczonych jako "Prawda"
       selectedAnswers = groups.flatMap((group) =>
-        responses[`${question.id}-${group}`] === 'P'
+        responses[answerKey(question.id, group)] === 'P'
           ? question.quizAnswers
               .filter((a) => a.subQuestionGroup === group)
               .map((a) => a.id)
@@ -96,26 +95,17 @@ const buildAnswer = (
     case 'DOUBLE_CHOICE':
     case 'YES_NO_REASON':
       selectedAnswers = groups
-        .map((group) => responses[`${question.id}-${group}`])
+        .map((group) => responses[answerKey(question.id, group)])
         .filter(Boolean);
       break;
     case 'GAP_FILL': {
-      const template = question.questionText
-        .split(/\r?\n/)
-        .map((line) =>
-          line.trim().startsWith('Odpowiedź:')
-            ? line.replace(/^Odpowiedź:\s*/i, '')
-            : line
-        )
-        .join('\n');
-      const gapIndexes = Array.from(template.matchAll(/\{\{(\d+)\}\}/g))
-        .map((match) => Number(match[1]));
+      const { gapNumbers } = parseGapFill(question.questionText);
 
-      gapAnswers = Array.from(new Set(gapIndexes))
+      gapAnswers = Array.from(new Set(gapNumbers))
         .sort((a, b) => a - b)
         .map((gapIndex) => ({
           gapIndex,
-          value: responses[`${question.id}-${gapIndex}`]?.trim() ?? '',
+          value: responses[answerKey(question.id, gapIndex)]?.trim() ?? '',
         }));
       break;
     }
@@ -143,7 +133,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   const [quiz, setQuiz] = useState<QuizDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [responses, setResponses] = useState<Responses>({});
   const [isStarted, setIsStarted] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -256,17 +246,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
             year: null,
             timeLimitMinutes: null,
             passingScore: 0,
-            quizQuestions: questions.map((question) => ({
-              id: question.id,
-              questionNumber: question.questionNumber,
-              questionText: question.questionText,
-              questionType: question.questionType,
-              points: question.points,
-              imageUrl: question.imageUrl,
-              sourceTitle: question.sourceTitle,
-              sourceYear: question.sourceYear,
-              quizAnswers: question.answers,
-            })),
+            quizQuestions: questions.map(toQuizQuestion),
           };
         } else {
           details = await quizzesService.getQuizById(quizId);

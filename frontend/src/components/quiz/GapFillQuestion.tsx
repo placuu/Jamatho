@@ -1,14 +1,12 @@
 import type { FC } from 'react';
 import type { QuestionResult, QuizQuestion } from '../../services/quizzesService';
 import { QuestionText } from './QuestionText';
-
-const normalizeGapValue = (value: string) =>
-  value.trim().toLowerCase().replace(',', '.').replace(/\s+/g, '');
+import { normalizeAnswer, parseGapFill, type Responses } from '../../utils/quiz';
 
 interface GapFillQuestionProps {
   question: QuizQuestion;
   index: number;
-  responses: Record<string, string>;
+  responses: Responses;
   isChecked: boolean;
   result?: QuestionResult;
   onAnswerChange: (key: string, value: string) => void;
@@ -23,21 +21,8 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
   onAnswerChange,
 }) => {
   // Rozdzielamy treść zadania od części po słowie kluczowym "Odpowiedź:"
-  const splitMatch = question.questionText.split(/(?:^|\r?\n)\s*Odpowiedź:\s*/i);
-  const hasAnswerMarker = splitMatch.length > 1;
-
-  const promptText = hasAnswerMarker ? splitMatch[0].trim() : '';
-  const template = hasAnswerMarker
-    ? splitMatch.slice(1).join('\n').trim()
-    : question.questionText;
-
+  const { prompt: promptText, template, gapNumbers } = parseGapFill(question.questionText); 
   const parts = template.split(/(\{\{\d+\}\})/g);
-
-  // Wyciągamy numery wszystkich luk występujących w tekście (np. [1, 2, 3])
-  const gapNumbers = parts
-    .map((part) => part.match(/^\{\{(\d+)\}\}$/))
-    .filter((m): m is RegExpMatchArray => m !== null)
-    .map((m) => Number(m[1]));
 
   const correctGapAnswers = result?.correctGapAnswers ?? [];
   const distinctGroups = new Set(question.quizAnswers.map((a) => a.subQuestionGroup));
@@ -53,10 +38,10 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
 
       // 1. Najpierw zaliczamy wszystkie poprawne odpowiedzi niezależnie od kolejności
       for (const gapNum of gapNumbers) {
-        const userVal = normalizeGapValue(responses[`${question.id}-${gapNum}`] ?? '');
+        const userVal = normalizeAnswer(responses[`${question.id}-${gapNum}`] ?? '');
         const matchIdx =
           userVal !== ''
-            ? remainingPool.findIndex((ans) => normalizeGapValue(ans) === userVal)
+            ? remainingPool.findIndex((ans) => normalizeAnswer(ans) === userVal)
             : -1;
 
         if (matchIdx !== -1) {
@@ -76,11 +61,11 @@ export const GapFillQuestion: FC<GapFillQuestionProps> = ({
       });
     } else {
       for (const gapNum of gapNumbers) {
-        const userVal = normalizeGapValue(responses[`${question.id}-${gapNum}`] ?? '');
+        const userVal = normalizeAnswer(responses[`${question.id}-${gapNum}`] ?? '');
         const expectedText = correctGapAnswers[gapNum - 1] ?? '';
 
         gapEvaluations.set(gapNum, {
-          isCorrect: expectedText !== '' && userVal === normalizeGapValue(expectedText),
+          isCorrect: expectedText !== '' && userVal === normalizeAnswer(expectedText),
           suggestion: expectedText,
         });
       }

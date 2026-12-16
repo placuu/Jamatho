@@ -2,11 +2,9 @@ import type { FC } from 'react';
 import { Lightbulb } from 'lucide-react';
 import { LessonText } from './LessonText';
 import type { LessonDetails } from '../../services/categoriesService';
+import { isAnswerCorrect } from '../../utils/quiz';
 
 type PracticeProblem = LessonDetails['practiceProblems'][number];
-
-const normalizePracticeAnswer = (value: string) =>
-  value.trim().replace(/\s+/g, '').toLocaleLowerCase();
 
 interface PracticeProblemCardProps {
   problem: PracticeProblem;
@@ -27,8 +25,7 @@ export const PracticeProblemCard: FC<PracticeProblemCardProps> = ({
   onCheck,
   onRevealHint,
 }) => {
-  const isCorrect =
-    normalizePracticeAnswer(answer) === normalizePracticeAnswer(problem.correctAnswere);
+  const isCorrect = isAnswerCorrect(answer, problem.correctAnswere);
 
   return (
     <article className="space-y-3 rounded-xl border-2 border-ink bg-white p-4">

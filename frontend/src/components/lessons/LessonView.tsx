@@ -7,13 +7,13 @@ import {
   type CompleteLessonResult,
   type LessonDetails,
 } from '../../services/categoriesService';
+import { isAnswerCorrect } from '../../utils/quiz';
 
 interface LessonViewProps {
   lesson: LessonDetails;
   onCompleted: (completion: CompleteLessonResult) => void;
 }
 
-const normalizeForSubmit = (value: string) => value.trim().replace(',', '.').toLowerCase();
 
 export const LessonView: FC<LessonViewProps> = ({ lesson, onCompleted }) => {
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -27,12 +27,8 @@ export const LessonView: FC<LessonViewProps> = ({ lesson, onCompleted }) => {
     if (lesson.isCompleted || isCompleting) return;
 
     const solvedProblemIds = lesson.practiceProblems
-      .filter((problem) => {
-        if (!checked[problem.id]) return false;
-        const userAnswer = normalizeForSubmit(answers[problem.id] ?? '');
-        return userAnswer !== '' && userAnswer === normalizeForSubmit(problem.correctAnswere);
-      })
-      .map((problem) => problem.id);
+  .filter((p) => checked[p.id] && isAnswerCorrect(answers[p.id] ?? '', p.correctAnswere))
+  .map((p) => p.id);
 
     try {
       setIsCompleting(true);
