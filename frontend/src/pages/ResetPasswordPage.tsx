@@ -1,13 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ArrowBigRight,
-  Check,
-  Eye,
-  EyeOff,
-  X,
-} from 'lucide-react';
+import { ArrowBigRight, Check } from 'lucide-react';
+import { PasswordField, PasswordRules } from '../components/PasswordField';
 import { useAsyncAction } from '../hooks/useAsyncAction';
 import { authService } from '../services/authService';
+import { getPasswordRules } from '../utils/password'; // dopasuj nazwę pliku, jeśli jest inna
 
 interface ResetPasswordPageProps {
   onBackToLogin?: () => void;
@@ -49,19 +45,13 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
   const [passwordValues, setPasswordValues] = useState({
     newPassword: '',
     confirmPassword: '',
-  })
-  const [showPasswords, setShowPasswords] = useState({
-    new: false,
-    confirm: false,
-  })
+  });
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const hasMinLenght = passwordValues.newPassword.length >=8;
-  const hasDigit = /\d/.test(passwordValues.newPassword);
-  const passwordsMatch=
-    passwordValues.newPassword.length > 0  &&
-    passwordValues.newPassword === passwordValues.confirmPassword;
-  const isPasswordValid = hasMinLenght && hasDigit && passwordsMatch;
+  const { rules, isValid } = getPasswordRules(
+    passwordValues.newPassword,
+    passwordValues.confirmPassword,
+  );
 
   const hasAnyPasswordInput =
     passwordValues.newPassword.length > 0 ||
@@ -78,15 +68,23 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
   const reset = useAsyncAction();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!token) return reset.setError('Brak tokenu resetującego w linku. Otwórz ponownie link z wiadomości e-mail.');
+    if (!token) {
+      return reset.setError(
+        'Brak tokenu resetującego w linku. Otwórz ponownie link z wiadomości e-mail.',
+      );
+    }
 
-    if (!isPasswordValid) return reset.setError('Nowe hasło nie spełnia wszystkich wymagań.');
-    const done = await reset.run(async () =>{
+    if (!isValid) {
+      return reset.setError('Nowe hasło nie spełnia wszystkich wymagań.');
+    }
+
+    const done = await reset.run(async () => {
       await authService.resetPassword(token, passwordValues.newPassword);
       return true;
     }, 'Wystąpił nieoczekiwany błąd');
-    if (done){
-      setPasswordValues({ newPassword: '', confirmPassword:'' });
+
+    if (done) {
+      setPasswordValues({ newPassword: '', confirmPassword: '' });
       setIsSuccess(true);
     }
   };
@@ -179,112 +177,33 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="new-password"
-                      className="block text-sm font-extrabold text-ink mb-1.5"
-                    >
-                      Nowe hasło
-                    </label>
-                    <div className="relative">
-                      <input
-                        id="new-password"
-                        type={showPasswords.new ? 'text' : 'password'}
-                        value={passwordValues.newPassword}
-                        onChange={(e) =>
-                        setPasswordValues((prev) => ({ ...prev, newPassword: e.target.value }))
-                        }
-                        placeholder="Utwórz nowe hasło"
-                        autoComplete="new-password"
-                        required
-                        className="input-pop w-full h-12 pl-4 pr-12 text-ink text-sm font-bold placeholder:text-content-muted/60"
-                      />
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        onClick={() => setShowPasswords((prev) => ({ ...prev, new: !prev.new }))}
-                        aria-label={showPasswords.new ? 'Ukryj hasło' : 'Pokaż hasło'}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
-                      >
-                        {showPasswords.new ? (
-                          <EyeOff className="w-5 h-5" />
-                        ) : (
-                          <Eye className="w-5 h-5" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
+                  <PasswordField
+                    id="new-password"
+                    label="Nowe hasło"
+                    value={passwordValues.newPassword}
+                    onChange={(value) =>
+                      setPasswordValues((prev) => ({ ...prev, newPassword: value }))
+                    }
+                    placeholder="Utwórz nowe hasło"
+                    autoComplete="new-password"
+                    required
+                  />
 
-                  <div>
-                    <label
-                      htmlFor="confirm-new-password"
-                      className="block text-sm font-extrabold text-ink mb-1.5"
-                    >
-                      Powtórz nowe hasło
-                    </label>
-                    <div className="relative">
-                      <input
-                        id="confirm-new-password"
-                        type={showPasswords.confirm ? 'text' : 'password'}
-                        value={passwordValues.confirmPassword}
-                        onChange={(e) =>
-                        setPasswordValues((prev) => ({ ...prev, confirmPassword: e.target.value }))
-                        }
-                        placeholder="Powtórz nowe hasło"
-                        autoComplete="new-password"
-                        required
-                        className="input-pop w-full h-12 pl-4 pr-12 text-ink text-sm font-bold placeholder:text-content-muted/60"
-                      />
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        onClick={() => setShowPasswords((prev) => ({ ...prev, confirm: !prev.confirm }))}
-                        aria-label={
-                          showPasswords.confirm
-                            ? 'Ukryj powtórzone hasło'
-                            : 'Pokaż powtórzone hasło'
-                        }
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-content-secondary hover:bg-brand-light cursor-pointer"
-                      >
-                        {showPasswords.confirm ? (
-                          <EyeOff className="w-5 h-5" />
-                        ) : (
-                          <Eye className="w-5 h-5" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
+                  <PasswordField
+                    id="confirm-new-password"
+                    label="Powtórz nowe hasło"
+                    value={passwordValues.confirmPassword}
+                    onChange={(value) =>
+                      setPasswordValues((prev) => ({ ...prev, confirmPassword: value }))
+                    }
+                    placeholder="Powtórz nowe hasło"
+                    autoComplete="new-password"
+                    required
+                  />
 
-                    {/* Wymagania hasła */}
-                    {hasAnyPasswordInput && (
-                        <div className="grid grid-cols-1 gap-2.5 text-xs">
-                            {[
-                            { label: 'Minimum 8 znaków', met: hasMinLenght },
-                            { label: 'Co najmniej jedna cyfra', met: hasDigit },
-                            { label: 'Hasła są identyczne', met: passwordsMatch },
-                            ].map((rule) => (
-                            <div
-                                key={rule.label}
-                                className={`flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 transition-colors ${
-                                rule.met
-                                    ? 'bg-mint text-ink'
-                                    : 'bg-red-300 text-ink'
-                                }`}
-                            >
-                                {rule.met ? (
-                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white">
-                                    <Check className="h-3.5 w-3.5 stroke-[3.5] text-emerald-600" />
-                                </span>
-                                ) : (
-                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white">
-                                    <X className="h-3.5 w-3.5 stroke-[3.5] text-red-600" />
-                                </span>
-                                )}
-                                <span className="font-extrabold">{rule.label}</span>
-                            </div>
-                            ))}
-                        </div>
-                        )}
+                  {hasAnyPasswordInput && (
+                    <PasswordRules rules={rules} className="grid-cols-1" />
+                  )}
 
                   {reset.error && (
                     <p role="alert" className="text-sm font-bold text-red-600">
@@ -305,13 +224,13 @@ export const ResetPasswordPage: React.FC<ResetPasswordPageProps> = ({ onBackToLo
               <div className="mt-7 pt-5 border-t-[3px] border-dashed border-border-light text-center text-sm font-semibold text-content-secondary">
                 Pamiętasz już hasło?{' '}
                 <button
-                    type="button"
-                    onClick={handleGoToLogin}
-                    className="text-brand font-extrabold hover:underline cursor-pointer"
+                  type="button"
+                  onClick={handleGoToLogin}
+                  className="text-brand font-extrabold hover:underline cursor-pointer"
                 >
-                    Wróć do logowania
+                  Wróć do logowania
                 </button>
-               </div>
+              </div>
             </>
           )}
         </div>
