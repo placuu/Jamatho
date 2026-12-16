@@ -12,7 +12,7 @@ export const useAsyncAction = () => {
         try{
             return await action();
         } catch(err) {
-            setError(getErrorMessage(error, fallbackError));
+            setError(getErrorMessage(err, fallbackError));
             return undefined;
         } finally {
             setIsPending(false);

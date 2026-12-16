@@ -12,6 +12,9 @@ import {
 } from 'lucide-react';
 import { MathView } from '../components/MathView';
 import { usersService } from '../services/usersService';
+import { useAsyncAction } from '../hooks/useAsyncAction';
+import { authService } from '../services/authService';
+import { saveToken, saveUser, clearSession } from '../utils/authStorage';
 
 interface LoginPageProps {
   onLoginSuccess?: () => void;
@@ -49,7 +52,6 @@ const STEPS = [
   { label: 'Krok 2 – podziel przez 3', math: 'x = 5', bg: 'bg-pink', tilt: '1.5deg' },
 ];
 
-const API_URL = import.meta.env.VITE_API_URL;
 
 export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');
@@ -65,10 +67,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
   const [showRegisterConfirmPassword, setShowRegisterConfirmPassword] = useState(false);
   const [uczen, setUczen] = useState<0 | 1>(1);
-  const [registerError, setRegisterError] = useState('');
-  const [isRegistering, setIsRegistering] = useState(false);
-  const [loginError, setLoginError] = useState('');
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isForgotOpen, setIsForgotOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotMessage, setForgotMessage] = useState('');
@@ -77,169 +75,60 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
   
   //logowanie
+  const login = useAsyncAction();
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!API_URL) {
-      setLoginError('Brak konfiguracji adresu API. Ustaw VITE_API_URL.');
-      return;
-    }
+    const result = await login.run(
+      () => authService.login(email, password), 'Wystąpił nieoczekiwany błąd');
+    if(!result) return;
+    saveToken(result.token, rememberMe);
+    saveUser(result);
+    onLoginSuccess?.();
+  };  
 
-    setLoginError('');
-    setIsLoggingIn(true);
-
-    try {
-      const response = await fetch(`${API_URL.replace(/\/$/, '')}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username: email,
-          password,
-        }),
-      });
-
-      if (!response.ok) {
-        const responseText = await response.text();
-        let errorMessage = responseText || 'Nie udało się zalogować.';
-
-        try {
-          const errorBody: unknown = JSON.parse(responseText);
-          if (typeof errorBody === 'string') {
-            errorMessage = errorBody;
-          } else if (
-            errorBody &&
-            typeof errorBody === 'object' &&
-            'title' in errorBody &&
-            typeof errorBody.title === 'string'
-          ) {
-            errorMessage = errorBody.title;
-          }
-        } catch {
-          // Odpowiedź może być zwykłym tekstem, np. komunikatem z Unauthorized.
-        }
-
-        throw new Error(errorMessage);
-      }
-
-      const result: {
-        id: number | string;
-        username: string;
-        email: string;
-        role: string;
-        token: string;
-        experience: number;
-      } = await response.json();
-
-      if (rememberMe) {
-        localStorage.setItem('token', result.token);
-        localStorage.setItem('user', JSON.stringify(result));
-        sessionStorage.removeItem('token');
-        sessionStorage.removeItem('user');
-      } else {
-        sessionStorage.setItem('token', result.token);
-        sessionStorage.setItem('user', JSON.stringify(result));
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-      }
-      onLoginSuccess?.();
-    } catch (error) {
-      setLoginError(
-        error instanceof TypeError
-          ? 'Nie udało się połączyć z API. Sprawdź adres, CORS i certyfikat HTTPS.'
-          : error instanceof Error
-            ? error.message
-            : 'Wystąpił nieoczekiwany błąd.',
-      );
-    } finally {
-      setIsLoggingIn(false);
-    }
-  };
   //rejestracja
+  const register = useAsyncAction();
+
   const handleRegisterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (registerPassword !== registerConfirmPassword) {
-      setRegisterError('Hasła nie są takie same.');
-      return;
-    }
+  if (registerPassword !== registerConfirmPassword) {
+    register.setError('Hasła nie są takie same.');
+    return;
+  }
 
-    if (!API_URL) {
-      setRegisterError('Brak konfiguracji adresu API. Ustaw VITE_API_URL.');
-      return;
-    }
+  const ok = await register.run(async () => {
+    const result =
+      uczen === 1
+        ? await authService.registerStudent({
+            username: registerUsername.trim(),
+            email: registerEmail.trim(),
+            password: registerPassword,
+          })
+        : await authService.registerParent({
+            email: registerEmail.trim(),
+            password: registerPassword,
+            displayName: registerUsername.trim() || null,
+          });
 
-    const isStudent = uczen === 1;
-    const endpoint = isStudent ? 'student' : 'parent';
-    const body = isStudent
-      ? {
-          username: registerUsername.trim(),
-          email: registerEmail.trim(),
-          password: registerPassword,
-        }
-      : {
-          email: registerEmail.trim(),
-          password: registerPassword,
-          displayName: registerUsername.trim() || null,
-        };
-
-    setRegisterError('');
-    setIsRegistering(true);
-
+    saveToken(result.token, true);
     try {
-      const response = await fetch(
-        `${API_URL.replace(/\/$/, '')}/api/auth/register/${endpoint}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        },
+      const user = await usersService.getMe();
+      saveUser(user);
+    } catch {
+      clearSession();
+      throw new Error(
+        'Konto utworzono, ale nie udało się pobrać profilu. Zaloguj się, aby kontynuować.',
       );
-      
-      if (!response.ok) {
-        const responseText = await response.text();
-        let errorMessage = responseText || 'Nie udało się utworzyć konta.';
-
-        try {
-          const errorBody: unknown = JSON.parse(responseText);
-          if (typeof errorBody === 'string') {
-            errorMessage = errorBody;
-          } else if (
-            errorBody &&
-            typeof errorBody === 'object' &&
-            'title' in errorBody &&
-            typeof errorBody.title === 'string'
-          ) {
-            errorMessage = errorBody.title;
-          }
-        } catch {
-          // Odpowiedź może być zwykłym tekstem, np. komunikatem z BadRequest.
-        }
-
-        throw new Error(errorMessage);
-      }
-
-      const result: { token: string } = await response.json();
-      localStorage.setItem('token', result.token);
-      try {
-        const user = await usersService.getMe();
-        localStorage.setItem('user', JSON.stringify(user));
-      } catch {
-        localStorage.removeItem('token');
-        throw new Error(
-          'Konto utworzono, ale nie udało się pobrać profilu. Zaloguj się, aby kontynuować.'
-        );
-      }
-
-      setIsRegisterOpen(false);
-      onLoginSuccess?.();
-    } catch (error) {
-      setRegisterError(
-        error instanceof Error ? error.message : 'Wystąpił nieoczekiwany błąd.',
-      );
-    } finally {
-      setIsRegistering(false);
     }
-  };
+    return true;
+  }, 'Wystąpił nieoczekiwany błąd.');
+
+  if (!ok) return;
+  setIsRegisterOpen(false);
+  onLoginSuccess?.();
+};
 
   const nextStep = () => setStep((s) => (s >= 2 ? 0 : s + 1));
   const stepButtonLabel =
@@ -529,18 +418,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 </label>
               </div>
 
-              {loginError && (
+              {login.error && (
                 <p role="alert" className="text-sm font-bold text-red-600">
-                  {loginError}
+                  {login.error}
                 </p>
               )}
 
               <button
                 type="submit"
-                disabled={isLoggingIn}
+                disabled={login.isPending}
                 className="w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer mt-3 disabled:opacity-60 disabled:cursor-wait"
               >
-                <span>{isLoggingIn ? 'Logowanie…' : 'Zaczynamy!'}</span>
+                <span>{login.isPending ? 'Logowanie…' : 'Zaczynamy!'}</span>
                 <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
               </button>
             </form>
@@ -793,18 +682,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
                 </div>
               </div>
 
-              {registerError && (
+              {register.error && (
                 <p role="alert" className="text-sm font-bold text-red-600">
-                  {registerError}
+                  {register.error}
                 </p>
               )}
 
               <button
                 type="submit"
-                disabled={isRegistering}
+                disabled={register.isPending}
                 className="mt-2 w-full h-14 text-white font-display font-extrabold text-lg rounded-2xl flex items-center justify-center gap-2 jamatho-btn cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
-                <span>{isRegistering ? 'Tworzenie konta…' : 'Utwórz konto'}</span>
+                <span>{register.isPending ? 'Tworzenie konta…' : 'Utwórz konto'}</span>
                 <ArrowBigRight className="w-5 h-5 stroke-3 fill-current" />
               </button>
             </form>
