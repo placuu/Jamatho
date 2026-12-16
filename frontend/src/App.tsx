@@ -3,19 +3,14 @@ import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { setDashboardUrl } from './utils/dashboardUrl';
+import { clearSession, hasSession } from './utils/authStorage';
 
 export default function App() {
   const [isResetPasswordPage, setIsResetPasswordPage] = useState<boolean>(() => {
     return window.location.pathname === '/reset-password';
   });
 
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
-    return Boolean(
-      localStorage.getItem('token') || sessionStorage.getItem('token')
-    );
-  });
-
-  
+  const [isLoggedIn, setIsLoggedIn] = useState(() => hasSession())
 
   const handleBackToLogin = () => {
     window.history.replaceState(window.history.state, '', '/');
@@ -24,10 +19,7 @@ export default function App() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('user');
+    clearSession();
     setDashboardUrl('pulpit', null, 'replace');
     setIsLoggedIn(false);
   };
