@@ -3,6 +3,13 @@ import { request } from "./apiClient";
 export interface InviteCodeResponse {
   code: string;
 }
+export interface LinkedAccount {
+  id: string;
+  username: string;
+  email: string;
+  linkedAt?: string | null;
+}
+
 
 export const parentStudentService = {
   generateInviteCode: () => 
@@ -16,4 +23,14 @@ export const parentStudentService = {
     body: { code: code.trim() },
     errorMessage: 'Nie udało się połączyć kont.',
   }),
+
+  getLinkedParents: () =>
+    request<LinkedAccount[]>('/api/parentstudent/parents', {
+      errorMessage: 'Nie udało się pobrać połączonych kont rodziców.',
+    }),
+
+  getLinkedChildren: () =>
+    request<LinkedAccount[]>('/api/parentstudent/children', {
+      errorMessage: 'Nie udało się pobrać połączonych kont uczniów.',
+    }),
 };

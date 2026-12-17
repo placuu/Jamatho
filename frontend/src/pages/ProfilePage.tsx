@@ -1,12 +1,13 @@
 import { useState, useEffect, type FC } from 'react';
 import { User, Link, Lock, Check, ArrowBigRight, ArrowBigLeft, RefreshCw } from 'lucide-react';
 import { usersService, type UserProfile, type UpdateUserProfileDto } from '../services/usersService';
-import { parentStudentService } from '../services/parentStudentService';
+import { parentStudentService, type LinkedAccount } from '../services/parentStudentService';
 import { getInitials } from '../utils/initials';
 import { updateStoredUser } from '../utils/authStorage';
 import { getPasswordRules } from '../utils/password'; // dopasuj nazwę pliku, jeśli jest inna
 import { useAsyncAction } from '../hooks/useAsyncAction';
 import { PasswordField, PasswordRules } from '../components/PasswordField';
+import { AsyncBoundary } from '../components/AsyncBoundary';
 
 interface ProfilePageProps {
   onClose: () => void;
@@ -42,6 +43,12 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
   const [linkCode, setLinkCode] = useState('');
   const linkChild = useAsyncAction();
 
+  // Połączeni rodzice
+  const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccount[]>([]);
+  const loadLinked = useAsyncAction();
+
+  
+
   const initials = getInitials(user?.username);
 
   useEffect(() => {
@@ -51,6 +58,14 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
         setError(null);
         const data = await usersService.getMe();
         setUser(data);
+        const accounts = await loadLinked.run(
+          () =>
+            data.role === 'Student'
+              ? parentStudentService.getLinkedParents()
+              : parentStudentService.getLinkedChildren(),
+          'Nie udało się pobrać powiązanych kont.',
+        );
+        if (accounts) setLinkedAccounts(accounts);
         setEditValues({ username: data.username, email: data.email });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Nie udało się wczytać profilu użytkownika.');
@@ -147,7 +162,14 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
       await parentStudentService.linkAccount(linkCode);
       return true;
     }, 'Nie udało się połączyć kont.');
-    if (ok) setLinkCode('');
+    if (ok) {
+      setLinkCode('');
+      const children = await loadLinked.run(
+        () => parentStudentService.getLinkedChildren(),
+      'Nie udało się odświeżyć listy połączonych uczniów.',
+    );
+    if (children) setLinkedAccounts(children);
+  }
   };
 
   const formatDate = (dateString: string | null): string => {
@@ -160,6 +182,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
       year: 'numeric',
     });
   };
+
 
   if (isLoading) {
     return (
@@ -344,8 +367,21 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                   Udostępnianie postępu rodzicowi lub opiekunowi.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-ink">
-                Brak połączenia
+              <span
+              className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-[11px] font-extrabold ${
+                  linkedAccounts.length > 0
+                    ? 'border-emerald-600 bg-mint text-ink'
+                    : 'border-ink bg-paper text-ink'
+                }`}
+              >
+                {linkedAccounts.length > 0 ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    Połączono ({linkedAccounts.length})
+                  </>
+                ) : (
+                  'Brak połączenia'
+                )}
               </span>
             </div>
 
@@ -418,15 +454,69 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
           </section>
 
           {/* Połączenie konta opiekunów */}
-          <section className="rounded-3xl border-[2.5px] border-dashed border-border-light bg-white p-6 sm:p-8 text-center">
-            <div className="flex flex-col items-center gap-3">
-              <Link className="w-10 h-10 text-content-muted" />
-              <h3 className="font-display font-extrabold text-lg text-ink">Połączenie konta opiekunów</h3>
-              <p className="text-sm font-bold text-content-secondary max-w-xs">
-                Nie masz powiązanych kont opiekunów. Skorzystaj z tokena powyżej, aby połączyć się z kontem rodzica.
-              </p>
-            </div>
-          </section>
+            <AsyncBoundary
+              isLoading={loadLinked.isPending}
+              error={loadLinked.error}
+              isEmpty={false}
+              emptyMessage=''
+              loading={
+                <div className="h-24 animate-pulse rounded-3xl border-[2.5px] border-ink/20 bg-white/70" />
+              }
+            >
+              {linkedAccounts.length === 0 ? (
+                <section className="rounded-3xl border-[2.5px] border-dashed border-border-light bg-white p-6 sm:p-8 text-center">
+                  <div className="flex flex-col items-center gap-3">
+                    <Link className="w-10 h-10 text-content-muted" />
+                    <h3 className="font-display font-extrabold text-lg text-ink">
+                      {user.role === 'Student'
+                        ? 'Połączenie konta opiekunów'
+                        : 'Połączenie konta uczniów'}
+                    </h3>
+                    <p className="text-sm font-bold text-content-secondary max-w-xs">
+                      {user.role === 'Student'
+                        ? 'Nie masz powiązanych kont opiekunów. Skorzystaj z tokena powyżej, aby połączyć się z kontem rodzica.'
+                        : 'Nie masz powiązanych kont uczniów. Wpisz token od ucznia powyżej, aby połączyć konta.'}
+                    </p>
+                  </div>
+                </section>
+              ) : (
+                <section className="space-y-4">
+                  <h3 className="font-display font-extrabold text-lg text-ink">
+                    {user.role === 'Student'
+                      ? 'Połączeni opiekunowie'
+                      : 'Połączeni uczniowie'}
+                  </h3>
+                  <div className="space-y-3">
+                    {linkedAccounts.map((parent) => (
+                      <div
+                        key={parent.id}
+                        className="flex items-center justify-between gap-4 rounded-3xl border-[2.5px] border-ink bg-white p-5 shadow-pop-sm"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 shrink-0 rounded-full bg-mint border-2 border-ink flex items-center justify-center font-display font-extrabold text-sm text-ink">
+                            {getInitials(parent.username)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-display font-extrabold text-base text-ink truncate">
+                              {parent.username}
+                            </p>
+                            <p className="text-xs font-bold text-content-secondary truncate">
+                              {parent.email}
+                            </p>
+                          </div>
+                        </div>
+
+                        {parent.linkedAt && (
+                          <span className="hidden sm:inline-flex shrink-0 rounded-full border border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-content-secondary">
+                            Od {formatDate(parent.linkedAt)}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </AsyncBoundary>
 
           {/* Bezpieczeństwo i hasło */}
           <section className="rounded-3xl border-[3px] border-ink bg-white shadow-pop p-6 sm:p-8">
