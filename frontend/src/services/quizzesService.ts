@@ -1,3 +1,5 @@
+import { API_URL, request } from "./apiClient";
+
 export interface QuizCard {
   id: string; // Guid z C# w JSON przychodzi jako string
   title: string;
@@ -38,7 +40,6 @@ export interface SubmitQuizAnswer {
   questionId: string;
   selectedAnswers: string[];
   gapAnswers: GapAnswerInput[];
-  selfAssessedPoints: number | null;
 }
 
 export interface GapAnswerInput {
@@ -74,49 +75,23 @@ export interface QuizResult {
   questionResults: QuestionResult[];
 }
 
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-
-
-const authHeaders = (): Record<string, string> => {
-  const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-};
+const get = <T>(path: string, errorMessage: string) =>
+  request<T>(path, { errorMessage, useServerMessage: false});
 
 export const quizzesService = {
-  async getQuizzes(): Promise<QuizCard[]> {
-    const response = await fetch(`${API_URL}/api/quizzes`, {
-      method: 'GET',
-      headers: authHeaders(),
-    });
-    if (!response.ok) throw new Error('Nie udało się pobrać listy arkuszy.');
-    return response.json();
-  },
+  getQuizzes: () => 
+    get<QuizCard[]>('/api/quizzes', 'Nie udało się pobrać listy arkuszy.'), 
+  
+  getQuizById: (id: string) =>
+    get<QuizDetails>(`/api/quizzes/${encodeURIComponent(id)}`, 'Nie udało się pobrać arkusza.'),
 
-  async getQuizById(id: string): Promise<QuizDetails> {
-    const response = await fetch(`${API_URL}/api/quizzes/${encodeURIComponent(id)}`, {
-      method: 'GET',
-      headers: authHeaders(),
-    });
-    if (!response.ok) throw new Error('Nie udało się pobrać arkusza.');
-    return response.json();
-  },
-
-  async submitQuiz(payload: SubmitQuizPayload): Promise<QuizResult> {
-    // TODO: dopasuj endpoint do swojego API
-    const response = await fetch(
-      `${API_URL}/api/quizzes/submit`,
-      {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify(payload),
-      }
-    );
-    if (!response.ok) throw new Error('Nie udało się sprawdzić egzaminu.');
-    return response.json();
-  },
+  submitQuiz: (payload: SubmitQuizPayload) =>
+    request<QuizResult>('/api/quizzes/submit',{
+      method: 'POST',
+      body: payload,
+      errorMessage: 'Nie udało się sprawdzić egzaminu.',
+      useServerMessage: false
+    }),
 
   getImageUrl(imageUrl: string | null): string | null {
     if (!imageUrl) return null;

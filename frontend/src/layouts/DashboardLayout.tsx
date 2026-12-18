@@ -8,6 +8,7 @@ interface DashboardLayoutProps {
   activeNav: DashboardNavItem;
   displayName: string;
   roleLabel: string;
+  showStreak: boolean;
   streak: number;
   onNavigate: (item: DashboardNavItem) => void;
   onLogout?: () => void;
@@ -20,6 +21,7 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
   activeNav,
   displayName,
   roleLabel,
+  showStreak,
   streak,
   onNavigate,
   onLogout,
@@ -63,6 +65,7 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
           activeNav={activeNav}
           displayName={displayName}
           roleLabel={roleLabel}
+          showStreak={showStreak}
           streak={streak}
           onNavigate={onNavigate}
           onClose={closeMobileMenu}
@@ -85,6 +88,7 @@ export const DashboardLayout: FC<DashboardLayoutProps> = ({
               activeNav={activeNav}
               displayName={displayName}
               roleLabel={roleLabel}
+              showStreak={showStreak}
               streak={streak}
               onNavigate={onNavigate}
               onClose={closeMobileMenu}

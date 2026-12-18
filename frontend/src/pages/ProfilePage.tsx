@@ -1,8 +1,13 @@
 import { useState, useEffect, type FC } from 'react';
-import { User, Link, Lock, Check, X, ArrowBigRight, ArrowBigLeft, RefreshCw, Eye, EyeOff } from 'lucide-react';
+import { User, Link, Lock, Check, ArrowBigRight, ArrowBigLeft, RefreshCw } from 'lucide-react';
 import { usersService, type UserProfile, type UpdateUserProfileDto } from '../services/usersService';
-import { parentStudentService } from '../services/parentStudentService';
+import { parentStudentService, type LinkedAccount } from '../services/parentStudentService';
 import { getInitials } from '../utils/initials';
+import { updateStoredUser } from '../utils/authStorage';
+import { getPasswordRules } from '../utils/password'; // dopasuj nazwę pliku, jeśli jest inna
+import { useAsyncAction } from '../hooks/useAsyncAction';
+import { PasswordField, PasswordRules } from '../components/PasswordField';
+import { AsyncBoundary } from '../components/AsyncBoundary';
 
 interface ProfilePageProps {
   onClose: () => void;
@@ -18,9 +23,8 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
   // Tryb edycji danych osobowych
   const [isEditing, setIsEditing] = useState(false);
   const [editValues, setEditValues] = useState<{ username: string; email: string }>({ username: '', email: '' });
-  const [editError, setEditError] = useState<string | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const saveProfile = useAsyncAction();
 
   // Hasło
   const [passwordValues, setPasswordValues] = useState({
@@ -28,19 +32,22 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
     newPassword: '',
     confirmPassword: '',
   });
-  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
-  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const changePassword = useAsyncAction();
 
   // Token dla rodzica
-  const [isGeneratingCode, setIsGeneratingCode] = useState(false);
   const [generatedCode, setGeneratedCode] = useState<string | null>(null);
-  const [codeError, setCodeError] = useState<string | null>(null);
+  const inviteCode = useAsyncAction();
 
   // Połączenie z kontem opiekuna
   const [linkCode, setLinkCode] = useState('');
-  const [isLinking, setIsLinking] = useState(false);
-  const [linkError, setLinkError] = useState<string | null>(null);
+  const linkChild = useAsyncAction();
+
+  // Połączeni rodzice
+  const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccount[]>([]);
+  const loadLinked = useAsyncAction();
+
+  
 
   const initials = getInitials(user?.username);
 
@@ -51,6 +58,14 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
         setError(null);
         const data = await usersService.getMe();
         setUser(data);
+        const accounts = await loadLinked.run(
+          () =>
+            data.role === 'Student'
+              ? parentStudentService.getLinkedParents()
+              : parentStudentService.getLinkedChildren(),
+          'Nie udało się pobrać powiązanych kont.',
+        );
+        if (accounts) setLinkedAccounts(accounts);
         setEditValues({ username: data.username, email: data.email });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Nie udało się wczytać profilu użytkownika.');
@@ -62,110 +77,99 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
     loadProfile();
   }, []);
 
+  const { rules, isValid: isPasswordValid } = getPasswordRules(
+    passwordValues.newPassword,
+    passwordValues.confirmPassword,
+  );
+
+  const hasAnyPasswordInput =
+    passwordValues.currentPassword.length > 0 ||
+    passwordValues.newPassword.length > 0 ||
+    passwordValues.confirmPassword.length > 0;
+
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    setEditError(null);
     setSaveSuccess(false);
-    setIsSaving(true);
 
-    try {
-      const dto: UpdateUserProfileDto = {};
-      if (editValues.username !== user?.username) dto.username = editValues.username.trim();
-      if (editValues.email !== user?.email) dto.email = editValues.email.trim();
+    const dto: UpdateUserProfileDto = {};
+    if (editValues.username !== user?.username) dto.username = editValues.username.trim();
+    if (editValues.email !== user?.email) dto.email = editValues.email.trim();
 
-      if (Object.keys(dto).length === 0) {
-        setIsEditing(false);
-        setIsSaving(false);
-        return;
-      }
-
-      const updated = await usersService.updateMe(dto);
-      setUser(updated);
-      setEditValues({ username: updated.username, email: updated.email });
-      onUsernameChange?.(updated.username);
-
-      // Synchronizacja z localStorage
-      const saved = localStorage.getItem('user') || sessionStorage.getItem('user');
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          const merged = { ...parsed, username: updated.username, email: updated.email };
-          const storage = localStorage.getItem('token') ? localStorage : sessionStorage;
-          storage.setItem('user', JSON.stringify(merged));
-        } catch {
-          // ignore
-        }
-      }
-
-      setSaveSuccess(true);
+    if (Object.keys(dto).length === 0) {
+      saveProfile.setError(null);
       setIsEditing(false);
-    } catch (err) {
-      setEditError(err instanceof Error ? err.message : 'Wystąpił błąd podczas zapisu.');
-    } finally {
-      setIsSaving(false);
+      return;
     }
+
+    const updated = await saveProfile.run(
+      () => usersService.updateMe(dto),
+      'Wystąpił błąd podczas zapisu.',
+    );
+    if (!updated) return;
+
+    setUser(updated);
+    setEditValues({ username: updated.username, email: updated.email });
+    onUsernameChange?.(updated.username);
+    updateStoredUser({
+      username: updated.username,
+      email: updated.email,
+    });
+
+    setSaveSuccess(true);
+    setIsEditing(false);
   };
 
   const handleCancelEdit = () => {
     setEditValues({ username: user?.username ?? '', email: user?.email ?? '' });
-    setEditError(null);
+    saveProfile.setError(null);
     setIsEditing(false);
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    setPasswordError(null);
+    changePassword.setError(null);
     setPasswordSuccess(null);
 
     if (!isPasswordValid || !passwordValues.currentPassword) {
       return;
     }
 
-    setIsChangingPassword(true);
+    const message = await changePassword.run(
+      () =>
+        usersService.changePassword({
+          currentPassword: passwordValues.currentPassword,
+          newPassword: passwordValues.newPassword,
+        }),
+      'Nie udało się zmienić hasła.',
+    );
+    if (!message) return;
 
-    try {
-      const message = await usersService.changePassword({
-        currentPassword: passwordValues.currentPassword,
-        newPassword: passwordValues.newPassword,
-      });
-
-      setPasswordValues({ currentPassword: '', newPassword: '', confirmPassword: '' });
-      setShowPasswords({ current: false, new: false, confirm: false });
-      setPasswordSuccess(message);
-    } catch (err) {
-      setPasswordError(err instanceof Error ? err.message : 'Nie udało się zmienić hasła.');
-    } finally {
-      setIsChangingPassword(false);
-    }
+    setPasswordValues({ currentPassword: '', newPassword: '', confirmPassword: '' });
+    setPasswordSuccess(message);
   };
 
   const handleGenerateInviteCode = async () => {
-    setCodeError(null);
-    setIsGeneratingCode(true);
-
-    try {
-      const data = await parentStudentService.generateInviteCode();
-      setGeneratedCode(data.code);
-    } catch (err) {
-      setCodeError(err instanceof Error ? err.message : 'Nie udało się wygenerować kodu.');
-    } finally {
-      setIsGeneratingCode(false);
-    }
+    const data = await inviteCode.run(
+      () => parentStudentService.generateInviteCode(),
+      'Nie udało się wygenerować kodu.',
+    );
+    if (data) setGeneratedCode(data.code);
   };
 
   const handleLinkChild = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLinkError(null);
-    setIsLinking(true);
-
-    try {
+    const ok = await linkChild.run(async () => {
       await parentStudentService.linkAccount(linkCode);
+      return true;
+    }, 'Nie udało się połączyć kont.');
+    if (ok) {
       setLinkCode('');
-    } catch (err) {
-      setLinkError(err instanceof Error ? err.message : 'Nie udało się połączyć kont.');
-    } finally {
-      setIsLinking(false);
-    }
+      const children = await loadLinked.run(
+        () => parentStudentService.getLinkedChildren(),
+      'Nie udało się odświeżyć listy połączonych uczniów.',
+    );
+    if (children) setLinkedAccounts(children);
+  }
   };
 
   const formatDate = (dateString: string | null): string => {
@@ -179,18 +183,6 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
     });
   };
 
-{/* Stan widoczności haseł */}
-  const [showPasswords, setShowPasswords] = useState({
-    current: false,
-    new: false,
-    confirm: false,
-  });
-
-{/* Sprawdzenie, czy jakiekolwiek pole hasła jest wypełnione */}
-  const hasAnyPasswordInput =
-    passwordValues.currentPassword.length > 0 ||
-    passwordValues.newPassword.length > 0 ||
-    passwordValues.confirmPassword.length > 0;
 
   if (isLoading) {
     return (
@@ -218,13 +210,6 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
     );
   }
 
-  const hasMinLength = passwordValues.newPassword.length >= 8;
-  const hasDigit = /\d/.test(passwordValues.newPassword);
-  const passwordsMatch =
-    passwordValues.newPassword.length > 0 &&
-    passwordValues.newPassword === passwordValues.confirmPassword;
-  const isPasswordValid = hasMinLength && hasDigit && passwordsMatch;
-
   return (
     <div className="max-w-7xl mx-auto space-y-8">
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -236,7 +221,6 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
             Zarządzaj swoimi danymi, bezpieczeństwem konta oraz połączeniem z kontem rodzica.
           </p>
         </div>
-        
       </header>
 
       {/* ===================== LEWA KOLUMNA ===================== */}
@@ -293,7 +277,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                     type="text"
                     value={editValues.username}
                     onChange={(e) => setEditValues((prev) => ({ ...prev, username: e.target.value }))}
-                    disabled={isSaving}
+                    disabled={saveProfile.isPending}
                     className="w-full h-12 px-4 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0"
                   />
                 ) : (
@@ -301,7 +285,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                     {user?.username ?? '—'}
                   </div>
                 )}
-                {editError && <p className="text-xs font-bold text-red-600">{editError}</p>}
+                {saveProfile.error && <p className="text-xs font-bold text-red-600">{saveProfile.error}</p>}
               </div>
 
               <div className="space-y-2">
@@ -322,7 +306,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                     type="email"
                     value={editValues.email}
                     onChange={(e) => setEditValues((prev) => ({ ...prev, email: e.target.value }))}
-                    disabled={isSaving}
+                    disabled={saveProfile.isPending}
                     className="w-full h-12 px-4 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0"
                   />
                 ) : (
@@ -330,7 +314,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                     {user?.email ?? '—'}
                   </div>
                 )}
-                {editError && <p className="text-xs font-bold text-red-600">{editError}</p>}
+                {saveProfile.error && <p className="text-xs font-bold text-red-600">{saveProfile.error}</p>}
               </div>
 
               <div className="space-y-2">
@@ -341,8 +325,6 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                   {formatDate(user?.createdAt)}
                 </div>
               </div>
-
-              
             </form>
 
             {isEditing && (
@@ -350,7 +332,7 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  disabled={isSaving}
+                  disabled={saveProfile.isPending}
                   className="flex-1 rounded-xl border-2 border-ink bg-white px-4 py-2 font-display font-extrabold text-sm text-ink hover:bg-paper transition-colors disabled:opacity-60"
                 >
                   Anuluj
@@ -358,10 +340,10 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                 <button
                   type="submit"
                   form="profile-edit-form"
-                  disabled={isSaving}
+                  disabled={saveProfile.isPending}
                   className="flex-1 rounded-xl border-2 border-ink bg-brand px-4 py-2 font-display font-extrabold text-sm text-white hover:bg-brand-hover transition-colors disabled:opacity-60 active:translate-y-0.5"
                 >
-                  {isSaving ? 'Zapisywanie…' : 'Zapisz zmiany'}
+                  {saveProfile.isPending ? 'Zapisywanie…' : 'Zapisz zmiany'}
                 </button>
               </div>
             )}
@@ -385,14 +367,26 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                   Udostępnianie postępu rodzicowi lub opiekunowi.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-ink">
-                Brak połączenia
+              <span
+              className={`inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 text-[11px] font-extrabold ${
+                  linkedAccounts.length > 0
+                    ? 'border-emerald-600 bg-mint text-ink'
+                    : 'border-ink bg-paper text-ink'
+                }`}
+              >
+                {linkedAccounts.length > 0 ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    Połączono ({linkedAccounts.length})
+                  </>
+                ) : (
+                  'Brak połączenia'
+                )}
               </span>
             </div>
 
-            
-              {/* Karta 1: wygeneruj token */}
-              {user?.role === 'Student' ? (
+            {/* Karta 1: wygeneruj token */}
+            {user?.role === 'Student' ? (
               <div className="rounded-3xl border-[2.5px] border-ink bg-white shadow-pop-sm p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <h3 className="font-display font-extrabold text-lg text-ink">Wygeneruj token dla rodzica</h3>
@@ -408,17 +402,17 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                 <button
                   type="button"
                   onClick={handleGenerateInviteCode}
-                  disabled={isGeneratingCode}
+                  disabled={inviteCode.isPending}
                   className="w-full h-12 rounded-xl border-2 border-ink bg-brand font-display font-extrabold text-sm text-white hover:bg-brand-hover transition-colors disabled:opacity-60 active:translate-y-0.5"
                 >
-                  {isGeneratingCode ? 'Generowanie…' : 'Wygeneruj nowy token'}
+                  {inviteCode.isPending ? 'Generowanie…' : 'Wygeneruj nowy token'}
                 </button>
-                {codeError && (
-                  <p role="alert" className="mt-3 text-xs font-bold text-red-600">{codeError}</p>
+                {inviteCode.error && (
+                  <p role="alert" className="mt-3 text-xs font-bold text-red-600">{inviteCode.error}</p>
                 )}
               </div>
-              ) : (
-              /* Karta 2: wpisz token od rodzica */
+            ) : (
+              /* Karta 2: wpisz token od ucznia */
               <div className="rounded-3xl border-[2.5px] border-ink bg-white shadow-pop-sm p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <h3 className="font-display font-extrabold text-lg text-ink">Wpisz token od ucznia</h3>
@@ -439,36 +433,90 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
                       value={linkCode}
                       onChange={(e) => setLinkCode(e.target.value.toUpperCase())}
                       placeholder="Z3DKVSQ8"
-                      disabled={isLinking}
+                      disabled={linkChild.isPending}
                       className="w-full h-12 px-4 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0 uppercase"
                     />
                   </div>
                   <button
                     type="submit"
-                    disabled={isLinking || !linkCode}
+                    disabled={linkChild.isPending || !linkCode}
                     className="w-full h-12 rounded-xl border-2 border-ink bg-white font-display font-extrabold text-sm text-ink hover:bg-paper transition-colors disabled:opacity-60 active:translate-y-0.5 flex items-center justify-center gap-2"
                   >
-                    Połącz konto
+                    {linkChild.isPending ? 'Łączenie…' : 'Połącz konto'}
                     <ArrowBigRight className="w-4 h-4 stroke-[2.5] fill-current" />
                   </button>
                 </form>
-                {linkError && (
-                  <p role="alert" className="mt-3 text-xs font-bold text-red-600">{linkError}</p>
+                {linkChild.error && (
+                  <p role="alert" className="mt-3 text-xs font-bold text-red-600">{linkChild.error}</p>
                 )}
               </div>
-              )}
+            )}
           </section>
 
           {/* Połączenie konta opiekunów */}
-          <section className="rounded-3xl border-[2.5px] border-dashed border-border-light bg-white p-6 sm:p-8 text-center">
-            <div className="flex flex-col items-center gap-3">
-              <Link className="w-10 h-10 text-content-muted" />
-              <h3 className="font-display font-extrabold text-lg text-ink">Połączenie konta opiekunów</h3>
-              <p className="text-sm font-bold text-content-secondary max-w-xs">
-                Nie masz powiązanych kont opiekunów. Skorzystaj z tokena powyżej, aby połączyć się z kontem rodzica.
-              </p>
-            </div>
-          </section>
+            <AsyncBoundary
+              isLoading={loadLinked.isPending}
+              error={loadLinked.error}
+              isEmpty={false}
+              emptyMessage=''
+              loading={
+                <div className="h-24 animate-pulse rounded-3xl border-[2.5px] border-ink/20 bg-white/70" />
+              }
+            >
+              {linkedAccounts.length === 0 ? (
+                <section className="rounded-3xl border-[2.5px] border-dashed border-border-light bg-white p-6 sm:p-8 text-center">
+                  <div className="flex flex-col items-center gap-3">
+                    <Link className="w-10 h-10 text-content-muted" />
+                    <h3 className="font-display font-extrabold text-lg text-ink">
+                      {user.role === 'Student'
+                        ? 'Połączenie konta opiekunów'
+                        : 'Połączenie konta uczniów'}
+                    </h3>
+                    <p className="text-sm font-bold text-content-secondary max-w-xs">
+                      {user.role === 'Student'
+                        ? 'Nie masz powiązanych kont opiekunów. Skorzystaj z tokena powyżej, aby połączyć się z kontem rodzica.'
+                        : 'Nie masz powiązanych kont uczniów. Wpisz token od ucznia powyżej, aby połączyć konta.'}
+                    </p>
+                  </div>
+                </section>
+              ) : (
+                <section className="space-y-4">
+                  <h3 className="font-display font-extrabold text-lg text-ink">
+                    {user.role === 'Student'
+                      ? 'Połączeni opiekunowie'
+                      : 'Połączeni uczniowie'}
+                  </h3>
+                  <div className="space-y-3">
+                    {linkedAccounts.map((parent) => (
+                      <div
+                        key={parent.id}
+                        className="flex items-center justify-between gap-4 rounded-3xl border-[2.5px] border-ink bg-white p-5 shadow-pop-sm"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 shrink-0 rounded-full bg-mint border-2 border-ink flex items-center justify-center font-display font-extrabold text-sm text-ink">
+                            {getInitials(parent.username)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-display font-extrabold text-base text-ink truncate">
+                              {parent.username}
+                            </p>
+                            <p className="text-xs font-bold text-content-secondary truncate">
+                              {parent.email}
+                            </p>
+                          </div>
+                        </div>
+
+                        {parent.linkedAt && (
+                          <span className="hidden sm:inline-flex shrink-0 rounded-full border border-ink bg-paper px-3 py-1 text-[11px] font-extrabold text-content-secondary">
+                            Od {formatDate(parent.linkedAt)}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </AsyncBoundary>
 
           {/* Bezpieczeństwo i hasło */}
           <section className="rounded-3xl border-[3px] border-ink bg-white shadow-pop p-6 sm:p-8">
@@ -484,139 +532,63 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
 
             <form onSubmit={handleChangePassword} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-rows-3 gap-6">
-                <div className="space-y-2">
-                  <label htmlFor="current-password" className="text-xs font-extrabold uppercase tracking-wider text-content-muted">
-                    Obecne hasło
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="current-password"
-                      name="currentPassword"
-                      autoComplete="current-password"
-                      type={showPasswords.current ? 'text' : 'password'}
-                      value={passwordValues.currentPassword}
-                      onChange={(e) =>
-                        setPasswordValues((prev) => ({ ...prev, currentPassword: e.target.value }))
-                      }
-                      placeholder="Wpisz obecne hasło"
-                      disabled={isChangingPassword}
-                      className="w-full h-12 pl-4 pr-12 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0"
-                    />
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPasswords((prev) => ({ ...prev, current: !prev.current }))}
-                      aria-label={showPasswords.current ? 'Ukryj obecne hasło' : 'Pokaż obecne hasło'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted hover:text-ink"
-                    >
-                      {showPasswords.current ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+                <PasswordField
+                  id="current-password"
+                  label="Obecne hasło"
+                  value={passwordValues.currentPassword}
+                  onChange={(value) =>
+                    setPasswordValues((prev) => ({ ...prev, currentPassword: value }))
+                  }
+                  placeholder="Wpisz obecne hasło"
+                  autoComplete="current-password"
+                  disabled={changePassword.isPending}
+                  variant="plain"
+                />
 
-                <div className="space-y-2">
-                  <label htmlFor="new-password" className="text-xs font-extrabold uppercase tracking-wider text-content-muted">
-                    Nowe hasło
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="new-password"
-                      name="newPassword"
-                      autoComplete="new-password"
-                      type={showPasswords.new ? 'text' : 'password'}
-                      value={passwordValues.newPassword}
-                      onChange={(e) =>
-                        setPasswordValues((prev) => ({ ...prev, newPassword: e.target.value }))
-                      }
-                      placeholder="Minimum 8 znaków"
-                      disabled={isChangingPassword}
-                      className="w-full h-12 pl-4 pr-12 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0"
-                    />
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPasswords((prev) => ({ ...prev, new: !prev.new }))}
-                      aria-label={showPasswords.new ? 'Ukryj nowe hasło' : 'Pokaż nowe hasło'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted hover:text-ink"
-                    >
-                      {showPasswords.new ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+                <PasswordField
+                  id="new-password"
+                  label="Nowe hasło"
+                  value={passwordValues.newPassword}
+                  onChange={(value) =>
+                    setPasswordValues((prev) => ({ ...prev, newPassword: value }))
+                  }
+                  placeholder="Minimum 8 znaków"
+                  autoComplete="new-password"
+                  disabled={changePassword.isPending}
+                  variant="plain"
+                />
 
-                <div className="space-y-2">
-                  <label htmlFor="confirm-password" className="text-xs font-extrabold uppercase tracking-wider text-content-muted">
-                    Powtórz nowe hasło
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="confirm-password"
-                      name="confirmPassword"
-                      autoComplete="new-password"
-                      type={showPasswords.confirm ? 'text' : 'password'}
-                      value={passwordValues.confirmPassword}
-                      onChange={(e) =>
-                        setPasswordValues((prev) => ({ ...prev, confirmPassword: e.target.value }))
-                      }
-                      placeholder="Wpisz ponownie nowe hasło"
-                      disabled={isChangingPassword}
-                      className="w-full h-12 pl-4 pr-12 rounded-xl border-2 border-ink bg-white text-ink font-bold focus:ring-0"
-                    />
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPasswords((prev) => ({ ...prev, confirm: !prev.confirm }))}
-                      aria-label={showPasswords.confirm ? 'Ukryj powtórzone hasło' : 'Pokaż powtórzone hasło'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted hover:text-ink"
-                    >
-                      {showPasswords.confirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+                <PasswordField
+                  id="confirm-password"
+                  label="Powtórz nowe hasło"
+                  value={passwordValues.confirmPassword}
+                  onChange={(value) =>
+                    setPasswordValues((prev) => ({ ...prev, confirmPassword: value }))
+                  }
+                  placeholder="Wpisz ponownie nowe hasło"
+                  autoComplete="new-password"
+                  disabled={changePassword.isPending}
+                  variant="plain"
+                />
               </div>
 
               {hasAnyPasswordInput && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                {[
-                  { label: 'Minimum 8 znaków', met: hasMinLength },
-                  { label: 'Co najmniej jedna cyfra', met: hasDigit },
-                  { label: 'Hasła są identyczne', met: passwordsMatch },
-                ].map((rule) => (
-                  <div
-                    key={rule.label}
-                    className={`flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 transition-colors ${
-                      rule.met
-                        ? 'bg-mint text-ink'
-                        : 'bg-red-300 text-ink'
-                    }`}
-                  >
-                    {rule.met ? (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white">
-                        <Check className="h-3.5 w-3.5 stroke-[3.5] text-emerald-600" />
-                      </span>
-                    ) : (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white">
-                        <X className="h-3.5 w-3.5 stroke-[3.5] text-red-600" />
-                      </span>
-                    )}
-                    <span className="font-extrabold">{rule.label}</span>
-                  </div>
-                ))}
-              </div>)}
+                <PasswordRules rules={rules} className="grid-cols-1 md:grid-cols-3" />
+              )}
 
               <div className="flex items-center justify-between gap-3">
                 <button
                   type="submit"
-                  disabled={isChangingPassword || !isPasswordValid || !passwordValues.currentPassword}
+                  disabled={changePassword.isPending || !isPasswordValid || !passwordValues.currentPassword}
                   className="rounded-xl border-2 border-ink bg-brand px-5 py-2.5 font-display font-extrabold text-sm text-white hover:bg-brand-hover transition-colors disabled:opacity-60 active:translate-y-0.5 flex items-center gap-2"
                 >
-                  Zresetuj i zapisz hasło
+                  {changePassword.isPending ? 'Zapisywanie…' : 'Zresetuj i zapisz hasło'}
                   <RefreshCw className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
 
-              {passwordError && (
-                <p role="alert" className="text-xs font-bold text-red-600">{passwordError}</p>
+              {changePassword.error && (
+                <p role="alert" className="text-xs font-bold text-red-600">{changePassword.error}</p>
               )}
 
               {passwordSuccess && (
@@ -676,8 +648,6 @@ export const ProfilePage: FC<ProfilePageProps> = ({ onClose, onUsernameChange })
               </div>
             </div>
           </div>
-
-         
         </aside>
       </div>
     </div>

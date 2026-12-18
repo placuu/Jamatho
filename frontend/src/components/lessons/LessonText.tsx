@@ -1,5 +1,5 @@
 import React from 'react';
-import { InlineText } from './InlineText';
+import { InlineText } from '../InlineText';
 
 export const LessonText: React.FC<{ text: string }> = ({ text }) => (
   <div className="space-y-2 text-sm font-semibold leading-relaxed text-ink">

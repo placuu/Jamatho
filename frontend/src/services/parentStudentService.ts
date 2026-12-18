@@ -1,42 +1,36 @@
+import { request } from "./apiClient";
+
 export interface InviteCodeResponse {
   code: string;
 }
+export interface LinkedAccount {
+  id: string;
+  username: string;
+  email: string;
+  linkedAt?: string | null;
+}
 
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-
-const authHeaders = (): Record<string, string> => {
-  const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-};
 
 export const parentStudentService = {
-  async generateInviteCode(): Promise<InviteCodeResponse> {
-    const response = await fetch(`${API_URL}/api/parentstudent/invite-code`, {
+  generateInviteCode: () => 
+    request<InviteCodeResponse>(`/api/parentstudent/invite-code`, {
       method: 'POST',
-      headers: authHeaders(),
-    });
+      errorMessage: 'Nie udało się wygenerować kodu zaproszenia.',
+  }),
+ linkAccount: (code: string) =>
+  request<void>('/api/parentstudent/link', {
+    method: 'POST',
+    body: { code: code.trim() },
+    errorMessage: 'Nie udało się połączyć kont.',
+  }),
 
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => '');
-      throw new Error(errorText || 'Nie udało się wygenerować kodu zaproszenia.');
-    }
+  getLinkedParents: () =>
+    request<LinkedAccount[]>('/api/parentstudent/parents', {
+      errorMessage: 'Nie udało się pobrać połączonych kont rodziców.',
+    }),
 
-    return response.json();
-  },
-
-  async linkAccount(code: string): Promise<void> {
-    const response = await fetch(`${API_URL}/api/parentstudent/link`, {
-      method: 'POST',
-      headers: authHeaders(),
-      body: JSON.stringify({ code: code.trim() }),
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => '');
-      throw new Error(errorText || 'Nie udało się połączyć kont.');
-    }
-  },
+  getLinkedChildren: () =>
+    request<LinkedAccount[]>('/api/parentstudent/children', {
+      errorMessage: 'Nie udało się pobrać połączonych kont uczniów.',
+    }),
 };
