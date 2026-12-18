@@ -59,6 +59,7 @@ export const DashboardPage: FC<DashboardPageProps> = ({ onLogout }) => {
   } = useAsyncList(() => categoriesService.getCategories(), 'Nie udało się pobrać tematów.');
   const {
     data: questionCategories,
+    setData: setQuestionCategories,
     isLoading: isLoadingQuestionCategories,
     error: questionCategoriesError,
   } = useAsyncList(
@@ -221,6 +222,22 @@ export const DashboardPage: FC<DashboardPageProps> = ({ onLogout }) => {
   const handleProgressUpdate = (experience: number, level: number) =>
     user.updateProgress({ experience, level });
 
+  const handleQuestionCompleted = (completedCategoryId: string) => {
+    setQuestionCategories((current) =>
+      current.map((category) =>
+        category.id === completedCategoryId
+          ? {
+              ...category,
+              completedQuestions: Math.min(
+                category.completedQuestions + 1,
+                category.questionCount
+              ),
+            }
+          : category
+      )
+    );
+  };
+
   const displayName = user.currentUser?.username || 'Uczeń';
   const roleLabel = user.currentUser?.role === 'Parent' ? 'Konto rodzica' : 'Konto ucznia';
 
@@ -263,6 +280,7 @@ export const DashboardPage: FC<DashboardPageProps> = ({ onLogout }) => {
           onBack={closeQuestionCategory}
           isQuestionBank
           onProgressUpdate={handleProgressUpdate}
+          onQuestionCompleted={handleQuestionCompleted}
         />
       ) : (
         <div>
