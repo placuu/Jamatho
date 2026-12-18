@@ -146,7 +146,7 @@ namespace Jamatho.Api.Services
                         _context.QuizAttempts.Add(newAttempt);
                     }
 
-                    xpEarned = 10 + (totalEarned * 3) + (isPassed == true ? 25 : 0);
+                    xpEarned = 10 + (totalEarned * 2) + (isPassed == true ? 25 : 0);
 
                     isLevelUp = _progressService.AddXp(student, xpEarned);
                     _progressService.UpdateStreak(student);
