@@ -23,7 +23,7 @@ namespace Jamatho.Api.Services
             var questions = await _context.QuizQuestions
                 .AsNoTracking()
                 .Include(q => q.QuizAnswers)
-                .Where(q => questionsIds.Contains(q.Id))    
+                .Where(q => questionsIds.Contains(q.Id))
                 .ToDictionaryAsync(q => q.Id, cancellationToken);
 
             List<QuestionResultDto> questionResults = [];
@@ -121,7 +121,7 @@ namespace Jamatho.Api.Services
                             .Where(a => a.StudentId == studentId && a.QuizId == submitQuiz.QuizId.Value)
                             .ToListAsync(cancellationToken);
 
-                        if(existingAttempts.Count > 0)
+                        if (existingAttempts.Count > 0)
                         {
                             _context.QuizAttempts.RemoveRange(existingAttempts);
                         }
@@ -152,9 +152,35 @@ namespace Jamatho.Api.Services
                     }
                     else
                     {
+                        var correctQuestionIds = questionResults
+                            .Where(qr => qr.IsCorrect)
+                            .Select(qr => qr.QuestionId)
+                            .Distinct()
+                            .ToList();
+
+                        if (correctQuestionIds.Count > 0)
+                        {
+                            var alreadyCompletedIds = await _context.StudentQuestionProgresses
+                                .Where(sp => sp.StudentId == studentId && correctQuestionIds.Contains(sp.QuestionId))
+                                .Select(sp => sp.QuestionId)
+                                .ToListAsync(cancellationToken);
+
+                            var newCompleted = correctQuestionIds
+                                .Except(alreadyCompletedIds)
+                                .Select(qId => new StudentQuestionProgress
+                                {
+                                    StudentId = studentId,
+                                    QuestionId = qId,
+                                    IsCompleted = true,
+                                    CompletedAt = DateTime.UtcNow,
+                                });
+
+                            _context.StudentQuestionProgresses.AddRange(newCompleted);
+                        }
+
                         xpEarned = totalEarned > 0 ? 5 : 1;
                     }
-                    
+
 
                     isLevelUp = _progressService.AddXp(student, xpEarned);
                     _progressService.UpdateStreak(student);
