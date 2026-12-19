@@ -1,4 +1,5 @@
-﻿using Jamatho.Api.Data;
+﻿using System.Security.Claims;
+using Jamatho.Api.Data;
 using Jamatho.Api.Models.DTOs;
 using Jamatho.Api.Models.Entities;
 using Jamatho.Api.Services;
@@ -24,7 +25,7 @@ namespace Jamatho.Api.Controllers
         public async Task<ActionResult<IEnumerable<CategoryQuestionDto>>> GetQuestionsByCategory(Guid categoryId, CancellationToken cancellationToken)
         {
             var userId = GetCurrentUserId();
-            
+
             var categoryExist = await _context.Categories.AnyAsync(c => c.Id == categoryId, cancellationToken);
 
             if (!categoryExist)
@@ -78,7 +79,7 @@ namespace Jamatho.Api.Controllers
                 .Include(q => q.QuizAnswers)
                 .FirstOrDefaultAsync(q => q.Id == questionId, cancellationToken);
 
-            if(question == null)
+            if (question == null)
             {
                 return NotFound(new { message = "Nie znaleziono zadania" });
             }
@@ -102,12 +103,12 @@ namespace Jamatho.Api.Controllers
             {
                 var userId = GetCurrentUserId();
 
-                if(userId != Guid.Empty)
+                if (userId != Guid.Empty)
                 {
                     var existingProgress = await _context.StudentQuestionProgresses
                         .FirstOrDefaultAsync(sp => sp.QuestionId == questionId && sp.StudentId == userId, cancellationToken);
 
-                    if(existingProgress == null)
+                    if (existingProgress == null)
                     {
                         _context.StudentQuestionProgresses.Add(new StudentQuestionProgress
                         {
@@ -119,7 +120,7 @@ namespace Jamatho.Api.Controllers
 
                         var student = await _context.Students.FirstOrDefaultAsync(s => s.Id == userId, cancellationToken);
 
-                        if(student != null)
+                        if (student != null)
                         {
                             earnedXp = question.Points * 10;
                             _progressService.AddXp(student, earnedXp);
@@ -134,10 +135,10 @@ namespace Jamatho.Api.Controllers
             {
                 IsCorrect = isCorrect,
                 CorrectAnswerIds = correctAnswerIds,
-                CorrectGapAnsweres = question.QuestionType == "GAP_FILL" 
+                CorrectGapAnsweres = question.QuestionType == "GAP_FILL"
                 ? question.QuizAnswers
                     .Where(a => a.IsCorrect)
-                    .OrderBy(a=> a.SubQuestionGroup)
+                    .OrderBy(a => a.SubQuestionGroup)
                     .Select(a => a.AnswerText)
                     .ToList() : [],
                 Explanation = question.Explanation,
@@ -145,5 +146,51 @@ namespace Jamatho.Api.Controllers
             });
         }
 
+        [HttpGet("random")]
+        public async Task<ActionResult<List<CategoryQuestionDto>>> GetRandomQuestions([FromQuery] int count = 10)
+        {
+            var categoriesId = await _context.Categories.Select(c => c.Id).ToListAsync();
+
+            var questions = await _context.QuizQuestions.Include(q => q.Quiz).Include(q => q.QuizAnswers)
+                .Where(q => categoriesId.Contains(q.CategoryId)
+                    && (q.Quiz.QuizType == "QUESTION_BANK" || q.Quiz.QuizType == "FULL_EXAM"))
+                .OrderBy(q => EF.Functions.Random())
+                .Take(count)
+                .ToListAsync();
+
+            var completedIds = new HashSet<Guid>();
+            var questionIds = questions.Select(q => q.Id).ToList();
+            var userId = GetCurrentUserId();
+
+            if (userId != Guid.Empty)
+            {
+                completedIds = (await _context.StudentQuestionProgresses
+                    .Where(p => p.StudentId == userId && questionIds.Contains(p.QuestionId) && p.IsCompleted)
+                    .Select(p => p.QuestionId)
+                    .ToListAsync())
+                    .ToHashSet();
+            }
+
+            var result = questions.Select((q, index) => new CategoryQuestionDto
+            {
+                Id = q.Id,
+                QuestionNumber = index + 1,
+                QuestionText = q.QuestionText,
+                Points = q.Points,
+                QuestionType = q.QuestionType,
+                ImageUrl = q.ImageUrl,
+                SourceTitle = q.Quiz.Title,
+                SourceYear = q.Quiz.Year,
+                IsCompleted = completedIds.Contains(q.Id),
+                Answers = q.QuizAnswers.Select(a => new QuestionBankAnswerDto
+                {
+                    Id = a.Id,
+                    AnswerText = a.AnswerText,
+                    SubQuestionGroup = a.SubQuestionGroup,
+                }).ToList()
+            }).ToList();
+
+            return Ok(result);
+        }
     }
 }
