@@ -21,6 +21,7 @@ interface QuizDetailsPageProps {
   onBack: () => void;
   isQuestionBank: boolean;
   onProgressUpdate: (experience: number, level: number) => void;
+  onQuestionCompleted?: (categoryId: string) => void;
 }
 
 interface BankQuestionResult{
@@ -85,6 +86,7 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
   onBack,
   isQuestionBank,
   onProgressUpdate,
+  onQuestionCompleted,
 }) => {
   const draftId = categoryId ? `category-${categoryId}` : quizId;
   const [quiz, setQuiz] = useState<QuizDetails | null>(null);
@@ -150,6 +152,20 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
             newLevel: checked.newLevel,
           },
         }));
+        if (questionResult.isCorrect && categoryId && !activeQuestion.isCompleted) {
+            onQuestionCompleted?.(categoryId);
+
+            setQuiz((current) =>
+              current
+                ? {
+                    ...current,
+                    quizQuestions: current.quizQuestions.map((q) =>
+                      q.id === activeQuestion.id ? { ...q, isCompleted: true } : q
+                    ),
+                  }
+                : current
+            );
+          }
       }
         return;
       }
@@ -197,6 +213,8 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
         if (categoryId) {
           const questions =
             await categoriesService.getQuestionsByCategory(categoryId);
+            const firstUncompletedIndex = questions.findIndex((q) => !q.isCompleted);
+            const startIndex = firstUncompletedIndex !== -1 ? firstUncompletedIndex : 0;
           details = {
             id: categoryId,
             title: 'Zadania z kategorii',
@@ -205,6 +223,9 @@ export const QuizDetailsPage: FC<QuizDetailsPageProps> = ({
             passingScore: 0,
             quizQuestions: questions.map(toQuizQuestion),
           };
+          if (isMounted) {
+            setCurrentQuestionIndex(startIndex);
+          }
         } else {
           details = await quizzesService.getQuizById(quizId);
         }

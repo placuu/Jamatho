@@ -25,6 +25,7 @@ export interface QuizQuestion {
   sourceTitle?: string;
   sourceYear?: number | null;
   quizAnswers: QuizAnswer[];
+  isCompleted?: boolean;
 }
 
 export interface QuizDetails {
